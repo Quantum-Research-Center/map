@@ -1124,7 +1124,7 @@ def learning_neighbours(m):
 
 # The site's own pages and files, which no manifest lists: its landing page, directories and shared files.
 SITE_OWN = {'index.html', 'companies', 'conferences', 'frontiers', 'website-map', 'assets', 'icons', 'fonts', 'styles.css',
-            'navigation.js', 'script.js', 'figure-panels.js', 'diagrams.js', 'sitemap.xml'}
+            'navigation.js', 'figure-panels.js', 'diagrams.js', 'sitemap.xml'}
 
 
 def site_path(root, href):

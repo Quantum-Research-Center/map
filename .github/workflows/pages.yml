@@ -31,7 +31,6 @@ jobs:
             styles.css
             navigation.js
             diagrams.js
-            script.js
             figure-panels.js
             icons
             fonts
