@@ -531,81 +531,25 @@
   // shown is counted at its nearest shown ancestor, so a zoomed-out map shows where the activity is.
   // The news layer is a pin per place, filtered to a time range and strongest where its newest item is most recent.
   const LAYERS = ['courses', 'news', 'research', 'tools', 'progress'];
+  // The address turns layers on (#layers=…, #course=…, #news=…), as the courses' pages do; the map has no buttons for them.
   // The courses layer counts chapters at their places, or, with one course chosen, draws that course as a path.
-  const courseBox = document.getElementById('qmap-course');
   let course = '';
-  // The Research panel names every project drawn on the map; choosing one opens its card and frames its places, as
-  // clicking its area does. The line under each name says how many places it works on, and in which fields.
-  function fillProjects() {
-    const list = document.getElementById('qmap-projects');
-    if (!list || !layerData) return;
-    list.replaceChildren(...(layerData.projects || []).map(p => {
-      const fields = [...new Set(p.s.map(id => index.byId.get(id)).filter(Boolean).map(e => continents[e.c].name))];
-      return el('li', {}, el('button', {type: 'button', className: 'qmap-link', textContent: p.t,
-        onclick: () => openProject(p.id, {fly: true})}),
-        el('span', {textContent: `${p.s.length} place${p.s.length === 1 ? '' : 's'} · ${fields.join(', ')}`}));
-    }));
-  }
-  function fillCourses() {
-    if (!courseBox || courseBox.options.length > 1 || !layerData) return;
-    for (const c of layerData.courses || []) courseBox.append(el('option', {value: c.id, textContent: c.t}));
-    courseBox.value = course;
-  }
-  const courseInfo = document.getElementById('qmap-course-info');
-  function showCourseInfo() {
-    // The chosen course's own page and its sections on the map, so the layer leads to the course as well as its topics.
-    if (!courseInfo) return;
-    const c = course && layerData && (layerData.courses || []).find(x => x.id === course);
-    courseInfo.hidden = !c;
-    if (!c) return courseInfo.replaceChildren();
-    const open = el('a', {href: at(c.h), textContent: `Open ${c.t}`});
-    courseInfo.replaceChildren(open, el('p', {className: 'qmap-tree-note', textContent: 'Loading the outline…'}));
-    loadTree(c.id).then(tree => {
-      if (course !== c.id) return;
-      if (!tree) return courseInfo.replaceChildren(open);
-      courseInfo.replaceChildren(open, el('p', {className: 'qmap-tree-note',
-        textContent: 'The course outline. Each heading opens its place in the chapter; a dot beside it shows its topic on the map.'}),
-        treeList(tree, 0));
-    });
-  }
-  // The chosen course's outline as a tree: chapters fold open to their sections and subsections.
+  // The chosen course's outline, a tree of chapters, sections and subsections, from which its path is drawn.
   const trees = new Map();
   function loadTree(id) {
     if (!trees.has(id)) trees.set(id, fetch(at(`courses/${id}.json?v=${meta.version}`)).then(r => r.ok ? r.json() : null).catch(() => null));
     return trees.get(id);
   }
-  function treeList(nodes, depth) {
-    return el('ol', {className: depth ? 'qmap-tree qmap-tree-sub' : 'qmap-tree'}, ...nodes.map(([n, title, href, ids, kids]) => {
-      const row = el('span', {className: 'qmap-tree-row'}, el('span', {className: 'qmap-tree-n', textContent: n}),
-        href ? el('a', {href: at(href), textContent: title}) : el('span', {textContent: title}),
-        ...(ids.length ? [el('button', {type: 'button', className: 'qmap-tree-pin', title: 'Show on the map',
-          'aria-label': `Show ${title} on the map`, onclick: event => { event.preventDefault(); select(ids[0], {fly: true}); }})] : []));
-      if (depth === 0 && kids.length) return el('li', {}, el('details', {}, el('summary', {}, row), treeList(kids, 1)));
-      return el('li', {}, row, ...(kids.length ? [treeList(kids, depth + 1)] : []));
-    }));
-  }
-  function setCourse(id, write = true) {
+  function setCourse(id) {
     course = (layerData ? (layerData.courses || []).some(c => c.id === id) : !!id) ? id : '';
-    if (courseBox) courseBox.value = course;
-    showCourseInfo();
     rollups.clear();
-    if (write) writeHash(true);
     request();
   }
-  if (courseBox) courseBox.addEventListener('change', () => {
-    setCourse(courseBox.value);
-    if (course && !layers.has('courses')) setLayers([...(layers.has('progress') ? ['progress'] : []), 'courses']);
-    // Frame the whole path beside the open panels, so the course is seen from its first place to its last.
-    const c = course && (layerData.courses || []).find(x => x.id === course);
-    const pts = c && index ? c.ch.flatMap(([, , ids]) => ids).map(id => index.byId.get(id)).filter(Boolean) : [];
-    if (pts.length) go(framing([Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))], 6));
-  });
   function courseSource() {  // [place id, chapters there]
     const n = new Map();
     for (const c of layerData.courses || []) for (const [, , ids] of c.ch) for (const id of ids) n.set(id, (n.get(id) || 0) + 1);
     return [...n].map(([id, k]) => [id, k, '']);
   }
-  const rangeBox = document.getElementById('qmap-news-range');
   const NEWS_DEFAULT = 30;
   let newsRange = NEWS_DEFAULT;
   const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
@@ -629,20 +573,17 @@
     const span = newsRange || 365, age = (Date.parse(today) - Date.parse(date)) / 864e5;
     return Math.max(0.35, Math.min(1, 1 - 0.65 * age / span));
   }
-  function setRange(days, write = true) {
+  function setRange(days) {
     newsRange = [7, 30, 90, 365, 0].includes(days) ? days : NEWS_DEFAULT;
-    if (rangeBox) rangeBox.value = String(newsRange);
     rollups.clear();
-    if (write) writeHash(true);
     request();
   }
-  if (rangeBox) rangeBox.addEventListener('change', () => setRange(+rangeBox.value));
   const layers = new Set(), rollups = new Map();
   let layerData = null, layering = null;
   const learned = new Set(JSON.parse(localStorage.getItem('quantum-map-learned') || '[]'));
   function loadLayers() {
     if (!layering) layering = Promise.all([loadIndex(), fetch(at(`layers.json?v=${meta.version}`)).then(r => r.json())])
-      .then(([, d]) => { layerData = d; fillCourses(); fillProjects(); if (course) setCourse(course, false); rollups.clear(); request(); });
+      .then(([, d]) => { layerData = d; if (course) setCourse(course); rollups.clear(); request(); });
     return layering;
   }
   function rollup(z) {
@@ -742,8 +683,7 @@
     // taken at this zoom (a place not shown is drawn at its nearest shown ancestor), so zoomed out the path runs
     // through fields and subfields and zoomed in through topics. A chapter that returns to a place already on the
     // path adds no arrow: the path only shows where the course goes next that is new, so it never doubles back. The
-    // chapters' other places are small rings. No labels: the map's own names say what each place is, and the panel
-    // lists the chapters in order.
+    // chapters' other places are small rings. No labels: the map's own names say what each place is.
     const chapters = [];
     for (const [, , , ids, sections] of tree) {
       const count = new Map(), order = [];
@@ -947,23 +887,10 @@
   function setLayers(list, write = true) {
     layers.clear();
     for (const l of list) if (LAYERS.includes(l)) layers.add(l);
-    for (const box of layerBoxes) box.checked = layers.has(box.value);
-    for (const sec of sections) if (sec.open !== layers.has(sec.dataset.layer)) sec.open = layers.has(sec.dataset.layer);
     if (layers.size) loadLayers();
     if (write) writeHash(true);
     request();
   }
-  const layerBoxes = [...document.querySelectorAll('.qmap-progress input')];   // What I have learned, in the Courses panel
-  // The site's sections at the top right: opening one shows its layer, alone, and its panel; closing it hides both.
-  const sections = [...document.querySelectorAll('.qmap-sec')];  // in the page's top bar, above the map
-  for (const sec of sections) sec.addEventListener('toggle', () => {
-    const layer = sec.dataset.layer;
-    if (sec.open === layers.has(layer)) return;
-    const keep = layers.has('progress') ? ['progress'] : [];
-    setLayers(sec.open ? [...keep, layer] : [...layers].filter(l => l !== layer));
-  });
-  for (const box of layerBoxes) box.addEventListener('change', () =>   // turns its own layer on or off, leaving the section's
-    setLayers(box.checked ? [...layers, box.value] : [...layers].filter(l => l !== box.value)));
   function setLearned(id, on) {
     if (on) learned.add(id); else learned.delete(id);
     localStorage.setItem('quantum-map-learned', JSON.stringify([...learned].sort()));
@@ -1046,13 +973,10 @@
   function setThreads(list, write = true) {
     threadsOn.clear();
     for (const id of list) threadsOn.add(id);
-    for (const box of threadBoxes) box.checked = threadsOn.has(box.value);
     if (threadsOn.size) loadThreads().then(d => { for (const id of [...threadsOn]) if (!d.byId.has(id)) threadsOn.delete(id); request(); });
     if (write) writeHash(true);
     request();
   }
-  const threadBoxes = [...document.querySelectorAll('.qmap-threads input[name=thread]')];   // in the Courses panel
-  for (const box of threadBoxes) box.addEventListener('change', () => setThreads(threadBoxes.filter(b => b.checked).map(b => b.value)));
   function swatch(t) {
     const n = el('span', {className: 'qmap-swatch qmap-thread', ariaHidden: 'true'});
     n.dataset.colour = t.colour;
@@ -1362,17 +1286,12 @@
     const p = open.getBoundingClientRect(), c = canvas.getBoundingClientRect();
     return W < 720 ? [0, Math.max(0, c.bottom - p.top)] : [p.right - c.left, 0];
   }
-  function sectionCover() {  // on a wide screen, the map hidden on the right by an open section panel, in px
-    const open = W >= 720 && document.querySelector('details.qmap-sec[open] .qmap-secpanel');
-    if (!open) return 0;
-    return Math.max(0, canvas.getBoundingClientRect().right - open.getBoundingClientRect().left);
-  }
   function framing(box, most) {  // the view that shows a world box [x0, y0, x1, y1] in the uncovered part of the map
-    const [left, bottom] = covered(), right = sectionCover();
-    const z = clamp(Math.log2(Math.min((W - left - right) / ((box[2] - box[0]) * 1.15 || 1), (H - bottom) / ((box[3] - box[1]) * 1.15 || 1)) * 256),
+    const [left, bottom] = covered();
+    const z = clamp(Math.log2(Math.min((W - left) / ((box[2] - box[0]) * 1.15 || 1), (H - bottom) / ((box[3] - box[1]) * 1.15 || 1)) * 256),
       minZoom, Math.min(most, MAX_ZOOM));
     const s = 2 ** z / 256;
-    return {x: (box[0] + box[2]) / 2 - (left - right) / 2 / s, y: (box[1] + box[3]) / 2 + bottom / 2 / s, z};
+    return {x: (box[0] + box[2]) / 2 - left / 2 / s, y: (box[1] + box[3]) / 2 + bottom / 2 / s, z};
   }
   function targetFor(e) {
     if (e.kind === 0) return framing(continents[e.c].box, MAX_ZOOM);
@@ -1795,8 +1714,8 @@
     const fromAddress = !!h.view;
     if (!h.view && history.state && history.state.view) h.view = history.state.view;  // reload or Back; a new link has no state
     if (h.view) { stopMotion(); Object.assign(view, h.view); settle(); request(); }
-    setRange(h.news === undefined ? NEWS_DEFAULT : h.news, false);
-    setCourse(h.course || '', false);
+    setRange(h.news === undefined ? NEWS_DEFAULT : h.news);
+    setCourse(h.course || '');
     setLayers(h.layers || [], false);
     setThreads(h.threads || [], false);
     if (h.dir) {

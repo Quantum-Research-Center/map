@@ -444,16 +444,13 @@ class ThreadTests(unittest.TestCase):
                 self.assertEqual(reached, set(ids))
                 self.assertEqual(course, qmap.thread_course(m, ids))
 
-    def test_threads_are_built_into_the_index_and_the_courses_panel(self):
+    def test_threads_are_built_into_the_index(self):
         m = qmap.load()
         with tempfile.TemporaryDirectory() as tmp:
             qmap.build_index(m, Path(tmp))
             built = json.loads((Path(tmp) / 'threads.json').read_text())
         self.assertEqual([t['id'] for t in built], [t['id'] for t in m.threads])
         self.assertTrue(all(len(t['course']) == len(t['stations']) - 1 for t in built))
-        menu = qmap.thread_toggles(m)
-        for t in m.threads:
-            self.assertIn(f'value="{t["id"]}"', menu)
 
     def test_strategies_and_moves_live_in_cards_not_in_a_menu(self):
         m = qmap.load()
@@ -734,7 +731,7 @@ class DatasetTests(unittest.TestCase):
 
 class PageTests(unittest.TestCase):
     def test_every_link_of_the_map_page_reaches_a_page(self):
-        # The bar and the section panels link the site's parts; each must exist (a part's manifest, or the site's own).
+        # The bar links the site's parts; each must exist (a part's manifest, or the site's own).
         page = ROOT / 'index.html'
         if not page.is_file():
             self.skipTest('run python3 build.py first')
@@ -926,58 +923,37 @@ class PageTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
-    def test_section_buttons_open_one_layer_at_a_time(self):
+    def test_the_map_has_no_section_buttons(self):
+        # The bar links the parts; the layers open from the address alone (2026-12-27).
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
-        (r,) = self.browser('--eval', wait + '''
-          const sec = name => document.querySelector(`.qmap-sec[data-layer=${name}]`), pause = () => new Promise(r => setTimeout(r, 200));
-          const header = !document.querySelector('header.site-bar .qmap-sec') && document.querySelectorAll('#quantum-map .qmap-onmap .qmap-sec').length === 4,
-                links = [...document.querySelectorAll('.qmap-seclinks a')].map(a => a.textContent);
-          sec('news').querySelector('summary').click(); await pause();
-          const news = location.hash;
-          sec('research').querySelector('summary').click(); await pause();
-          const research = {hash: location.hash, newsOpen: sec('news').open};
-          sec('research').querySelector('summary').click(); await pause();
-          return {header, links, news, research, closed: location.hash};''')
-        self.assertTrue(r['header'])  # the bar's sections are links; the four layers sit in the map, each opening a panel
-        self.assertEqual(r['links'], ['All courses', 'All news', 'Articles', 'Papers', 'AI claims', 'AI claims register', 'Research questions',
-                                      'Projects', 'Theorem of the day', 'Students', 'Bibliography', 'Conferences', 'Companies',
-                                      'Entanglement frontier', 'All tools', 'Games'])  # every page of each section
-        self.assertIn('layers=news', r['news'])
-        self.assertIn('layers=research', r['research']['hash'])
-        self.assertNotIn('news', r['research']['hash'].split('layers=')[1])  # opening a section closes the others
-        self.assertFalse(r['research']['newsOpen'])
-        self.assertNotIn('layers=', r['closed'])
+        (r,) = self.browser('--hash', '#layers=research,progress', '--eval', wait + '''
+          const layers = quantumMap.layers(), badges = Object.keys(quantumMap.badges().research || {}).length;
+          return {layers, badges, sections: document.querySelectorAll('.qmap-sec, .qmap-onmap, .qmap-layers').length,
+                  controls: [...document.querySelectorAll('.qmap-controls button:not([hidden])')].map(b => b.dataset.action),
+                  types: !!document.querySelector('.qmap-directory .qmap-types')};''')
+        self.assertEqual(r['sections'], 0)
+        self.assertEqual(r['controls'], ['in', 'out', 'fit'])
+        self.assertEqual(r['layers'], ['research', 'progress'])
+        self.assertGreater(r['badges'], 0)
+        self.assertTrue(r['types'])  # the key to topic types is in the browse panel
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
     def test_a_chosen_course_is_a_path_and_projects_show_on_cards(self):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
-        (r,) = self.browser('--hash', '#layers=courses', '--eval', wait + '''
-          const all = Object.keys(quantumMap.badges().courses || {}).length, box = document.getElementById('qmap-course');
-          const options = [...box.options].map(o => o.value);
-          box.value = 'qubit-mechanics'; box.dispatchEvent(new Event('change')); await quantumMap.idle();
-          const chosen = Object.keys(quantumMap.badges().courses || {}).length;
-          const info = document.getElementById('qmap-course-info'), open = info.querySelector('a').getAttribute('href');
-          await new Promise(r => setTimeout(r, 400));
-          const chapters = info.querySelectorAll(':scope > .qmap-tree > li').length;
-          info.querySelectorAll('.qmap-tree details')[1].open = true;
-          info.querySelectorAll('.qmap-tree details')[1].querySelector('.qmap-tree-pin').click(); await new Promise(r => setTimeout(r, 1200));
-          const flown = location.hash;
+        (every, r) = [self.browser('--hash', h, '--eval', wait + '''
+          const counted = Object.keys(quantumMap.badges().courses || {}).length;
           quantumMap.select('gram-schmidt-process'); await new Promise(r => setTimeout(r, 600));
           const taught = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
           quantumMap.select('quantum-teleportation'); await new Promise(r => setTimeout(r, 600));
           const heads = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
-          return {all, options, chosen, hash: location.hash, heads, taught, open, hidden: info.hidden, chapters, flown};''')
-        self.assertGreater(r['all'], 10)  # all courses: chapters counted at their places
-        self.assertIn('qubit-mechanics', r['options'])
-        self.assertEqual(r['chosen'], 0)  # one course: drawn as a path instead of counts
+          return {counted, hash: location.hash, heads, taught};''')[0] for h in ('#layers=courses', '#layers=courses&course=qubit-mechanics')]
+        self.assertGreater(every['counted'], 10)  # all courses: chapters counted at their places
+        self.assertEqual(r['counted'], 0)  # one course, as its page links it: drawn as a path instead of counts
         self.assertIn('course=qubit-mechanics', r['hash'])
         self.assertIn('Research projects', r['heads'])
-        self.assertFalse(r['hidden'])  # the chosen course's page and sections are linked from the layer
-        self.assertTrue(r['open'].endswith('education/qubit-mechanics/index.html'))
         self.assertIn('In Qubit Mechanics', r['taught'])  # a stop's card lists the sections that teach it
-        self.assertEqual(r['chapters'], 10)  # the outline as a tree in the Courses panel
-        self.assertIn('place=inner-product', r['flown'])  # a heading's dot shows its topic on the map
+        self.assertNotIn('In Qubit Mechanics', every['taught'])
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
@@ -985,8 +961,7 @@ class PageTests(unittest.TestCase):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
         (world,) = self.browser('--hash', '#layers=site,papers&news=0', '--eval', wait + '''
           const zoomed = quantumMap.badges(); quantumMap.setView(50500, 21500, 9); await quantumMap.idle();
-          return {zoomed, deep: quantumMap.badges(), hash: location.hash, boxes: [...document.querySelectorAll('.qmap-progress input')].map(b => b.checked),
-                  sections: [...document.querySelectorAll('.qmap-sec')].map(d => d.open),
+          return {zoomed, deep: quantumMap.badges(), hash: location.hash,
                   data: await (await fetch('layers.json')).json()};''')
         chapters = {}
         for c in world['data']['courses']:
@@ -1003,8 +978,6 @@ class PageTests(unittest.TestCase):
         self.assertTrue(all(m.places[pid]['kind'] in ('continent', 'subfield') for pid in world['zoomed']['news']))
         self.assertEqual(world['deep']['news'], total['news'])  # at zoom 9 every place shows
         self.assertIn('layers=courses,news,research,tools&news=0', world['hash'])
-        self.assertEqual(world['boxes'], [False])  # What I have learned, in the Courses panel, is off
-        self.assertEqual(world['sections'], [True, True, True, True])  # the section buttons show the layers that are on
         (card,) = self.browser('--hash', '#place=quantum-error-correction', '--eval', wait + '''
           const heads = [...document.querySelectorAll('#qmap-card h3')].map(h => h.textContent);
           const inside = [...document.querySelectorAll('#qmap-card .qmap-item .meta .qmap-link')].map(b => b.textContent);
@@ -1031,39 +1004,13 @@ class PageTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
-    def test_the_courses_panel_holds_progress_and_threads_and_there_is_no_layers_menu(self):
-        wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
-        (r,) = self.browser('--eval', wait + '''
-          const menu = !!document.querySelector('.qmap-layers');
-          const sec = document.querySelector('.qmap-sec[data-layer=courses]');
-          sec.querySelector('summary').click(); await new Promise(r => setTimeout(r, 200));
-          const progress = sec.querySelector('.qmap-progress input');
-          progress.click(); await new Promise(r => setTimeout(r, 200));
-          const both = quantumMap.layers();
-          progress.click(); await new Promise(r => setTimeout(r, 200));
-          const after = quantumMap.layers();
-          const thread = sec.querySelector('.qmap-threads input[name=thread]');
-          thread.click(); await new Promise(r => setTimeout(r, 200));
-          return {menu, both, after, open: sec.open, threads: quantumMap.threads(), first: thread.value,
-                  types: !!document.querySelector('.qmap-directory .qmap-types')};''')
-        self.assertFalse(r['menu'])
-        self.assertEqual(sorted(r['both']), ['courses', 'progress'])  # learned places join the course layer
-        self.assertEqual(r['after'], ['courses'])                     # and leave it open when turned off
-        self.assertTrue(r['open'])
-        self.assertEqual(r['threads'], [r['first']])
-        self.assertTrue(r['types'])                                   # the key to topic types is in the browse panel
-
-    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
-                         'needs Node and Chrome')
     def test_threads_draw_as_rivers_and_appear_on_cards_and_their_own_panel(self):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
         m = qmap.load()
         ids = [t['id'] for t in m.threads]
         (drawn,) = self.browser('--hash', '#threads=' + ','.join(ids), '--eval', wait + '''
-          return {on: quantumMap.threads(), stations: quantumMap.stations(), hash: location.hash,
-                  boxes: [...document.querySelectorAll('.qmap-threads input[name=thread]')].map(b => b.checked)};''')
+          return {on: quantumMap.threads(), stations: quantumMap.stations(), hash: location.hash};''')
         self.assertEqual(drawn['on'], ids)
-        self.assertEqual(drawn['boxes'], [True] * len(ids))
         self.assertIn('threads=' + ','.join(ids), drawn['hash'])
         through = lambda place: [t['id'] for t in m.threads if place in [s for s, _ in t['stations']]]
         self.assertGreater(len(through('topological-order')), 2)

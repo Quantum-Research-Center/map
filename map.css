@@ -1,4 +1,4 @@
-/* Quantum map page: the map fills the viewport; it is the site's landing page and its navigation. */
+/* Quantum map page: the map fills the viewport; the site's bar stands above it. */
 .qmap-page { display: flex; flex-direction: column; height: 100dvh; margin: 0; overflow: hidden; }
 .qmap-page main { flex: 1; min-height: 0; display: flex; }
 .qmap { position: relative; flex: 1; min-height: 0; background: var(--blue-wash); font-family: var(--sans); }
@@ -81,18 +81,7 @@
   border: 1px solid var(--line-strong); border-radius: 6px; cursor: pointer;
 }
 
-/* In the Courses panel: what the reader has learned, and the threads, under a disclosure. */
-.qmap-progress { display: flex; align-items: center; gap: 8px; margin: 10px 0 0; cursor: pointer; }
-.qmap-secpanel .qmap-note { margin: 2px 0 6px; font-size: 12px; color: var(--muted); }
-.qmap-threads { margin: 4px 0 8px; }
 .qmap-swatch { width: 14px; height: 10px; border-radius: 5px; }
-.qmap-swatch[data-layer="courses"] { background: var(--blue-strong); }
-.qmap-swatch[data-layer="research"] { background: var(--violet); }
-.qmap-swatch[data-layer="tools"] { background: var(--section-heading); }
-.qmap-swatch[data-layer="news"] { background: var(--warm); }
-.qmap-course-info { font-size: 13px; }
-.qmap-course-info a { color: var(--blue-strong); }
-.qmap-swatch[data-layer="progress"] { background: var(--topic-information); }
 /* Threads (§A6): vivid hues, so a river stands apart from the fields' muted colours in both themes. */
 .qmap, .qmap-bar { --qmap-thread-1: #e8590c; --qmap-thread-2: #ae3ec9; --qmap-thread-3: #d49b00; --qmap-thread-4: #e03131; --qmap-thread-5: #5c940d; --qmap-thread-6: #0c8599; --qmap-thread-7: #3b5bdb; --qmap-thread-8: #8f5b1f; --qmap-thread-9: #e64980; --qmap-thread-10: #099268; --qmap-thread-11: #495057; --qmap-thread-12: #212529; --qmap-thread-13: #74b816; }
 html[data-theme=dark] :is(.qmap, .qmap-bar) { --qmap-thread-1: #ff922b; --qmap-thread-2: #e599f7; --qmap-thread-3: #ffd43b; --qmap-thread-4: #ff8787; --qmap-thread-5: #a9e34b; --qmap-thread-6: #66d9e8; --qmap-thread-7: #91a7ff; --qmap-thread-8: #e0b07a; --qmap-thread-9: #f783ac; --qmap-thread-10: #38d9a9; --qmap-thread-11: #ced4da; --qmap-thread-12: #f1f3f5; --qmap-thread-13: #c0eb75; }
@@ -158,86 +147,13 @@ html[data-theme=dark] :is(.qmap, .qmap-bar) { --qmap-thread-1: #ff922b; --qmap-t
 .qmap-directory a:hover { text-decoration: underline; }
 .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
 
-
-/* The site bar (styles.css) is the same on every page, its sections linking to their parts' front pages. In the
-   map itself, at its top right, the four layers each open a panel with the layer's key, controls and pages; the
-   open one is underlined. */
-.qmap-top { position: relative; }
-.qmap-onmap { position: absolute; top: 12px; right: 12px; z-index: 6; display: flex; align-items: center; gap: 16px;
-  padding: 0 14px; font: 14px/1.2 var(--sans); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; }
-.qmap-onmap-label { font: 600 11px/1.4 var(--sans); letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-.qmap-top .qmap-sec > summary { list-style: none; display: inline-flex; align-items: center; min-height: 44px; margin: 0; padding: 0;
-  font: inherit; color: var(--ink-soft); white-space: nowrap; background: none; border: 0; border-radius: 0; cursor: pointer;
-  transition: color 140ms ease, box-shadow 140ms ease; }
-.qmap-top .qmap-sec > summary::-webkit-details-marker { display: none; }
-.qmap-top .qmap-sec > summary::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 6px; border-radius: 50%; background: var(--qmap-sec-colour); }
-.qmap-top .qmap-sec > summary:hover { color: var(--blue-strong); box-shadow: inset 0 -1px var(--blue); }
-.qmap-top .qmap-sec > summary:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
-.qmap-top .qmap-sec[open] > summary { color: var(--blue-strong); box-shadow: inset 0 -2px var(--blue); }
-.qmap-top .qmap-sec[data-layer="courses"] { --qmap-sec-colour: var(--blue-strong); }
-.qmap-top .qmap-sec[data-layer="news"] { --qmap-sec-colour: var(--warm); }
-.qmap-top .qmap-sec[data-layer="research"] { --qmap-sec-colour: var(--violet); }
-.qmap-top .qmap-sec[data-layer="tools"] { --qmap-sec-colour: var(--section-heading); }
-.qmap-top .qmap-sec > .qmap-secpanel { position: absolute; top: calc(100% + 6px); right: 0; width: min(330px, calc(100vw - 24px)); box-sizing: border-box;
-  max-height: calc(100dvh - var(--bar-h) - 24px); overflow: auto; padding: 12px 14px; font: 13px/1.5 var(--sans); color: var(--ink);
-  background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; margin: 0; border-left: 1px solid var(--line-strong); }
-.qmap-top .qmap-sec > .qmap-secpanel p { margin: 0 0 8px; color: var(--ink-soft); }
-.qmap-field-inline { display: block; margin: 0 0 8px; }
-.qmap-field-inline select { font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--field-border); border-radius: 4px; padding: 3px 6px; max-width: 100%; }
-.qmap-top .qmap-sec > .qmap-secpanel .qmap-course-info { margin: 0 0 8px; }
-.qmap-tree-note { margin: 6px 0 4px !important; font-size: 12px; color: var(--muted) !important; }
-.qmap-top .qmap-tree { list-style: none; margin: 0; padding: 0; }
-.qmap-top .qmap-tree-sub { padding-left: 16px; }
-.qmap-top .qmap-tree li { margin: 1px 0; }
-.qmap-top .qmap-tree details > summary { list-style: none; margin: 0; padding: 2px 0; min-height: 0; display: flex; align-items: baseline; font: inherit; color: inherit; cursor: pointer; }
-.qmap-top .qmap-tree details > summary::-webkit-details-marker { display: none; }
-.qmap-top .qmap-tree details > summary::before { content: '▸'; flex: none; width: 12px; color: var(--muted); font-size: 10px; }
-.qmap-top .qmap-tree details[open] > summary::before { content: '▾'; }
-.qmap-top .qmap-tree details > :not(summary) { margin: 0; padding: 0 0 0 16px; border: 0; }
-.qmap-tree-row { display: flex; flex: 1; min-width: 0; align-items: baseline; gap: 6px; }
-.qmap-tree-row > a, .qmap-tree-row > span:not(.qmap-tree-n) { min-width: 0; overflow-wrap: anywhere; }
-.qmap-top .qmap-tree > li > .qmap-tree-row { padding-left: 12px; }
-.qmap-tree-n { min-width: 2.2em; color: var(--muted); font-variant-numeric: tabular-nums; }
-.qmap-tree-row a { color: var(--ink); font-weight: 400; text-decoration: none; }
-.qmap-tree-row a:hover { color: var(--blue-strong); text-decoration: underline; }
-.qmap-tree-pin { flex: none; width: 14px; height: 14px; margin: 0; padding: 0; border: 2px solid var(--blue-strong); border-radius: 50%;
-  background: var(--card); cursor: pointer; align-self: center; }
-.qmap-tree-pin:hover, .qmap-tree-pin:focus-visible { background: var(--blue-strong); }
-.qmap-course-info a { color: var(--blue-strong); font-weight: 500; }
-/* Each section's panel: a key that shows the mark the layer puts on the map, with what it counts; the layer's
-   controls; then the section's pages, one per line with what each holds. Parts are set apart by hairlines. */
-.qmap-top .qmap-sec > .qmap-secpanel { padding: 14px 16px 12px; }
-.qmap-legend { display: flex; gap: 10px; align-items: flex-start; margin: 0 0 12px; }
-.qmap-top .qmap-sec > .qmap-secpanel .qmap-legend p { margin: 0; font-size: 12.5px; line-height: 1.5; color: var(--ink-soft); }
-.qmap-key { flex: none; margin-top: 1px; overflow: visible; }
-.qmap-key circle, .qmap-key path { fill: var(--qmap-sec-colour); }
-.qmap-key text { font: 700 10px var(--sans); text-anchor: middle; fill: var(--card); }
-.qmap-key circle.area { fill: color-mix(in srgb, var(--qmap-sec-colour) 14%, transparent); stroke: var(--qmap-sec-colour); stroke-width: 1.5; stroke-dasharray: 3 2.5; }
-.qmap-top .qmap-sec > .qmap-secpanel .qmap-seclinks { list-style: none; margin: 12px 0 0; padding: 10px 0 0; border-top: 1px solid var(--line); }
-.qmap-seclinks li { display: flex; flex-direction: column; padding: 3px 0; line-height: 1.35; }
-.qmap-seclinks a { color: var(--blue-strong); font-weight: 500; text-decoration: none; }
-.qmap-seclinks a:hover { text-decoration: underline; }
-.qmap-seclinks span, .qmap-projects span { font-size: 12px; color: var(--muted); }
-.qmap-top .qmap-sec > .qmap-secpanel .qmap-sec-sub { margin: 12px 0 4px; padding-top: 10px; border-top: 1px solid var(--line); font: 600 11px/1.4 var(--sans);
-  letter-spacing: .07em; text-transform: uppercase; color: var(--muted); }
-.qmap-projects { list-style: none; margin: 0; padding: 0; }
-.qmap-projects li { display: flex; flex-direction: column; align-items: flex-start; padding: 3px 0; line-height: 1.35; }
-.qmap-projects .qmap-link { font-weight: 500; color: var(--violet); }
-.qmap-controls { top: auto; }
-
-.qmap-top .qmap-sec[data-layer="courses"] > .qmap-secpanel { width: min(400px, calc(100vw - 24px)); }
-
 /* Narrow screens: search on top, the card as a bottom sheet. */
 @media (max-width: 720px) {
   .qmap-panel { left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px; max-height: none; justify-content: space-between; }
   .qmap-card { max-height: 55%; }
   .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
   .qmap-directory { max-height: 40%; }
-  .qmap-onmap { top: 60px; left: 8px; right: 8px; justify-content: space-between; gap: 8px; padding: 0 10px; }
-  .qmap-onmap-label { display: none; }
-  .qmap-top .qmap-sec > .qmap-secpanel, .qmap-top .qmap-sec[data-layer="courses"] > .qmap-secpanel {
-    position: fixed; left: 8px; right: 8px; top: calc(var(--bar-h) + 108px); width: auto; max-height: 55dvh; }
-  .qmap-controls { bottom: auto; top: 112px; right: 8px; }
+  .qmap-controls { bottom: auto; top: 60px; right: 8px; }
   .qmap-controls .qmap-highlight { bottom: auto; top: 100%; margin: 4px 0 0; }
   .qmap-level { display: none; }
 }
@@ -246,21 +162,6 @@ html[data-theme=dark] :is(.qmap, .qmap-bar) { --qmap-thread-1: #ff922b; --qmap-t
 .qmap-controls .qmap-highlight:hover { background: var(--topic-information); text-decoration: underline; }
 .qmap-card .qmap-proved details { margin: 4px 0 0; }
 .qmap-card .qmap-link[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; }
-
-/* Threads as a gallery: each tile is the map with the thread's route drawn on it (build.py, thread_toggles). */
-.qmap-thread-defs { position: absolute; }
-.qmap-thread-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 10px 8px; margin-top: 4px; }
-.qmap-thread-tile { display: flex; flex-direction: column; align-items: stretch; gap: 3px; padding: 0; position: relative; }
-.qmap-thread-tile input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; }
-.qmap-thread-tile svg { display: block; width: 100%; height: auto; aspect-ratio: 1; padding: 3px; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); }
-.qmap-thread-land { fill: var(--line); fill-opacity: .5; stroke: var(--line-strong); stroke-width: 1.2; }
-.qmap-thread-route line { stroke: var(--thread); stroke-width: 6; stroke-linecap: round; }
-.qmap-thread-route circle { fill: var(--thread); }
-.qmap-thread-tile span { font-size: 11.5px; line-height: 1.3; color: var(--ink-soft); }
-.qmap-thread-tile:hover svg { border-color: var(--line-strong); }
-.qmap-thread-tile input:checked + svg { border: 2px solid var(--thread); padding: 2px; background: color-mix(in srgb, var(--thread) 8%, var(--paper)); }
-.qmap-thread-tile input:checked ~ span { color: var(--ink); font-weight: 600; }
-.qmap-thread-tile input:focus-visible + svg { outline: 2px solid var(--focus); outline-offset: 2px; }
 
 /* A place's neighbourhood at the top of its card (map.js, neighbourhood). */
 .qmap-hood { display: block; width: 100%; height: auto; margin: 4px 0 12px; font: 11.5px var(--sans); overflow: visible; }
@@ -291,5 +192,4 @@ html[data-theme=dark] .qmap { --qmap-path: #ffa04d; }
 .qmap-type-principle { fill: var(--qmap-type-principle); }
 .qmap-card .qmap-field-head { margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .qmap-card p.summary + p { margin-top: 10px; }
-.qmap-top .qmap-sec > .qmap-secpanel .qmap-sec-sub:has(+ .qmap-projects:empty) { display: none; }
 .qmap-card .qmap-assumes { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }
