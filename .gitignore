@@ -1,0 +1,19 @@
+__pycache__/
+*.py[cod]
+
+# Build output: python3 build.py writes the map page, its tiles and data, every place page, the dataset and the manifest.
+/index.html
+/places/
+/data/
+/tiles/
+/search/
+/cards/
+/courses/
+/routes.json
+/layers.json
+/threads.json
+/moves.json
+/strategies.json
+/districts.json
+/qrc.json
+/_site/

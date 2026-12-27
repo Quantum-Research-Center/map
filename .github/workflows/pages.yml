@@ -1,0 +1,80 @@
+# Every push to main builds the quantum map and publishes it with GitHub Pages, which serves it at
+# quantumresearch.center/map/. The other parts' manifests (their pages, places and course outlines) and the site's frame
+# are read from the live site; the daily run picks up their changes, so new courses, articles and papers reach the map
+# within a day. The tests run after the build and before publishing. The browser tests serve a sparse checkout of the
+# site's shared files with this repository linked in as map/, as the site serves them.
+name: Pages
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "41 2 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      QRC_SHELL: https://quantumresearch.center/assets/shell.json
+      QRC_SITE: .qrc-site
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/checkout@v6
+        with:
+          repository: Quantum-Research-Center/quantum-research-center.github.io
+          path: .qrc-site
+          sparse-checkout: |
+            styles.css
+            navigation.js
+            diagrams.js
+            script.js
+            figure-panels.js
+            icons
+            fonts
+            assets
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Refresh the other parts' manifests from the live site
+        run: python3 scripts/manifests.py
+        continue-on-error: true
+      - name: Check and build the map
+        run: |
+          python3 build.py check
+          python3 build.py
+      - name: Tests
+        run: |
+          ln -s "$GITHUB_WORKSPACE" .qrc-site/map
+          python3 -m unittest discover -s tests
+      - name: Collect what is served
+        run: |
+          mkdir _site
+          cp -r index.html map.js map.css place.css qrc.json routes.json layers.json threads.json moves.json strategies.json districts.json places data tiles search cards courses _site/
+          touch _site/.nojekyll
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
