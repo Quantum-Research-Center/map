@@ -37,6 +37,7 @@ and `/map/#topic-id` links from the older topic map still open the same topic.
   - publish the fields in its frame;
   - check every other part's place ids;
   - forward the old `/quantum-map/` pages.
+- **Read live by the site.** The build also writes `part.json` and `sitemap.xml`, which the site reads in the reader's browser: the sky on the site's landing page (the fields and every place where the map draws it) and the map's entries in the bar's search and menu. A deploy of this repository reaches them at once, without a build of the site. The format is described in the site's `MAINTAINING.md` ("How the parts join").
 
   The other parts read `data/places.json` and `moves.json` for their place links and proof moves.
 

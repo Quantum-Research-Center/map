@@ -16,4 +16,6 @@ __pycache__/
 /strategies.json
 /districts.json
 /qrc.json
+/part.json
+/sitemap.xml
 /_site/

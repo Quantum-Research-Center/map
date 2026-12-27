@@ -56,7 +56,7 @@ jobs:
       - name: Collect what is served
         run: |
           mkdir _site
-          cp -r index.html map.js map.css place.css qrc.json routes.json layers.json threads.json moves.json strategies.json districts.json places data tiles search cards courses _site/
+          cp -r index.html map.js map.css place.css qrc.json part.json sitemap.xml routes.json layers.json threads.json moves.json strategies.json districts.json places data tiles search cards courses _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:

@@ -3173,8 +3173,44 @@ def write_manifest(m):
     files = sorted(f.relative_to(OUT).as_posix() for f in (OUT / 'data').glob('*.json')) + ['moves.json']
     fields = [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'), 'pos': [round(v) for v in c['pos']]}
               for c in m.world]
+    files += ['part.json', 'sitemap.xml']
     (OUT / 'qrc.json').write_text(json.dumps({'contract': 1, 'component': 'map', 'mount': 'map', 'title': 'Map', 'front': 'index.html',
                                               'pages': pages, 'files': files, 'fields': fields}, indent=1, ensure_ascii=False) + '\n')
+    write_part(pages, fields)
+    write_sitemap(pages)
+
+
+def write_part(pages, fields):
+    """part.json, contract 1: what the site reads from the map in the reader's browser, so that a new build of the map
+    reaches the site's landing page, search and bar menu without a build of the site.
+
+        pages:  [[title, site path, kind, context, [place ids]]]  the map's own pages and its fields, for the site's search;
+                each place is searched from `places` (its page is map/places/<id>.html), so its title is held once
+        menu:   [[label, site path, note, colour variable?]]     the bar's menu for the map, its front page last
+        fields: [[id, name, colour variable, x, y]]              the six fields, where the map names them
+        places: {id: [title, field index, parent id, x, y, minzoom]}  every place, where the map draws it (world units)
+    """
+    index = {f['id']: i for i, f in enumerate(fields)}
+    places = [p for p in pages if p['kind'] == 'place']
+    known = {p['id'] for p in places}
+    entries = ([['Quantum map', 'map/index.html', 'Map', '', []], ['Every place', 'map/places/index.html', 'Map', 'the directory', []],
+                ['The map as data', 'map/data/index.html', 'Map', 'open dataset', []]]
+               + [[f['name'], f'map/index.html#place={f["id"]}', 'Map', 'Field', [f['id']]] for f in fields])
+    menu = ([[f['name'], f'map/index.html#place={f["id"]}', '', f['colour']] for f in fields]
+            + [['Every place', 'map/places/index.html', 'the directory'], ['The map as data', 'map/data/index.html', 'open dataset'],
+               ['Open the map', 'map/index.html', '']])
+    data = {'contract': 1, 'part': 'map', 'pages': entries, 'menu': menu,
+            'fields': [[f['id'], f['name'], f['colour'], *f['pos']] for f in fields],
+            'places': {p['id']: [p['title'], index.get(p['field'], 0), p['parent'] if p['parent'] in known else None, *p['pos'], p['minzoom']]
+                       for p in places}}
+    (OUT / 'part.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
+
+
+def write_sitemap(pages):
+    """sitemap.xml: the map's pages, which the site's sitemap index lists with the other parts'."""
+    urls = ''.join(f'<url><loc>{html.escape(SITE_URL)}/map/{html.escape(p["href"].removesuffix("index.html"))}</loc></url>' for p in pages)
+    (OUT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+                                     + urls + '</urlset>\n')
 
 if __name__ == '__main__':
     sys.exit(main())
