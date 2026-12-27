@@ -667,7 +667,7 @@ class PlacePageTests(unittest.TestCase):
             self.assertFalse((out / 'places' / 'stale.html').exists())
         self.assertIn('quantum-teleportation', written)
         self.assertIn('<h1>Quantum teleportation</h1>', text)
-        self.assertIn('<a href="../../index.html#place=quantum-teleportation">See it on the map</a>', text)
+        self.assertIn('<a href="../index.html#place=quantum-teleportation">See it on the map</a>', text)
         self.assertIn('tex-svg.js', text)  # the page has math, so it loads MathJax
         self.assertIn('<h2>Before this</h2>', text)
         self.assertIn('<h2>Sources</h2>', text)
@@ -733,6 +733,27 @@ class DatasetTests(unittest.TestCase):
 
 
 class PageTests(unittest.TestCase):
+    def test_every_link_of_the_map_page_reaches_a_page(self):
+        # The bar and the section panels link the site's parts; each must exist (a part's manifest, or the site's own).
+        page = ROOT / 'index.html'
+        if not page.is_file():
+            self.skipTest('run python3 build.py first')
+        hrefs = set(re.findall(r'<a[^>]+href="([^"#]+)', page.read_text()))
+        broken = []
+        for href in hrefs:
+            if re.match(r'[a-z]+:', href):
+                continue
+            target = os.path.normpath(os.path.join('map', href))
+            if not qmap.site_path(ROOT, '/' + target):
+                broken.append(href)
+        self.assertEqual(broken, [])
+        # The bar is the site's: Map marked, and each section linking to its part's front page, not opening a layer.
+        bar = re.search(r'<header class="site-bar qmap-bar">(.*?)</header>', page.read_text(), re.S).group(1)
+        self.assertIn('href="../map/index.html" aria-current="location">Map</a>', bar)
+        for front in ('education', 'news', 'research', 'software'):
+            self.assertIn(f'href="../{front}/index.html"', bar)
+        self.assertNotIn('<details', bar)
+
     def test_built_page_carries_map_data(self):
         page = ROOT / 'index.html'  # the map, served at /map/
         if not page.is_file():
@@ -909,14 +930,15 @@ class PageTests(unittest.TestCase):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
         (r,) = self.browser('--eval', wait + '''
           const sec = name => document.querySelector(`.qmap-sec[data-layer=${name}]`), pause = () => new Promise(r => setTimeout(r, 200));
-          const header = !!document.querySelector('header.site-bar > nav.primary-nav.qmap-top'), links = [...document.querySelectorAll('.qmap-seclinks a')].map(a => a.textContent);
+          const header = !document.querySelector('header.site-bar .qmap-sec') && document.querySelectorAll('#quantum-map .qmap-onmap .qmap-sec').length === 4,
+                links = [...document.querySelectorAll('.qmap-seclinks a')].map(a => a.textContent);
           sec('news').querySelector('summary').click(); await pause();
           const news = location.hash;
           sec('research').querySelector('summary').click(); await pause();
           const research = {hash: location.hash, newsOpen: sec('news').open};
           sec('research').querySelector('summary').click(); await pause();
           return {header, links, news, research, closed: location.hash};''')
-        self.assertTrue(r['header'])  # the map has the site bar of every page; its sections open panels
+        self.assertTrue(r['header'])  # the bar's sections are links; the four layers sit in the map, each opening a panel
         self.assertEqual(r['links'], ['All courses', 'All news', 'Articles', 'Papers', 'AI claims', 'AI claims register', 'Research questions',
                                       'Projects', 'Theorem of the day', 'Students', 'Bibliography', 'Conferences', 'Companies',
                                       'Entanglement frontier', 'All tools', 'Games'])  # every page of each section

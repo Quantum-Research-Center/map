@@ -1539,7 +1539,7 @@ class PlaceHref:
             if problems is not None:
                 problems.append(f'[[{pid}]] is not a place')
             return '#'
-        return f'{self.prefix}{pid}.html' if 'pos' in self.m.places[pid] else f'{self.prefix}../../index.html#place={pid}'
+        return f'{self.prefix}{pid}.html' if 'pos' in self.m.places[pid] else f'{self.prefix}../index.html#place={pid}'
 
     def name(self, pid):
         return html.escape(self.m.places[pid]['name']) if pid in self.m.places else pid
@@ -2700,7 +2700,7 @@ def build_place_pages(m, out, items=None):
             if not uses:
                 return ''
             blocks = ''.join(
-                f'<h3><a href="../../index.html#place={pid}&amp;move={aid}">{html.escape(name)}</a></h3><p>{html.escape(step, quote=False)}</p>'
+                f'<h3><a href="../index.html#place={pid}&amp;move={aid}">{html.escape(name)}</a></h3><p>{html.escape(step, quote=False)}</p>'
                 '<ul class="place-list">' +
                 ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a> '
                         f'<span>{html.escape(c, quote=False)}</span></li>' for o, c in others) +
@@ -2713,7 +2713,7 @@ def build_place_pages(m, out, items=None):
             if not uses:
                 return ''
             return '<h2>Proof strategies</h2>' + ''.join(
-                f'<h3><a href="../../index.html#place={pid}&amp;strategy={sid}">{html.escape(name)}</a></h3>' +
+                f'<h3><a href="../index.html#place={pid}&amp;strategy={sid}">{html.escape(name)}</a></h3>' +
                 ''.join((f'<p>{html.escape(m.places[thm]["name"])}</p>' if thm != pid else '') + '<dl class="place-steps">' +
                         ''.join(f'<dt>{html.escape(t)}</dt><dd>{html.escape(v, quote=False)}</dd>' for t, v in zip(steps, vals)) +
                         '</dl>' for thm, *vals in rows) +
@@ -2758,12 +2758,12 @@ def build_place_pages(m, out, items=None):
 <body class="editorial"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo('editorial-brand', up + 'index.html')}{site_navigation(f'map/places/{pid}.html', 'editorial-nav')}</header><main id="main" tabindex="-1" class="editorial-main"><article class="general-article place-page">
 {crumbs}
 <header><p class="story-label">{kind}</p><h1>{title}</h1><p class="article-deck">{summary}</p>
-<p class="place-actions"><a href="../../index.html#place={pid}">See it on the map</a><a href="../../index.html#dir=..{pid}">Directions to here</a></p></header>
+<p class="place-actions"><a href="../index.html#place={pid}">See it on the map</a><a href="../index.html#dir=..{pid}">Directions to here</a></p></header>
 {figure}
 <div class="article-prose">
 {body}
 <section class="place-links">{extra}</section>
-</div></article></main><footer class="editorial-footer"><div><strong>Quantum Research Center</strong><p>News, learning, and inquiry into quantum science.</p></div><nav aria-label="Footer"><a href="{up}conferences/index.html">Conferences</a><a href="{up}companies/index.html">Companies</a><a href="{up}references/index.html">Bibliography</a><a href="mailto:{html.escape(site.get('email', ''))}">Contact</a></nav></footer></body></html>
+</div></article></main>{site_footer(up)}</body></html>
 """
         (target / f'{pid}.html').write_text(version_assets(page, target))
     build_place_index(m, target, base, site)
@@ -2925,7 +2925,10 @@ def build_page(m, out, index, top, version, nav=True):
     data = json.dumps(meta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     # No site header: the map is the landing page, and its section buttons (template.html.in) are the navigation.
     from site_logo import site_logo
+    from site_navigation import site_navigation
+    # The site's bar, as on every page (Map marked); the layers' panels sit in the map itself (template.html.in).
     page = ((ROOT / 'template.html.in').read_text().replace('<!-- LOGO -->', site_logo('news-brand', '../index.html'))
+            .replace('<!-- NAV -->', site_navigation('map/index.html', 'qmap-nav'))
             .replace('<!-- DIRECTORY -->', directory(m)).replace('<!-- THREADS -->', thread_toggles(m))
             
             .replace('<!-- DATA -->', f'<script id="map-data" type="application/json">{data}</script>'))
@@ -3151,16 +3154,25 @@ def main(argv=None):
 
 
 
+def site_footer(up):
+    """The site's footer from its frame (frame.py), for a page whose path up to the site's root is `up`."""
+    return frame.shell()['footer'].replace('{root}', up)
+
+
 def write_manifest(m):
     """qrc.json, contract 1: the pages and data files served here, every place by its page, and the six fields with
     their names and colours, which the site publishes in its frame for every component."""
     pages = [{'href': 'index.html', 'title': 'Quantum map', 'kind': 'map'},
              {'href': 'places/index.html', 'title': 'Every place', 'kind': 'list'},
              {'href': 'data/index.html', 'title': 'The map as data', 'kind': 'page'}]
-    pages += [{'href': f'places/{pid}.html', 'title': p['name'], 'kind': 'place', 'id': pid}
+    # Each place carries its position on the map (pos, in the map's world units) and the zoom from which it stands
+    # (minzoom), and the place it belongs to (parent), so the site can draw the whole map in miniature on its landing page.
+    pages += [{'href': f'places/{pid}.html', 'title': p['name'], 'kind': 'place', 'id': pid, 'field': m.continent(pid),
+               'pos': [round(v) for v in p['pos']], 'minzoom': p['minzoom'], 'parent': p.get('parent')}
               for pid, p in sorted(m.places.items()) if p['kind'] != 'continent' and (OUT / f'places/{pid}.html').is_file()]
     files = sorted(f.relative_to(OUT).as_posix() for f in (OUT / 'data').glob('*.json')) + ['moves.json']
-    fields = [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink')} for c in m.world]
+    fields = [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'), 'pos': [round(v) for v in c['pos']]}
+              for c in m.world]
     (OUT / 'qrc.json').write_text(json.dumps({'contract': 1, 'component': 'map', 'mount': 'map', 'title': 'Map', 'front': 'index.html',
                                               'pages': pages, 'files': files, 'fields': fields}, indent=1, ensure_ascii=False) + '\n')
 
