@@ -3800,7 +3800,7 @@
     "pos": [40343, 50356],
     "summary": "Drops the terms of an interaction-picture Hamiltonian that oscillate much faster than the system evolves, because their effect averages out. For a two-level system driven near resonance it leaves a constant Hamiltonian, whose solution is the Rabi oscillation; for an atom in a cavity it gives the Jaynes–Cummings model. It fails when the drive or coupling is no longer small compared with the transition frequency.",
     "prereqs": ["interaction-picture"],
-    "related": ["jaynes-cummings-model", "coherent-control"],
+    "related": ["jaynes-cummings-model"],
     "sources": ["D. Burgarth, P. Facchi, R. Hillier and M. Ligabò, Taming the rotating wave approximation, Quantum 8, 1262 (2024)"],
     "children_complete": false,
     "status": "described",

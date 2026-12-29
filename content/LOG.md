@@ -824,3 +824,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Papers checked against Crossref, and textbook chapters against the publisher's chapter records there. The helium bound (−77.5 eV at an effective charge of 27/16) and the tritium-decay probability ((8/9)³ = 0.70) were recomputed. `place` gave positions to the 21 only; no existing place moved.
 - Roads: Fermi's golden rule now needs Time-dependent perturbation theory, which needs the two topics it listed before. Aliases that are now places of their own were removed from Perturbation theory and Scattering theory.
 - Checked by eye: the region at z4 and z6; the 21 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-29 — Quantum technology › Quantum control
+- Expansion (17 places before, 34 now; roadmap R2). Eight topics: Rabi oscillations, Ramsey interferometry, Stimulated Raman adiabatic passage, Shortcuts to adiabaticity, Evaporative cooling, Sub-Doppler cooling, Coherent feedback and Learning control. Two concepts (Composite pulses, DRAG pulses) and three algorithms (GRAPE, Krotov's method, CRAB). Four results: Pontryagin maximum principle and Counterdiabatic driving (proved), Photon-number states held by feedback and A quantum jump caught and reversed (demonstrated).
+- Every source checked against Crossref. `place` gave positions to the 17 only; no existing place moved.
+- Roads: Coherent control now needs Rabi oscillations, which needs the Bloch sphere and the rotating-wave approximation. Aliases that are now places of their own were removed from Coherent control, Optimal control and Pulse shaping.
+- Checked by eye: the region at z4; the 17 place pages render at 1300 and 390 px with no problems.
