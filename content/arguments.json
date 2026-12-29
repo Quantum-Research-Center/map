@@ -46,7 +46,8 @@
     "uses": [
       ["hilbert-space", "Quantum amplitudes must be complex.", "A half swap \\(R\\) with \\(R^2=X\\) needs \\((\\det R)^2=-1\\), impossible over the reals."],
       ["observables", "Observables cannot all have values fixed independently of what is measured with them (Kochen–Specker, Mermin–Peres).", "The product of the nine values is \\(+1\\) counted by rows and \\(-1\\) counted by columns."],
-      ["spectral-theorem", "Over the real numbers an operator may have no eigenvector.", "A \\(90^\\circ\\) rotation has \\(\\lambda^2=-1\\), which no real \\(\\lambda\\) satisfies, so the induction needs complex numbers."]
+      ["spectral-theorem", "Over the real numbers an operator may have no eigenvector.", "A \\(90^\\circ\\) rotation has \\(\\lambda^2=-1\\), which no real \\(\\lambda\\) satisfies, so the induction needs complex numbers."],
+      ["stabilizer-codes", "The checks of a stabilizer code must commute with each other.", "On a state left alone by two anticommuting checks, \\(S_1S_2\\ket\\psi=\\ket\\psi\\) and \\(S_1S_2\\ket\\psi=-S_2S_1\\ket\\psi=-\\ket\\psi\\), so there is no such state."]
     ],
     "papers": [
       ["2612.30208", 0, "No fixed assignment of signs can win every round of the Peres–Mermin game.", "The nine signs multiply to \\(-1\\) by rows and \\(+1\\) by columns. The two-qubit observables commute within each setting and realize both product rules."],

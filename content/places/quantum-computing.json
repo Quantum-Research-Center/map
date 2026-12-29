@@ -1094,11 +1094,12 @@
     "pos": [42640, 25460],
     "summary": "Quantum codes defined as the joint \\(+1\\) eigenspace of a commuting group of Pauli operators, the stabilizer; an \\([[n,k,d]]\\) code stores \\(k\\) qubits in \\(n\\) and detects any error acting on fewer than \\(d\\) of them (Gottesman 1996; Calderbank, Rains, Shor and Sloane 1997). Measuring the stabilizer generators reveals which Pauli error occurred without disturbing the encoded state. Almost every code in use, from Shor's nine-qubit code to surface and LDPC codes, is of this kind.",
     "prereqs": ["pauli-gates", "commutators", "knill-laflamme-conditions"],
+    "page": true,
     "sources": ["P. W. Shor, Scheme for reducing decoherence in quantum computer memory, Physical Review A 52, R2493 (1995)", "D. Gottesman, Class of quantum error-correcting codes saturating the quantum Hamming bound, Physical Review A 54, 1862 (1996)", "D. Gottesman, Stabilizer codes and quantum error correction, PhD thesis, California Institute of Technology (1997), arXiv:quant-ph/9705052", "A. R. Calderbank, E. M. Rains, P. W. Shor and N. J. A. Sloane, Quantum error correction and orthogonal geometry, Physical Review Letters 78, 405 (1997)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-20"
+    "updated": "2026-12-29"
   },
   {
     "id": "css-codes",

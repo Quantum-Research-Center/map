@@ -949,3 +949,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Moves: Beam splitters added to "Signed routes cancel" (two identical photons leave together) and to "A unitary keeps every overlap" (why a reflection needs a phase).
 - No new places, and no place moved.
 - Next: a written page for Stabilizer codes.
+
+## 2026-12-29 — Tracks P (Stabilizer codes) and moves
+- Track P: a written page for Stabilizer codes: states described by what leaves them alone, why the checks must commute, how a syndrome finds an error and stays silent about the data, the three-qubit code by hand and the five-qubit code by counting. That the five-qubit code's four checks commute and give the 15 single errors 15 different syndromes was checked by computer.
+- Moves: Stabilizer codes added to "Two computations disagree in sign".
+- No new places, and no place moved.
+- Next: a written page for Thermal states.
