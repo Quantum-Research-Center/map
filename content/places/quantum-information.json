@@ -987,11 +987,12 @@
     "pos": [24220, 43012],
     "summary": "The Gibbs state \\(\\gamma=e^{-\\beta H}/Z\\) at inverse temperature \\(\\beta\\), with \\(Z=\\tr e^{-\\beta H}\\). It has the largest entropy at fixed mean energy and the least free energy, and it is the state a system reaches in weak contact with a large bath. It is also the only kind of state from which no work can be extracted by any cyclic process even with many copies (Pusz and Woronowicz 1978), which is why it is the free state of quantum thermodynamics. Preparing Gibbs states of many-body Hamiltonians on a quantum computer is a leading application, feasible at high temperature and as hard as finding ground states at low temperature.",
     "prereqs": ["density-operator", "hamiltonian"],
-    "sources": ["J. W. Gibbs, Elementary Principles in Statistical Mechanics (Scribner, 1902)", "W. Pusz and S. L. Woronowicz, Passive states and KMS states for general quantum systems, Communications in Mathematical Physics 58, 273 (1978)", "C.-F. Chen, M. J. Kastoryano and A. Gilyén, An efficient and exact noncommutative quantum Gibbs sampler, arXiv:2311.09207 (2023)"],
+    "page": true,
+    "sources": ["J. W. Gibbs, Elementary Principles in Statistical Mechanics (Scribner, 1902)", "W. Pusz and S. L. Woronowicz, Passive states and KMS states for general quantum systems, Communications in Mathematical Physics 58, 273 (1978)", "C.-F. Chen, M. J. Kastoryano and A. Gilyén, An efficient and exact noncommutative quantum Gibbs sampler, arXiv:2311.09207 (2023)", "X. Y. Jin et al., Thermal and residual excited-state population in a 3D transmon qubit, Physical Review Letters 114, 240501 (2015)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "thermalization",

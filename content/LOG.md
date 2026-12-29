@@ -955,3 +955,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Moves: Stabilizer codes added to "Two computations disagree in sign".
 - No new places, and no place moved.
 - Next: a written page for Thermal states.
+
+## 2026-12-29 — Track P (Thermal states)
+- Track P: a written page for Thermal states: the state and its two extremes, why it has the largest entropy at a given energy (with the proof), a superconducting qubit and an optical transition at different temperatures, and part of a larger whole. The populations were computed; the residual population is from Jin et al. 2015, added to the sources.
+- No new places, and no place moved.
+- Next: a written page for Time evolution.
