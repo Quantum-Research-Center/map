@@ -970,3 +970,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Wavefunction: the state seen in the position basis, a density and not a probability, what the phase carries, the Gaussian worked out with numbers for an electron and a grain of sand, and why several particles share one function.
 - No new places, and no place moved.
 - Next: a written page for Dirac notation.
+
+## 2026-12-29 — Track P (Dirac notation)
+- Track P: a written page for Dirac notation: kets and bras, how the order decides the kind of object, the identity as a sum over a basis, a change of basis and the Hadamard gate worked out, and where care is needed.
+- No new places, and no place moved.
+- Next: written pages for Pure states, Bipartite entanglement and POVMs; proof moves for the new pages.

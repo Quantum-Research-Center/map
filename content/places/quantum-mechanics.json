@@ -59,11 +59,12 @@
     "pos": [33421, 28516],
     "summary": "Dirac's notation for vectors and their duals: a ket \\(\\ket{\\psi}\\) is a state vector, a bra \\(\\bra{\\phi}\\) is the map that takes the inner product with \\(\\ket{\\phi}\\), so \\(\\braket{\\phi}{\\psi}\\) is a number and \\(\\ketbra{\\psi}{\\phi}\\) is an operator. It makes the algebra nearly automatic: a projector is \\(\\ketbra{\\psi}{\\psi}\\), the identity is \\(\\sum_i\\ketbra{i}{i}\\) for any orthonormal basis, and inserting that sum changes basis.",
     "prereqs": ["state-vectors", "inner-product"],
+    "page": true,
     "sources": ["P. A. M. Dirac, A new notation for quantum mechanics, Mathematical Proceedings of the Cambridge Philosophical Society 35, 416 (1939)", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "inner-product",
