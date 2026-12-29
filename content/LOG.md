@@ -960,3 +960,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Thermal states: the state and its two extremes, why it has the largest entropy at a given energy (with the proof), a superconducting qubit and an optical transition at different temperatures, and part of a larger whole. The populations were computed; the residual population is from Jin et al. 2015, added to the sources.
 - No new places, and no place moved.
 - Next: a written page for Time evolution.
+
+## 2026-12-29 — Track P (Time evolution)
+- Track P: a written page for Time evolution: one operator for all states, constant and changing Hamiltonians, why the order of the steps matters, and where unitary evolution ends. The worked example, two pulses in either order, and the 1/n error of the repeated short steps were checked numerically.
+- No new places, and no place moved.
+- Next: written pages for Wavefunction and Dirac notation.

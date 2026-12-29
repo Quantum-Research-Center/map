@@ -459,11 +459,12 @@
     "pos": [39559, 44108],
     "summary": "The map that carries a closed system's state from one time to another, \\(\\ket{\\psi(t)}=U(t)\\ket{\\psi(0)}\\), with \\(U(t)\\) unitary: \\(e^{-iHt/\\hbar}\\) for a constant Hamiltonian and a time-ordered exponential when it changes. Because the map is unitary, evolution is reversible and preserves how distinguishable states are, so a closed system never loses information; loss appears only when the system is part of something larger. The gates of a quantum computer are time evolution under engineered Hamiltonians.",
     "prereqs": ["schrodinger-equation", "unitary-operators"],
+    "page": true,
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 2", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "hamiltonian",
