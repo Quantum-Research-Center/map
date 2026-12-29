@@ -176,20 +176,22 @@ html[data-theme=dark] :is(.qmap, .qmap-bar) { --qmap-thread-1: #ff922b; --qmap-t
 .qmap-hood-node:hover text, .qmap-hood-node:focus-visible text { text-decoration: underline; }
 .qmap-hood-node:focus-visible circle { stroke: var(--focus); stroke-width: 3; }
 
-/* Topic types (§A2): marker colour and shape. Palette checked for colour-vision separation in both themes; the
-   shapes carry the type as well, so it never rests on colour alone. */
-.qmap { --qmap-type-area: #b54247; --qmap-type-method: #00879e; --qmap-type-object: #8b8d00; --qmap-type-principle: #8873d8; }
-html[data-theme=dark] .qmap { --qmap-type-area: #cf6872; --qmap-type-method: #00a4a4; --qmap-type-object: #a8a030; --qmap-type-principle: #948fee; }
-/* A chosen course's learning path: an orange no field, layer or route uses, so the path stands out on every field. */
+/* A chosen course's learning path, and the next topics from a selected place: an orange no field, layer or route uses,
+   so it stands out on every field. */
 .qmap { --qmap-path: #e0560b; }
 html[data-theme=dark] .qmap { --qmap-path: #ffa04d; }
 .qmap-types ul { list-style: none; margin: 4px 0 0; padding: 0; font-size: 13px; }
 .qmap-types li { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; }
-.qmap-types svg { width: 14px; height: 14px; flex: none; margin-top: 2px; }
-.qmap-type-area { fill: var(--qmap-type-area); }
-.qmap-type-method { fill: var(--qmap-type-method); }
-.qmap-type-object { fill: var(--qmap-type-object); }
-.qmap-type-principle { fill: var(--qmap-type-principle); }
+.qmap-types svg { width: 16px; height: 16px; flex: none; margin-top: 2px; fill: var(--ink-soft); }
+.qmap-types .qmap-key-path { stroke: var(--blue-strong); stroke-width: 3; }
+.qmap-types .qmap-key-step { fill: var(--blue-strong); }
+.qmap-types .qmap-key-next { fill: var(--card); stroke: var(--qmap-path); stroke-width: 2.5; }
+/* The learning path in the place card, in the colours the map draws it in. */
+.qmap-trail { margin: 0 0 14px; font-size: 14px; }
+.qmap-trail details, .qmap-trail p { margin: 6px 0; }
+.qmap-dot { display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 50%; background: var(--blue-strong); }
+.qmap-dot.is-next { box-sizing: border-box; background: var(--card); border: 2.5px solid var(--qmap-path); }
+.qmap-path { margin: 6px 0; padding-left: 26px; }
 .qmap-card .qmap-field-head { margin: 8px 0 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
 .qmap-card p.summary + p { margin-top: 10px; }
 .qmap-card .qmap-assumes { margin: 8px 0 0; font-size: 13px; color: var(--ink-soft); }

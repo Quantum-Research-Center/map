@@ -27,17 +27,12 @@
     concept: {weight: 400, size: 12, colour: 'soft', r: 2.5},
   };
   const LEAF = {weight: 400, size: 11, colour: 'muted', r: 2};
-  // A topic's marker shows its type (§A2) by colour and by shape, so the type never rests on colour alone:
-  // an area (a small field of its own) is a large disc, a method a square, an object a small disc, a principle or
-  // effect a diamond. TYPE_MARK is each marker's half-width in pixels.
-  const TYPE_MARK = {area: 5, method: 3.5, object: 3, principle: 4.5};
+  // A topic's disc grows with its importance (§A6), from how much of the map rests on it: build.py gives each a size, 1 to 5.
+  const SIZE = [0, 2.6, 3.6, 4.8, 6.2, 8];
   const TYPE_NAME = {area: 'Area', method: 'Method', object: 'Object', principle: 'Principle or effect'};
-  function marker(x, y, type, r) {
-    const h = type ? TYPE_MARK[type] : r;
-    if (type === 'method') ctx.rect(x - h, y - h, 2 * h, 2 * h);
-    else if (type === 'principle') { ctx.moveTo(x, y - h); ctx.lineTo(x + h, y); ctx.lineTo(x, y + h); ctx.lineTo(x - h, y); ctx.closePath(); }
-    else ctx.arc(x, y, h, 0, 2 * Math.PI);
-  }
+  const radius = p => SIZE[p.i] || styleOf(p.kind).r;
+  const DIM = 0.28;            // how strongly the rest of the map is drawn while a learning path is lit
+  const NEXT = 4;              // how many next topics a selection lights
   const styleOf = kind => STYLE[KIND[kind]] || LEAF;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const fade = (from, z) => clamp((z - from + FADE) / FADE, 0, 1);
@@ -55,7 +50,6 @@
       layer: {courses: v('--blue-strong'), news: v('--warm'), research: v('--violet'), tools: v('--section-heading'), progress: v('--topic-information')},
       dark: document.documentElement.dataset.theme === 'dark', land: continents.map(c => v(c.colour)),
       family: getComputedStyle(host).fontFamily || 'system-ui, sans-serif',
-      type: (meta.types || []).map(t => getComputedStyle(host).getPropertyValue(`--qmap-type-${t}`).trim() || '#888'),
       path: getComputedStyle(host).getPropertyValue('--qmap-path').trim() || '#e0560b',
       thread: Array.from({length: 14}, (_, i) => i).map(i => getComputedStyle(host).getPropertyValue(`--qmap-thread-${i}`).trim() || '#888'),
     };
@@ -220,7 +214,7 @@
   let queue = [], inflight = 0, waiters = [];
   function prepare(d) {
     return {
-      places: d.p.map(r => ({id: r[0], name: r[1], kind: r[2], x: r[3], y: r[4], minzoom: r[5], rank: r[6], c: r[7], t: r[9] ?? -1})),
+      places: d.p.map(r => ({id: r[0], name: r[1], kind: r[2], x: r[3], y: r[4], minzoom: r[5], rank: r[6], c: r[7], t: r[9] ?? -1, i: r[10] || 0})),
       borders: d.b.map(r => ({id: r[0], level: r[1], from: r[2], x1: r[3], y1: r[4], x2: r[5], y2: r[6]})),
       roads: (d.r || []).map(r => ({id: r[0], kind: r[1], from: r[2], x1: r[3], y1: r[4], x2: r[5], y2: r[6], a: r[7], b: r[8], cross: r[9]})),
     };
@@ -329,9 +323,10 @@
     const sel = selection && selection.e;
     const district = sel && selection.district;
     if (district) drawDistrict(district);
-    drawRoads(roads, z, sel && sel.id, inView);
+    const trail = trailShown();
+    if (!trail) drawRoads(roads, z, inView);   // with a path lit, only its own roads are drawn
     const stations = drawThreads();
-    const routeMarks = drawRoute();
+    const routeMarks = drawRoute(), trailMarks = drawTrail(trail);
     const districtMarks = new Map((district ? district.c : []).map(([id]) => [id, {e: index.byId.get(id)}]).filter(([, d]) => d.e));
     if (sel && selection.shape) {
       ctx.beginPath();
@@ -364,12 +359,12 @@
         const x = sx(c.pos[0]), y = sy(c.pos[1]), w = measure(c.name, font);
         ctx.font = font;
         ctx.letterSpacing = '0px';
-        if (capitals > 0.4) {
+        if (capitals > 0.4 && !trail) {   // a lit path's names come before the fields'
           const box = [x - w / 2, y - size / 2, x + w / 2, y + size / 2];
           claim(box);
           hits.push({id: c.id, b: box});
         }
-        ctx.globalAlpha = capitals;
+        ctx.globalAlpha = capitals * (trail ? DIM : 1);
         ctx.fillStyle = palette.land[i];
         ctx.fillText(c.name, x, y);
       });
@@ -377,14 +372,14 @@
 
     const visible = [...places.values()].filter(p => p.minzoom - FADE <= z && inView(p.x, p.y, 40 / s));
     if (sel && sel.kind !== 0 && !places.has(sel.id) && inView(sel.x, sel.y, 40 / s)) visible.push({...sel, rank: -1});
-    for (const [marks, rank] of [[routeMarks, -0.5], [stations, -0.4], [districtMarks, -0.3]]) {  // route steps and thread stations are
+    for (const [marks, rank] of [[routeMarks, -0.5], [trailMarks, -0.5], [stations, -0.4], [districtMarks, -0.3]]) {  // route steps and thread stations are
       for (const [id, mark] of marks) {                                     // labelled at any zoom, when there is room
         const known = visible.find(p => p.id === id);
         if (known) known.rank = Math.min(known.rank, rank);
         else if (inView(mark.e.x, mark.e.y, 40 / s)) visible.push({...mark.e, rank});
       }
     }
-    const selId = sel && sel.id, alpha = p => p.id === selId || routeMarks.has(p.id) || stations.has(p.id) || districtMarks.has(p.id) ? 1 : fade(p.minzoom, z);
+    const selId = sel && sel.id, alpha = p => p.id === selId || routeMarks.has(p.id) || stations.has(p.id) || districtMarks.has(p.id) || trailMarks.has(p.id) ? 1 : fade(p.minzoom, z) * (trail ? DIM : 1);
     visible.sort((p, q) => (q.id === selId) - (p.id === selId) || p.rank - q.rank);  // the selection labels first
     for (const [id, mark] of routeMarks) {
       const x = sx(mark.e.x), y = sy(mark.e.y), r = mark.r;
@@ -415,17 +410,21 @@
       const st = styleOf(p.kind);
       if (st.region || routeMarks.has(p.id)) continue;  // regions are named, not marked; route steps are numbered
       ctx.globalAlpha = alpha(p);
-      const type = p.t >= 0 ? meta.types[p.t] : null;
-      ctx.fillStyle = type ? palette.type[p.t] : palette.land[p.c];
+      const x = sx(p.x), y = sy(p.y), mark = trailMarks.get(p.id), r = (mark ? mark.r : radius(p)) + 1;
       ctx.beginPath();
-      marker(sx(p.x), sy(p.y), type, st.r);
+      ctx.arc(x, y, r - 1, 0, 2 * Math.PI);
+      ctx.fillStyle = !mark ? palette.land[p.c] : mark.next ? palette.card : palette.route;
       ctx.fill();
-      const x = sx(p.x), y = sy(p.y), r = (type ? TYPE_MARK[type] : st.r) + 1;
+      if (mark && mark.next) {   // a next topic is hollow, so path and next never differ by colour alone
+        ctx.strokeStyle = palette.path;
+        ctx.lineWidth = 2.5;
+        ctx.stroke();
+      }
       claim([x - r, y - r, x + r, y + r]);  // no label may cover a marker
       hits.push({id: p.id, b: [x - r - 4, y - r - 4, x + r + 4, y + r + 4]});
       if (p.id === selId) {
         ctx.beginPath();
-        ctx.arc(x, y, st.r + 4, 0, 2 * Math.PI);
+        ctx.arc(x, y, r + 3, 0, 2 * Math.PI);
         ctx.globalAlpha = 1;
         ctx.strokeStyle = palette.heading;
         ctx.lineWidth = 2;
@@ -455,8 +454,9 @@
     const badges = drawBadges(z, inView, claim, free);
     ctx.textAlign = 'left';
     for (const p of visible) {
-      const mark = routeMarks.get(p.id) || (stations.has(p.id) && {r: stations.get(p.id).ts.length > 1 ? 8 : 6});
-      const st = mark ? {...styleOf(p.kind), r: mark.r, caps: false, region: false, last: undefined} : styleOf(p.kind);
+      const mark = routeMarks.get(p.id) || (stations.has(p.id) && {r: stations.get(p.id).ts.length > 1 ? 8 : 6}) || trailMarks.get(p.id);
+      const st = mark ? {...styleOf(p.kind), r: mark.r, caps: false, region: false, last: undefined} : {...styleOf(p.kind), r: radius(p)};
+      if (p.id === selId && !st.region) st.r += 4;   // clear of the ring round the selection
       if (st.last !== undefined && z > p.minzoom + st.last && p.id !== selId) continue;
       const x = sx(p.x), y = sy(p.y), text = st.caps ? p.name.toUpperCase() : p.name;
       const font = `${st.weight} ${st.size}px ${palette.family}`;
@@ -487,19 +487,17 @@
     ctx.moveTo(sx(x1), sy(y1));
     ctx.quadraticCurveTo(sx(cx), sy(cy), sx(x2), sy(y2));
   }
-  // Roads: prerequisite roads solid, related roads dashed; wider for roads between larger places.
-  // Roads at the selected place are drawn in its field's colour, so its connections stand out. A road between two
-  // fields is drawn only then (or on a route): foundations feed every field, and their roads would net the sea.
-  function drawRoads(roads, z, selId, inView) {
-    const groups = new Map(), mine = [];
+  // Roads with nothing selected: a faint hint of what builds on what. Only prerequisite roads with an end on screen,
+  // and none between two fields: foundations feed every field, and their roads would net the sea. Selecting a place
+  // replaces them all with its learning path (drawTrail).
+  function drawRoads(roads, z, inView) {
+    const groups = new Map();
     for (const r of roads.values()) {
       const a = fade(r.from, z);
       if (!a) continue;
-      if (selId && (r.a === selId || r.b === selId)) { mine.push(r); continue; }
-      if (r.cross) continue;
-      const through = !inView(r.x1, r.y1) && !inView(r.x2, r.y2);  // passing through: neither end is on screen
-      const key = r.kind + '|' + r.from + '|' + a.toFixed(2) + '|' + through;
-      if (!groups.has(key)) groups.set(key, {kind: r.kind, from: r.from, a: through ? a * 0.45 : a, list: []});
+      if (r.cross || r.kind || (!inView(r.x1, r.y1) && !inView(r.x2, r.y2))) continue;
+      const key = r.from + '|' + a.toFixed(2);
+      if (!groups.has(key)) groups.set(key, {from: r.from, a, list: []});
       groups.get(key).list.push(r);
     }
     const width = from => from <= 2 ? 2.2 : from <= 4 ? 1.6 : from <= 6 ? 1.2 : 1;
@@ -508,23 +506,10 @@
     for (const g of groups.values()) {
       ctx.beginPath();
       for (const r of g.list) curve(r.x1, r.y1, r.x2, r.y2);
-      ctx.globalAlpha = g.a * (g.kind ? 0.22 : 0.3);
+      ctx.globalAlpha = g.a * 0.1;
       ctx.lineWidth = width(g.from);
-      ctx.setLineDash(g.kind ? [3, 4] : []);
       ctx.stroke();
     }
-    if (mine.length) {
-      ctx.strokeStyle = palette.land[selection.e.c];
-      for (const r of mine) {
-        ctx.beginPath();
-        curve(r.x1, r.y1, r.x2, r.y2);
-        ctx.globalAlpha = 0.85;
-        ctx.lineWidth = width(r.from) + 1;
-        ctx.setLineDash(r.kind ? [3, 4] : []);
-        ctx.stroke();
-      }
-    }
-    ctx.setLineDash([]);
     ctx.lineCap = 'butt';
   }
   // Layers (§A6): a count badge per layer at each place that has something in it. What belongs to a place not yet
@@ -919,7 +904,7 @@
   // An area's district (§A6): its topics are placed by learning order, so it is drawn on selection only, as the
   // cells of its topics, shaded in the area colour, and a dotted link from each topic to its area.
   function drawDistrict(d) {
-    const colour = palette.type[(meta.types || []).indexOf('area')] || palette.muted;
+    const colour = palette.land[selection.e.c];
     ctx.fillStyle = ctx.strokeStyle = colour;
     for (const [, poly] of d.c) {
       ctx.beginPath();
@@ -1144,15 +1129,10 @@
     if (list.length) loadMathJax().then(() => MathJax.typesetPromise(list)).catch(() => {});
   }
 
-  // The route: its roads in the route colour (dashed where they leave something you already know), each with an
-  // arrowhead where it reaches the step that needs it, and one midway on a long road, so the direction of reading
-  // shows without the numbers; and a map of place id → {e, n, r} for the numbered step markers (n = 0 marks a known
-  // place the route starts from).
-  function drawRoute() {
-    const marks = new Map();
-    if (!dir.open || !dir.steps.length || !index) return marks;
-    const last = dir.steps[dir.steps.length - 1];
-    ctx.strokeStyle = ctx.fillStyle = palette.route;
+  // One road of a route or learning path, from p to the place q that needs it, whose marker has radius r. Dashed (known)
+  // where it leaves something already known, or leads on to a next topic.
+  function drawArrow(p, q, {colour, r, known = false}) {
+    ctx.strokeStyle = ctx.fillStyle = colour;
     ctx.lineCap = 'round';
     const head = (x, y, ux, uy, size) => {   // a filled arrowhead with its tip at (x, y), pointing along (ux, uy)
       ctx.beginPath();
@@ -1162,34 +1142,85 @@
       ctx.closePath();
       ctx.fill();
     };
-    for (const [a, b, known] of dir.edges) {
-      const p = index.byId.get(a), q = index.byId.get(b);
-      ctx.beginPath();
-      curve(p.x, p.y, q.x, q.y);
-      ctx.globalAlpha = known ? 0.55 : 0.75;
-      ctx.lineWidth = known ? 2 : 3.5;
-      ctx.setLineDash(known ? [5, 5] : []);
-      ctx.stroke();
-      // Screen points of the curve; its tangent at t is 2(1−t)(C−P0) + 2t(P2−C).
-      const [cx, cy] = control(p.x, p.y, q.x, q.y);
-      const x0 = sx(p.x), y0 = sy(p.y), x1 = sx(cx), y1 = sy(cy), x2 = sx(q.x), y2 = sy(q.y);
-      const at = t => [(1 - t) ** 2 * x0 + 2 * t * (1 - t) * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * y1 + t * t * y2];
-      const dirAt = t => {
-        const dx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1), dy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), d = Math.hypot(dx, dy) || 1;
-        return [dx / d, dy / d];
-      };
-      const length = Math.hypot(x2 - x0, y2 - y0), r = b === last ? 11 : 9, size = known ? 8 : 10;
-      if (length < r + size + 14) continue;      // too short on screen to carry an arrow
-      ctx.setLineDash([]);
+    ctx.beginPath();
+    curve(p.x, p.y, q.x, q.y);
+    ctx.globalAlpha = known ? 0.55 : 0.75;
+    ctx.lineWidth = known ? 2 : 3.5;
+    ctx.setLineDash(known ? [5, 5] : []);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // Screen points of the curve; its tangent at t is 2(1−t)(C−P0) + 2t(P2−C).
+    const [cx, cy] = control(p.x, p.y, q.x, q.y);
+    const x0 = sx(p.x), y0 = sy(p.y), x1 = sx(cx), y1 = sy(cy), x2 = sx(q.x), y2 = sy(q.y);
+    const at = t => [(1 - t) ** 2 * x0 + 2 * t * (1 - t) * x1 + t * t * x2, (1 - t) ** 2 * y0 + 2 * t * (1 - t) * y1 + t * t * y2];
+    const dirAt = t => {
+      const dx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1), dy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), d = Math.hypot(dx, dy) || 1;
+      return [dx / d, dy / d];
+    };
+    const length = Math.hypot(x2 - x0, y2 - y0), size = known ? 8 : 10;
+    if (length >= r + size + 14) {               // else too short on screen to carry an arrow
       ctx.globalAlpha = known ? 0.7 : 0.95;
       let t = 1;                                 // step back along the curve until clear of the target's marker
       while (t > 0.5 && Math.hypot(at(t)[0] - x2, at(t)[1] - y2) < r + 3) t -= 0.01;
       head(...at(t), ...dirAt(t), size);
       if (length > 220) head(...at(0.55), ...dirAt(0.55), size);
     }
-    ctx.setLineDash([]);
     ctx.globalAlpha = 1;
     ctx.lineCap = 'butt';
+  }
+  // The learning path of the selected place (§A6): the longest chain of prerequisites that ends there, first step
+  // first, and the topics to take next. A theorem or concept with no roads of its own hangs from the topic it is in.
+  // Places marked learned are left out of the path, so it shortens as the reader goes.
+  function trailOf(routes, id) {
+    if (!routes.lead) {
+      routes.lead = {};
+      for (const [x, pre] of Object.entries(routes.pre)) for (const p of pre) (routes.lead[p] = routes.lead[p] || []).push(x);
+    }
+    const size = x => index.byId.get(x).i, name = x => index.byId.get(x).name;
+    let base = id;
+    while (base && !routes.pre[base] && !routes.lead[base]) base = index.byId.get(base).parent;
+    if (!base || index.byId.get(base).kind < KIND.indexOf('topic')) return null;
+    const chains = new Map();
+    const at = x => index.byId.get(x).c === index.byId.get(base).c;   // of equal chains, the one through the place's own field
+    const chainTo = x => {
+      if (!chains.has(x)) {
+        const before = (routes.pre[x] || []).filter(p => !learned.has(p)).map(p => [p, chainTo(p)])
+          .sort(([a, p], [b, q]) => q.length - p.length || at(b) - at(a) || size(b) - size(a) || name(a).localeCompare(name(b)));
+        chains.set(x, [...(before.length ? before[0][1] : []), x]);
+      }
+      return chains.get(x);
+    };
+    const steps = [...chainTo(base), ...(base === id ? [] : [id])];
+    // Next: what builds directly on it, the important first, less half a size for each other topic still missing.
+    const have = [...learned, id, base], known = new Set(route(routes, have, null).done);
+    const score = new Map((routes.lead[base] || []).filter(x => !learned.has(x))
+      .map(x => [x, size(x) - (route(routes, [...known], x).steps.length - 1) / 2]));
+    const next = [...score.keys()].sort((a, b) => score.get(b) - score.get(a) || name(a).localeCompare(name(b))).slice(0, NEXT);
+    return {id, base, steps, next, needs: route(routes, [...learned], base).steps.filter(x => x !== base).length};
+  }
+  // Directions, an area's district and a course each draw their own path, and take the learning path's place.
+  const trailShown = () => selection && selection.trail && !dir.open && !selection.district && !(layers.has('courses') && course)
+    ? selection.trail : null;
+  function drawTrail(trail) {   // place id → {e, r, next} for its markers
+    const marks = new Map();
+    if (!trail) return marks;
+    const put = (id, next) => { const e = index.byId.get(id); marks.set(id, {e, next, r: Math.max(radius(e), id === trail.id ? 7 : 4.5)}); };
+    trail.steps.forEach(id => put(id, false));
+    trail.next.forEach(id => put(id, true));
+    for (const id of trail.next) drawArrow(index.byId.get(trail.base), index.byId.get(id), {colour: palette.path, r: marks.get(id).r, known: true});
+    trail.steps.slice(1).forEach((id, i) => drawArrow(index.byId.get(trail.steps[i]), index.byId.get(id), {colour: palette.route, r: marks.get(id).r}));
+    return marks;
+  }
+  // The route: its roads in the route colour (dashed where they leave something you already know), each with an
+  // arrowhead where it reaches the step that needs it, and one midway on a long road, so the direction of reading
+  // shows without the numbers; and a map of place id → {e, n, r} for the numbered step markers (n = 0 marks a known
+  // place the route starts from).
+  function drawRoute() {
+    const marks = new Map();
+    if (!dir.open || !dir.steps.length || !index) return marks;
+    const last = dir.steps[dir.steps.length - 1];
+    for (const [a, b, known] of dir.edges)
+      drawArrow(index.byId.get(a), index.byId.get(b), {colour: palette.route, r: b === last ? 11 : 9, known});
     for (const id of dir.from) marks.set(id, {e: index.byId.get(id), n: 0, r: 6});
     dir.steps.forEach((id, i) => marks.set(id, {e: index.byId.get(id), n: i + 1, r: i === dir.steps.length - 1 ? 11 : 9}));
     return marks;
@@ -1226,7 +1257,7 @@
       const byId = new Map(), former = new Map();
       const rows = parts.flat().sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);   // one order, as before the split
       for (const r of rows) {
-        const e = {id: r[0], name: r[1], aliases: r[2], kind: r[3], c: r[4], minzoom: r[5], x: r[6], y: r[7], parent: r[8], t: r[10] ?? -1};
+        const e = {id: r[0], name: r[1], aliases: r[2], kind: r[3], c: r[4], minzoom: r[5], x: r[6], y: r[7], parent: r[8], t: r[10] ?? -1, i: r[11] || 0};
         e.keys = [e.name, ...e.aliases].map(norm);
         byId.set(e.id, e);
         for (const f of r[9]) former.set(f, e.id);
@@ -1306,7 +1337,7 @@
     id = resolve(id);
     const e = id && ix.byId.get(id);
     if (!e) return false;
-    selection = {id, e, shape: null, district: null};
+    selection = {id, e, shape: null, district: null, trail: null};
     threadView = null;
     projectView = null;
     if (!dir.open) renderCard(e, null, focus);
@@ -1314,12 +1345,10 @@
     if (fly) go(targetFor(e), instant);
     writeHash(true);
     request();
-    const data = await cardData(e);
+    const [data, routes] = await Promise.all([cardData(e), loadRoutes()]);
     if (!selection || selection.id !== id) return true;
-    selection.shape = data.t || null;
-    if (data.dist) loadDistricts().then(all => {
-      if (selection && selection.id === id) { selection.district = all[data.dist] || null; request(); }
-    });
+    selection.trail = trailOf(routes, id);
+    selection.shape = KIND[e.kind] === 'continent' || KIND[e.kind] === 'subfield' ? data.t || null : null;
     if (!dir.open) renderCard(e, data, false);
     request();
     return true;
@@ -1363,7 +1392,9 @@
   const HOOD = {each: 5, related: 3, row: 26};
   function neighbourhood(e, data) {
     const pick = ids => (ids || []).map(id => index.byId.get(id)).filter(Boolean);
-    const pre = pick(data.pre), lead = pick(data.lead), rel = pick(data.rel);
+    const pre = pick(data.pre), rel = pick(data.rel);
+    const next = new Set(selection && selection.e === e && selection.trail ? selection.trail.next : []);
+    const lead = pick([...next, ...(data.lead || []).filter(id => !next.has(id))]);   // the lit next topics come first
     if (!pre.length && !lead.length && !rel.length) return null;
     const NS = 'http://www.w3.org/2000/svg';
     const svg = (tag, attrs = {}, ...kids) => {
@@ -1409,6 +1440,24 @@
     out.append(svg('circle', {cx, cy: mid, r: 9, class: 'qmap-hood-here', style: `fill:${colour(e)}`}));
     return out;
   }
+  function pathSection(trail) {   // the learning path the map has lit, in words
+    const list = ids => el('ol', {className: 'qmap-path'}, ...ids.map(id => el('li', {}, placeButton(id))));
+    const before = trail.steps.length - 1, all = trail.needs + (trail.base === trail.id ? 0 : 1);
+    const frame = () => {
+      selection.district = null;
+      const pts = [...trail.steps, ...trail.next].map(id => index.byId.get(id));
+      const box = [Math.min(...pts.map(p => p.x)), Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.x)), Math.max(...pts.map(p => p.y))];
+      const pad = Math.max(box[2] - box[0], box[3] - box[1], 2000) * 0.1;
+      go(framing([box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad], 6));
+    };
+    return [el('div', {className: 'qmap-trail'},
+      ...(before ? [el('details', {}, el('summary', {}, el('span', {className: 'qmap-dot', ariaHidden: 'true'}),
+        `Learning path: ${before} step${before > 1 ? 's' : ''} before this`), list(trail.steps),
+        ...(all > before ? [el('p', {className: 'meta', textContent: `The longest chain of what it needs. Directions lists all ${all}.`})] : []))] : []),
+      ...(trail.next.length ? [el('p', {className: 'qmap-next'}, el('span', {className: 'qmap-dot is-next', ariaHidden: 'true'}), 'Next: ',
+        ...trail.next.flatMap((id, i) => i ? [', ', placeButton(id)] : [placeButton(id)]))] : []),
+      ...(before || trail.next.length ? [el('button', {type: 'button', className: 'qmap-link', textContent: 'Show the whole path', onclick: frame})] : []))];
+  }
   function renderCard(e, data, focus) {
     const crumbs = chain(e);
     const title = el('h2', {id: 'qmap-card-title', textContent: e.name, tabindex: '-1'});
@@ -1424,11 +1473,14 @@
     nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + standing + typed + also}));
     const hood = data && neighbourhood(e, data);
     if (hood) nodes.push(hood);
+    const trail = data && selection && selection.e === e && selection.trail;
+    if (trail) nodes.push(...pathSection(trail));
     if (e.kind) {
       const mark = el('button', {type: 'button', className: 'qmap-learned', ariaPressed: String(learned.has(e.id)),
         textContent: learned.has(e.id) ? 'Learned ✓' : 'Mark as learned'});
       mark.onclick = () => {
         setLearned(e.id, !learned.has(e.id));
+        loadRoutes().then(routes => { if (selection && selection.e === e) { selection.trail = trailOf(routes, e.id); request(); } });
         mark.setAttribute('aria-pressed', String(learned.has(e.id)));
         mark.textContent = learned.has(e.id) ? 'Learned ✓' : 'Mark as learned';
       };
@@ -1485,7 +1537,9 @@
         const name = index.byId.get(data.dist).name;
         nodes.push(el('p', {className: 'qmap-more'}, el('button', {type: 'button', className: 'qmap-link',
           textContent: `Show all of ${name} on the map`, onclick: async () => {
-            const pts = (await loadDistricts())[data.dist].c.map(([id]) => index.byId.get(id)).filter(Boolean);
+            const district = (await loadDistricts())[data.dist];
+            if (selection && selection.id === e.id) selection.district = district;
+            const pts = district.c.map(([id]) => index.byId.get(id)).filter(Boolean);
             const box = [Math.min(...pts.map(q => q.x)), Math.min(...pts.map(q => q.y)), Math.max(...pts.map(q => q.x)), Math.max(...pts.map(q => q.y))];
             const pad = Math.max(box[2] - box[0], box[3] - box[1], 2000) * 0.12;   // room for the labels at the edges
             go(framing([box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad], 6));
@@ -1748,6 +1802,7 @@
     highlighted: () => highlight ? [...highlight.topics] : [],
     stations: () => { const out = {}; if (threadData) for (const [id, list] of threadData.at) out[id] = list.map(([t]) => t.id); return out; },
     learned: () => [...learned],
+    trail: () => { const t = trailShown(); return t && {steps: [...t.steps], next: [...t.next], needs: t.needs}; },
     badges: () => { const z = view.z, out = {}; if (!layers.size || !layerData) return out;
       for (const [layer, counts] of Object.entries(rollup(z).counts)) out[layer] = Object.fromEntries(counts); return out; },
     directions: () => ({open: dir.open, from: [...dir.from], to: dir.to, steps: [...dir.steps], effort: dir.effort}),

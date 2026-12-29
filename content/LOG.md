@@ -1005,3 +1005,11 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Controlled-NOT gate: the gate and what linearity makes of it, influence in both directions, how errors travel, a SWAP from three CNOT gates and what it costs on a chip, and why the gate is enough. The circuit and the rules for errors were checked numerically. Moves: added to "Apply linearity to a superposition".
 - No new places, and no place moved.
 - Next: written pages for POVMs, Kraus operators, Spin and Angular momentum.
+
+## 2026-12-30 — Learning paths, next topics and importance (interface)
+- Asked for by the editor: selecting a place lights its learning path and some next topics, and dots are sized by importance (§A6).
+- Selecting a topic, or anything inside one, draws the longest chain of prerequisites to it and up to four next topics; the rest of the map fades and no other road is drawn. The card says the same in words, with a button that frames the whole path. Before, selecting Density operator left 387 roads in view.
+- Topic discs have five sizes from `importance` in `build.py`, in the field's colour. The four shapes and colours for topic types are gone from the map; the card still names the type.
+- With nothing selected, only prerequisite roads with an end on screen are drawn, fainter.
+- An area's district, and the territory outline of a topic with places inside it, are no longer drawn on selection; the card's *Show all of …* button draws the district.
+- No place added or moved.

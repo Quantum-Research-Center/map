@@ -1864,6 +1864,34 @@ def ranks(m):
     return {pid: i for i, pid in enumerate(order)}
 
 
+IMPORTANCE_SHARES = (.05, .13, .30, .60)   # the share of topics at size 5, at 4 or more, at 3 or more, at 2 or more
+
+
+def importance(m):
+    """How large each topic is drawn, 1 to 5 (§A6): by what rests on it. A topic scores 2 for each topic that needs it
+    directly, the square root of the number that need it at any remove, 1.5 for each place inside it and 1 for each topic
+    in its area. Sizes are shares of the ranking, so the map keeps a few large places however much it grows."""
+    topics = [pid for pid, p in m.places.items() if p['kind'] == 'topic']
+    direct, members = defaultdict(set), Counter(p.get('area') for p in m.places.values())
+    for pid, p in m.places.items():
+        for x in p.get('prereqs', []):
+            direct[x].add(pid)
+
+    def under(start, step):
+        seen, stack = set(), [start]
+        while stack:
+            for x in step(stack.pop()):
+                if x not in seen:
+                    seen.add(x)
+                    stack.append(x)
+        return len(seen)
+    score = {pid: 2 * len(direct[pid]) + math.sqrt(under(pid, lambda x: direct.get(x, ())))
+             + 1.5 * under(pid, lambda x: m.children[x]) + members[pid] for pid in topics}
+    ranking = sorted(score.values(), reverse=True)
+    bars = [ranking[min(int(len(ranking) * share), len(ranking) - 1)] for share in IMPORTANCE_SHARES] if ranking else []
+    return {pid: 1 + sum(s > bar for bar in bars) for pid, s in score.items()}
+
+
 def border_segments(m):
     """Borders between sibling territories, each shared edge once: (level, from zoom, x1, y1, x2, y2)."""
     if m.trajectory():
@@ -1943,7 +1971,7 @@ def build_tiles(m, out):
     target = out / 'tiles'
     if target.exists():
         shutil.rmtree(target)
-    rank = ranks(m)
+    rank, size_of = ranks(m), importance(m)
     continent = {c['id']: i for i, c in enumerate(m.world)}
     placed = [pid for pid, p in m.places.items() if 'pos' in p and p['kind'] != 'continent']
     top = max([m.places[pid]['minzoom'] for pid in placed] + [2])
@@ -1952,7 +1980,8 @@ def build_tiles(m, out):
         p = m.places[pid]
         x, y = p['pos']
         row = [pid, p['name'], KIND_ORDER.index(p['kind']), x, y, p['minzoom'], rank[pid],
-               continent[m.continent(pid)], m.depth(pid), TOPIC_TYPES.index(p['type']) if 'type' in p else -1]
+               continent[m.continent(pid)], m.depth(pid), TOPIC_TYPES.index(p['type']) if 'type' in p else -1,
+               size_of.get(pid, 0)]
         for z in range(p['minzoom'], top + 1):
             size = WORLD / 2 ** z
             tiles[(z, int(x // size), int(y // size))]['p'].append(row)
@@ -2327,13 +2356,14 @@ def build_index(m, out, pages=None, walk=None):
         return root
     args = argument_links(m)
     strats = strategy_links(m)
+    size_of = importance(m)
     search, cards = defaultdict(list), defaultdict(dict)
     for pid, p in sorted(m.places.items()):
         if 'pos' not in p:
             continue
         search[m.continent(pid)].append([pid, p['name'], p.get('aliases', []), KIND_ORDER.index(p['kind']), continent[m.continent(pid)],
                        p['minzoom'], *p['pos'], p.get('parent'), p.get('former_ids', []),
-                       TOPIC_TYPES.index(p['type']) if 'type' in p else -1])
+                       TOPIC_TYPES.index(p['type']) if 'type' in p else -1, size_of.get(pid, 0)])
         card = {'s': p.get('summary', ''), 'st': p['status'], 'sd': p.get('standing'), 'as': p.get('assumes'), 'pre': p.get('prereqs', []), 'lead': by_name(leads[pid]),
                 'rel': p.get('related', []), 'also': p.get('also_in', []), 'kids': by_name(m.children[pid]),
                 'ar': p.get('area', ''), 'mem': by_name(members[pid]),

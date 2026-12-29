@@ -324,6 +324,18 @@ class IndexTests(unittest.TestCase):
         self.assertNotIn('t', cards['alpha-0'])
         self.assertEqual(len(cards['alpha']['kids']), 8)
 
+    def test_a_topic_is_drawn_larger_the_more_rests_on_it(self):
+        m = qmap.load()
+        size = qmap.importance(m)
+        self.assertEqual(set(size), {pid for pid, p in m.places.items() if p['kind'] == 'topic'})
+        self.assertEqual(set(size.values()), {1, 2, 3, 4, 5})
+        needed = {x for p in m.places.values() for x in p.get('prereqs', [])}
+        for pid, s in size.items():   # a topic nothing rests on is never drawn large
+            if s > 1:
+                self.assertTrue(pid in needed or m.children[pid] or any(p.get('area') == pid for p in m.places.values()), pid)
+        for most, share in zip((5, 4, 3, 2), qmap.IMPORTANCE_SHARES):
+            self.assertLessEqual(sum(s >= most for s in size.values()), share * len(size) + 1)
+
     def test_an_area_and_its_topics_share_one_district(self):
         m = placed()
         m.places['alpha-0']['type'] = m.places['alpha-1']['type'] = 'area'
@@ -851,6 +863,40 @@ class PageTests(unittest.TestCase):
         self.assertEqual(r['card'], qmap.load().places[r['selected']]['name'])
         self.assertGreaterEqual(r['z'], 5)
         self.assertEqual(r['hash'], '#place=' + r['selected'])  # the address names the place, no coordinates
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
+    def test_selecting_a_place_lights_its_learning_path_and_next_topics(self):
+        m = qmap.load()
+        pre = lambda x: m.places[x].get('prereqs', [])
+        depth = {}
+
+        def longest(x):
+            if x not in depth:
+                depth[x] = 1 + max((longest(p) for p in pre(x)), default=0)
+            return depth[x]
+        wait = "const pause = ms => new Promise(r => setTimeout(r, ms)); await pause(800); await quantumMap.idle();"
+        (r,) = self.browser('--hash', '#place=shors-algorithm', '--eval', wait + """
+          const out = {far: quantumMap.trail(), card: document.querySelector('.qmap-trail').textContent};
+          for (const id of ['density-operator', 'quantum-error-correction']) { quantumMap.select(id); await pause(600); out[id] = quantumMap.trail(); }
+          quantumMap.select('density-operator'); await pause(600);
+          document.querySelector('.qmap-learned').click(); quantumMap.select('fidelity'); await pause(600);
+          out.learned = quantumMap.trail(); localStorage.removeItem('quantum-map-learned');
+          document.getElementById('qmap-dir-open').click(); await pause(600); out.directions = quantumMap.trail();
+          return out;""")
+        for goal, trail in (('shors-algorithm', r['far']), ('density-operator', r['density-operator'])):
+            with self.subTest(goal=goal):
+                steps = trail['steps']
+                self.assertEqual((steps[-1], len(steps)), (goal, longest(goal)))
+                for a, b in zip(steps, steps[1:]):   # each step is needed by the one after it
+                    self.assertIn(a, pre(b))
+                self.assertTrue(0 < len(trail['next']) <= 4)
+                for x in trail['next']:
+                    self.assertIn(goal, pre(x))
+        self.assertIn(f"{longest('shors-algorithm') - 1} steps before this", r['card'])
+        self.assertIsNone(r['quantum-error-correction'])            # a subfield has no path of its own
+        self.assertNotIn('density-operator', r['learned']['steps'])  # what is learned drops out of the path
+        self.assertIsNone(r['directions'])                           # directions draw their route in its place
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
