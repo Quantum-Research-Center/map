@@ -990,3 +990,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Quantum harmonic oscillator: the ladder of energies derived from one commutator, the zero-point energy, a trapped calcium ion in numbers, and photons as steps of the ladder. The numbers were computed.
 - No new places, and no place moved.
 - Next: written pages for Bipartite entanglement, Completely positive maps and Controlled-NOT gate.
+
+## 2026-12-29 — Track P (Bipartite entanglement)
+- Track P: a written page for Bipartite entanglement: a determinant that tests a pure state of two qubits, how entanglement is measured, what it means for mixed states, a Bell state with noise, and what entanglement is not. The eigenvalues and the threshold were checked numerically.
+- No new places, and no place moved.
+- Next: a written page for Completely positive maps.

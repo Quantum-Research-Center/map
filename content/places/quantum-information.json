@@ -213,11 +213,12 @@
     "pos": [27737, 36721],
     "summary": "Correlation between two systems that no local description accounts for. A pure state is entangled when it is not a product \\(\\ket a\\ket b\\); a mixed state when it is not a mixture of products, called separable (Werner 1989). The partial-transpose test decides the question for two qubits and for a qubit with a qutrit (Peres 1996; Horodecki, Horodecki and Horodecki 1996), but in general deciding separability is NP-hard (Gurvits 2003). Entanglement is the resource behind teleportation, Bell-inequality violations and entanglement-based key distribution.",
     "prereqs": ["tensor-product", "superposition"],
+    "page": true,
     "sources": ["R. F. Werner, Quantum states with Einstein–Podolsky–Rosen correlations admitting a hidden-variable model, Physical Review A 40, 4277 (1989)", "A. Peres, Separability criterion for density matrices, Physical Review Letters 77, 1413 (1996)", "L. Gurvits, Classical deterministic complexity of Edmonds’ problem and quantum entanglement, Proceedings of STOC 2003, 10 (2003)", "R. Horodecki, P. Horodecki, M. Horodecki and K. Horodecki, Quantum entanglement, Reviews of Modern Physics 81, 865 (2009)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "multipartite-entanglement",
