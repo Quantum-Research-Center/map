@@ -842,3 +842,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Papers checked against Crossref and read as arXiv abstracts; the iSWAP identity, the Hadamard-test probability and the average-fidelity formula were checked numerically. `place` gave positions to the 13 only; no existing place moved.
 - Aliases that are now places of their own were removed from SWAP gate, Controlled unitaries, T gate and Rotation gates.
 - Checked by eye: the region at z4 and z6; the 13 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-29 — Quantum computing › Fault tolerance, second batch
+- Expansion (20 places before, 36 now; roadmap R2). Six topics: Fault-tolerant syndrome extraction, Pauli frame, Correlated decoding, Fault tolerance with biased noise, Pieceable fault tolerance and Braiding of defects. Five concepts: Shor, Steane and Knill error correction (under syndrome extraction), Extended rectangles and Error-suppression factor (under the threshold theorem). Five results: A rigorous lower bound on the threshold, Logical gates with a constant number of rounds and A higher threshold for biased noise (proved); A processor of encoded qubits and Magic states distilled on logical qubits (demonstrated).
+- Every source checked against Crossref, all but Shor's 1996 paper also read as arXiv abstracts. `place` gave positions to the 16 only; no existing place moved.
+- Checked by eye: the region at z4; the 16 place pages render at 1300 and 390 px with no problems.
