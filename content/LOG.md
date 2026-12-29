@@ -938,3 +938,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Tests: one check of the moves assumed that the last move in the file cites papers, which are optional. It now takes a move that does.
 - No new places, and no place moved.
 - Next: written pages in Quantum matter and fields and in Quantum technology, the two fields still without one.
+
+## 2026-12-29 — Track P (Ising model)
+- Track P: a written page for Ising model, the first in Quantum matter and fields: why one dimension does not order and two do, the quantum version in a transverse field, two spins solved by hand, and what the model stands for beyond magnets. The energy gaps for chains of 2 to 10 spins (open ends) were computed.
+- No new places, and no place moved.
+- Next: a written page for Beam splitters, the first in Quantum technology.

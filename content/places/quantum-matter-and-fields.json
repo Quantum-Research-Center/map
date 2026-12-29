@@ -132,11 +132,12 @@
     "pos": [45157, 35100],
     "summary": "A lattice of spins that each point up or down, with energy lowered when neighbours align (Ising 1925). Onsager's exact solution in two dimensions (1944) gave the first rigorous phase transition, and adding a transverse field gives the standard example of a quantum phase transition. Many optimisation problems can be written as finding the Ising ground state, which is why quantum annealers and the quantum approximate optimisation algorithm target it.",
     "prereqs": ["spin", "hamiltonian"],
+    "page": true,
     "sources": ["E. Ising, Beitrag zur Theorie des Ferromagnetismus, Zeitschrift für Physik 31, 253 (1925)", "L. Onsager, Crystal statistics. I. A two-dimensional model with an order-disorder transition, Physical Review 65, 117 (1944)", "P. Pfeuty, The one-dimensional Ising model with a transverse field, Annals of Physics 57, 79 (1970)", "A. Lucas, Ising formulations of many NP problems, Frontiers in Physics 2, 5 (2014)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "heisenberg-model",
