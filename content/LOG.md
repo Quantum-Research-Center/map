@@ -836,3 +836,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Papers and textbook chapters checked against Crossref; Nielsen and Chuang is cited by section as elsewhere on the map. The packet-spreading formula was checked against a numerical evolution, and its two examples recomputed. `place` gave positions to the 17 only; no existing place moved. The subfield is full at zoom 4, so Wigner function and Schrödinger cat states appear from zoom 5.
 - Not added, because the map has them: Hudson's theorem and the coherence measures.
 - Checked by eye: the region at z4 and z6; the 17 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-29 — Quantum computing › Quantum gates
+- Expansion (18 places before, 31 now; roadmap R2). Six topics: iSWAP gate, Multi-controlled gates, Clifford hierarchy, SWAP test, Hadamard test and Gate fidelity. Four concepts: Phase kickback, Euler decomposition, T-count and T-depth, and Canonical form of two-qubit gates. Three results: Average fidelity from entanglement fidelity and Exponentially shorter fingerprints (proved), A continuous family of two-qubit gates (demonstrated).
+- Papers checked against Crossref and read as arXiv abstracts; the iSWAP identity, the Hadamard-test probability and the average-fidelity formula were checked numerically. `place` gave positions to the 13 only; no existing place moved.
+- Aliases that are now places of their own were removed from SWAP gate, Controlled unitaries, T gate and Rotation gates.
+- Checked by eye: the region at z4 and z6; the 13 place pages render at 1300 and 390 px with no problems.
