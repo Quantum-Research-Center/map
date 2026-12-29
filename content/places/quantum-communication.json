@@ -25,11 +25,12 @@
     "summary": "A way for two parties to agree on a shared secret key whose secrecy rests on quantum mechanics rather than on an unproven computational assumption. Measuring the transmitted states disturbs them, so the parties compare a sample to bound what an eavesdropper can know, then correct errors and shorten the key by privacy amplification; Renner's composable security makes the final key usable in any later protocol. It still needs an authenticated classical channel, and without repeaters its rate over a channel of transmissivity \\(\\eta\\) cannot exceed \\(-\\log_2(1-\\eta)\\) bits per use (Pirandola, Laurenza, Ottaviani and Banchi 2017). Deployed networks so far relay keys through trusted nodes and often combine QKD with post-quantum cryptography, as in the 8,000 km demonstration reported on this site.",
     "prereqs": ["no-cloning-theorem", "projective-measurement"],
     "related": ["post-quantum-cryptography"],
+    "page": true,
     "sources": ["C. H. Bennett and G. Brassard, Quantum cryptography: public key distribution and coin tossing, Proceedings of the IEEE International Conference on Computers, Systems and Signal Processing, Bangalore, 175 (1984); reprinted in Theoretical Computer Science 560, 7 (2014)", "R. Renner, Security of quantum key distribution, PhD thesis, ETH Zurich (2005), arXiv:quant-ph/0512258", "V. Scarani, H. Bechmann-Pasquinucci, N. J. Cerf, M. Dušek, N. Lütkenhaus and M. Peev, The security of practical quantum key distribution, Reviews of Modern Physics 81, 1301 (2009)", "S. Pirandola, R. Laurenza, C. Ottaviani and L. Banchi, Fundamental limits of repeaterless quantum communications, Nature Communications 8, 15043 (2017)", "S. Pirandola et al., Advances in quantum cryptography, Advances in Optics and Photonics 12, 1012 (2020)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "bb84-protocol",

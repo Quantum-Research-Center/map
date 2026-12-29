@@ -926,3 +926,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Von Neumann entropy: two sentences corrected, one of which claimed too much about channel capacities.
 - No new places, and no place moved.
 - Next: a written page in Quantum communication, which has none; Quantum key distribution is its most used place.
+
+## 2026-12-29 — Track P (Quantum key distribution)
+- Track P: a written page for Quantum key distribution, the first in Quantum communication: why reading a signal leaves a trace, the steps of a protocol, the simplest attack worked out, and what the method needs and does not give. The error rate and key rates were checked numerically.
+- No new places, and no place moved.
+- Next: a written page for the No-cloning theorem. Its proof and the trace argument here are the same move (a unitary keeps overlaps), which would be the first move decided mainly outside Quantum mechanics.
