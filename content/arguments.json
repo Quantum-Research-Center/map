@@ -140,7 +140,8 @@
     "yields": "bound",
     "uses": [
       ["tensor-product", "Almost every state of many qubits is entangled.", "Product states of \\(n\\) qubits need about \\(2n\\) real numbers, general states \\(2^{n+1}-2\\), so the products fill only a thin subset."],
-      ["state-vectors", "Every pure qubit state is a point \\((\\theta,\\varphi)\\) on the Bloch sphere, and \\(n\\) qubits need \\(2^{n+1}-2\\) real numbers.", "Two complex amplitudes are four real numbers; normalisation and the unobservable overall phase remove one each, leaving two, and \\(2d-2\\) in dimension \\(d\\)."]
+      ["state-vectors", "Every pure qubit state is a point \\((\\theta,\\varphi)\\) on the Bloch sphere, and \\(n\\) qubits need \\(2^{n+1}-2\\) real numbers.", "Two complex amplitudes are four real numbers; normalisation and the unobservable overall phase remove one each, leaving two, and \\(2d-2\\) in dimension \\(d\\)."],
+      ["quantum-circuits", "Most unitaries on \\(n\\) qubits need a number of gates that grows exponentially with \\(n\\).", "A general unitary has \\(4^n\\) real parameters, and each one- or two-qubit gate brings in at most 16."]
     ],
     "papers": [
       ["2611.05317", 0, "Local verification of \\(\\ket\\varphi\\) with a resource \\(\\tau\\) is possible only if \\(\\mathrm{Sch}(\\varphi)\\le\\mathrm{Sch}(\\tau)\\).", "The verification condition writes \\(\\ket\\varphi\\) as a sum of at most \\(\\mathrm{Sch}(\\tau)\\) product vectors, and the Schmidt rank is the least number of products that can make it."],

@@ -356,11 +356,12 @@
     "pos": [27864, 40177],
     "summary": "A positive operator of trace one, \\(\\rho=\\sum_ip_i\\ketbra{\\psi_i}{\\psi_i}\\), that describes any quantum state, pure or mixed, and gives each outcome probability as \\(\\tr(\\rho P)\\) (von Neumann 1927; Landau 1927). It is the only description available for part of a larger system, obtained by the partial trace, and it is the object on which channels, decoherence and entropy act.",
     "prereqs": ["pure-states", "born-rule", "projectors"],
+    "page": true,
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. von Neumann, Wahrscheinlichkeitstheoretischer Aufbau der Quantenmechanik, Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, 245 (1927)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "bloch-sphere",

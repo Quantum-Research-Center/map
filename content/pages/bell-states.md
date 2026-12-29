@@ -80,4 +80,4 @@ No list does it, as long as the choice of angle on one side cannot influence the
 
 Bell pairs are the standard currency of [[bipartite-entanglement|entanglement]]: other entangled states are valued by how many Bell pairs they can be turned into, by [[entanglement-distillation|distillation]], or can be made from. Networks are built to deliver them over long distances, and [[entanglement-swapping|entanglement swapping]] joins two short pairs into a long one. With three or more qubits the family continues with the [[ghz-states|GHZ states]].
 
-The chapter [Entanglement](/education/foundations/13-entanglement.html) of Quantum Foundations develops the subject from the start.
+The chapter [Entanglement and Nonlocality](/education/foundations/13-entanglement.html) of Quantum Foundations develops the subject from the start.

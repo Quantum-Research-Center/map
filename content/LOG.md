@@ -897,3 +897,10 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Bell states: the four states, random parts of a definite whole, how they are made and told apart, and why acting on one qubit reaches all four. Its worked example derives a Bell inequality from three measurement angles. The circuit, the Pauli actions and the probabilities were checked numerically.
 - No new places, and no place moved.
 - Next: written pages for Density operator and Projective measurement, the most used places still without one.
+
+## 2026-12-29 — Track P (Density operator)
+- Track P: a written page for Density operator: from averaged probabilities to one operator, what makes an operator a state, different recipes for the same state, and part of an entangled pair. The worked example was checked numerically.
+- Strategies: Quantum circuits added to "Count dimensions on both sides", for the size of a general unitary.
+- Tests: the check that papers can complete a move with two places looked for a move with exactly two places in the live content, and that addition removed the last one. It now cuts a real move down to two places, and checks the same rule.
+- No new places, and no place moved.
+- Next: a written page for Projective measurement.

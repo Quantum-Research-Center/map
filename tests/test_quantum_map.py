@@ -565,10 +565,17 @@ class ArgumentTests(unittest.TestCase):
 
     def test_papers_complete_a_move_with_two_places(self):
         m = qmap.load()
-        a = next(a for a in m.arguments if len(a['uses']) == 2 and a.get('papers'))
-        self.assertEqual([e for e in qmap.argument_errors(m) if a['id'] in e], [])
-        def bare(b, m): b.update(json.loads(json.dumps(a))); b['papers'] = []
-        self.assertTrue(any('at least three results' in e for e in self.errors(bare)))
+        # A real move with papers, cut down to two places in different fields: complete with its papers, not without.
+        field = lambda use: m.ancestors(use[0])[-1]
+        a, other = next((a, u) for a in m.arguments if a.get('papers') for u in a['uses'] if field(u) != field(a['uses'][0]))
+        def cited(b, m): b['uses'] = [a['uses'][0], other]; b['papers'] = a['papers']
+        def bare(b, m): cited(b, m); b['papers'] = []
+        def errors(change):
+            m.arguments = [json.loads(json.dumps(a))]
+            change(m.arguments[0], m)
+            return qmap.argument_errors(m)
+        self.assertEqual(errors(cited), [])
+        self.assertTrue(any('at least three results' in e for e in errors(bare)))
 
     def test_a_move_must_cross_subfields(self):
         m = qmap.load()
