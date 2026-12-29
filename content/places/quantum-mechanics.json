@@ -166,11 +166,12 @@
     "pos": [36391, 31502],
     "summary": "The commutator \\([A,B]=AB-BA\\) measures how far two operators fail to commute. The canonical relation \\([x,p]=i\\hbar\\) is the algebraic core of quantum mechanics: commuting observables share eigenstates and can be measured together, and non-commuting ones obey uncertainty relations. In the Heisenberg picture an observable changes at a rate set by its commutator with the Hamiltonian, so a conserved quantity is one that commutes with it.",
     "prereqs": ["linear-operators"],
+    "page": true,
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "unitary-operators",

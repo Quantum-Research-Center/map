@@ -909,3 +909,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Projective measurement: the rule for probabilities and for the state left behind, asking twice, observables with repeated eigenvalues, how a joint question is asked with a third qubit, and what the rule leaves open. The worked example, one question about two qubits, was checked numerically.
 - No new places, and no place moved.
 - Next: a written page for Commutators.
+
+## 2026-12-29 — Track P (Commutators)
+- Track P: a written page for Commutators: the rules, shared eigenvectors, position and momentum, and what a commutator controls (joint sharpness and change in time). The worked example takes the Pauli matrices through an uncertainty bound and the precession of a spin, and was checked numerically.
+- No new places, and no place moved.
+- Next: a written page for Von Neumann entropy.
