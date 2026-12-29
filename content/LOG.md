@@ -830,3 +830,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Every source checked against Crossref. `place` gave positions to the 17 only; no existing place moved.
 - Roads: Coherent control now needs Rabi oscillations, which needs the Bloch sphere and the rotating-wave approximation. Aliases that are now places of their own were removed from Coherent control, Optimal control and Pulse shaping.
 - Checked by eye: the region at z4; the 17 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-29 — Quantum mechanics › Quantum states
+- Expansion (16 places before, 33 now; roadmap R2), mostly basics the map did not have. Eight topics: Matter waves, Quantum interference, Wave packets, Momentum-space wavefunction, Stationary states, Reduced density operator (alias partial trace), Wigner function and Schrödinger cat states. Three concepts: Global phase, Relative phase and Maximally mixed state. Six results: Electrons diffract, Large molecules interfere, One electron at a time and Cat states decohere faster the larger they are (demonstrated); A free wave packet spreads and The partial trace is the only choice (proved).
+- Papers and textbook chapters checked against Crossref; Nielsen and Chuang is cited by section as elsewhere on the map. The packet-spreading formula was checked against a numerical evolution, and its two examples recomputed. `place` gave positions to the 17 only; no existing place moved. The subfield is full at zoom 4, so Wigner function and Schrödinger cat states appear from zoom 5.
+- Not added, because the map has them: Hudson's theorem and the coherence measures.
+- Checked by eye: the region at z4 and z6; the 17 place pages render at 1300 and 390 px with no problems.
