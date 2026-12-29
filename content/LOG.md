@@ -853,3 +853,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Papers checked against Crossref, Breuer and Petruccione by its chapter records there. `place` gave positions to the 18 only; no existing place moved.
 - Aliases that are now places of their own were removed from Dissipation, Master equations and System–environment coupling.
 - Checked by eye: the region at z4; the 18 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-29 — Quantum mechanics › Interpretations
+- Expansion (20 places before, 33 now; roadmap R2). Nine topics: Ensemble, Transactional and Modal interpretations, Stochastic mechanics, Retrocausal models, Gravity-induced collapse, Continuous spontaneous localization, Ontological models and Spekkens toy theory. One concept, the Preferred-basis problem. Three results: Local friendliness theorem (proved), The simplest gravity-induced collapse excluded and Average trajectories of photons in two slits (demonstrated). Each summary says what the view claims and what is disputed about it, without taking a side.
+- Every source checked against Crossref. `place` gave positions to the 13 only; no existing place moved. Quantum equilibrium was not added: the map has it as Equivariance of the Born distribution.
+- One subfield still has fewer than 25 places, Quantum error mitigation (22).
+- Checked by eye: the region at z4; the 13 place pages render at 1300 and 390 px with no problems.
