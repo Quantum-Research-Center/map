@@ -122,7 +122,8 @@
     "yields": "construction",
     "uses": [
       ["hermitian-operators", "Every continuous one-parameter family of unitaries is \\(e^{-iHt}\\) for exactly one Hermitian \\(H\\), and a quantity whose generator commutes with the Hamiltonian is conserved.", "\\(e^{-iHt}\\) is unitary for every \\(t\\) and satisfies \\(U(s)U(t)=U(s+t)\\); Stone's theorem gives the converse, so Hermitian operators and continuous symmetries correspond one to one."],
-      ["observables", "Momentum is \\(p=-i\\hbar\\,d/dx\\), and \\([x,p]=i\\hbar\\).", "Translations form a unitary family that composes by adding distances, so they are \\(e^{-iap/\\hbar}\\); comparing both sides for a small shift fixes \\(p\\)."]
+      ["observables", "Momentum is \\(p=-i\\hbar\\,d/dx\\), and \\([x,p]=i\\hbar\\).", "Translations form a unitary family that composes by adding distances, so they are \\(e^{-iap/\\hbar}\\); comparing both sides for a small shift fixes \\(p\\)."],
+      ["hamiltonian", "Energy is conserved in a closed system whose Hamiltonian does not depend on time.", "\\(H\\) generates the evolution \\(e^{-iHt/\\hbar}\\) and commutes with itself, so the probability of every energy stays the same."]
     ],
     "papers": [
       ["2611.13428", 0, "A Gaussian rotation moves a fermionic Gaussian state by at most \\(\\tfrac12\\|A\\|_F\\) in trace distance, whatever the number of modes.", "The rotation is \\(e^{-iK_A}\\) with a quadratic generator \\(K_A\\), so the Mandelstam–Tamm bound limits the trace distance by \\(\\sqrt{\\mathrm{Var}(K_A)}\\), which the covariance matrix gives in closed form."],

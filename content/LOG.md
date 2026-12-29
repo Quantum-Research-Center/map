@@ -875,3 +875,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - All 164 place pages added or changed today render at 1300 and 390 px with no problems.
 - Not done: this machine has no GitHub login for git, so today's commits are local and need a push. Track L was left out, because it edits the news and education repositories.
 - Next: a written page for Hamiltonian; `children_complete`, once a reference text per field is agreed.
+
+## 2026-12-29 — Track P (Hamiltonian)
+- Track P: a written page for Hamiltonian, as the generator of time evolution and as the energy observable. Its worked two-level example (energies, eigenvectors, evolution, transition probability) was checked numerically.
+- Strategies: Hamiltonian added to "Read a quantity as the generator of a motion", for energy conservation.
+- No new places, and no place moved.
+- Next: written pages outside Quantum mechanics, which has all but one of the pages so far; proof moves in the other fields need them.

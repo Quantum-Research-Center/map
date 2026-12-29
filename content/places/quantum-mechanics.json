@@ -473,11 +473,12 @@
     "pos": [37421, 44643],
     "summary": "The observable for total energy and the generator of time evolution: its eigenvalues are the allowed energies, its eigenstates the stationary states, and \\(U(t)=e^{-iHt/\\hbar}\\). Writing down \\(H\\) is how a physical system enters quantum mechanics: \\(p^2/2m+V(x)\\) for a particle, a sum of local terms for a lattice of spins, a sequence of control pulses for a qubit. Its lowest eigenvalue, the ground-state energy, and the gap above it decide much of a system's behaviour at low temperature.",
     "prereqs": ["observables"],
+    "page": true,
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 2", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "heisenberg-picture",
