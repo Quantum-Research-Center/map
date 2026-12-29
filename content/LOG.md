@@ -980,3 +980,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Pure states: the question with a certain answer, three ways to recognise a pure state, superposition against mixture, and one half of an entangled pair. The purities were checked numerically.
 - No new places, and no place moved.
 - Next: a written page for Pauli gates.
+
+## 2026-12-29 — Track P (Pauli gates)
+- Track P: a written page for Pauli gates: the three gates, their algebra, how states, gates and errors are made of them, a small rotation caught by a check, and corrections kept on paper. The error probabilities were checked numerically.
+- No new places, and no place moved.
+- Next: a written page for Quantum harmonic oscillator.

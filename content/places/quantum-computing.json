@@ -200,11 +200,12 @@
     "pos": [37306, 23521],
     "summary": "The gates \\(X\\), \\(Y\\) and \\(Z\\): \\(X\\) swaps \\(\\ket0\\) and \\(\\ket1\\), \\(Z\\) flips the sign of \\(\\ket1\\), and \\(Y=iXZ\\) does both. They square to the identity, anticommute in pairs, and with the identity span all one-qubit operators, so any error on a qubit can be expanded in them; that is why codes need only correct Pauli errors. Their tensor products on \\(n\\) qubits form the Pauli group, the starting point of the stabilizer formalism.",
     "prereqs": ["quantum-circuits"],
+    "page": true,
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010)", "D. Gottesman, Stabilizer codes and quantum error correction, PhD thesis, California Institute of Technology (1997), arXiv:quant-ph/9705052"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "hadamard-gate",
