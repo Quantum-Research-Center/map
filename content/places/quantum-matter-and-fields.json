@@ -3879,7 +3879,7 @@
     "minzoom": 4,
     "pos": [45083, 29646],
     "summary": "Changing a one-dimensional insulator slowly around a closed cycle moves a whole number of electrons across it in each cycle (Thouless 1983). The number is a Chern number, with time in the place of a second dimension, so small changes of the cycle do not affect it. Cold atoms in optical superlattices showed it in 2016.",
-    "prereqs": ["berry-curvature", "adiabatic-theorem"],
+    "prereqs": ["berry-curvature"],
     "related": ["su-schrieffer-heeger-model"],
     "sources": ["D. J. Thouless, Quantization of particle transport, Physical Review B 27, 6083 (1983)", "M. Lohse, C. Schweizer, O. Zilberberg, M. Aidelsburger and I. Bloch, A Thouless quantum pump with ultracold bosonic atoms in an optical superlattice, Nature Physics 12, 350 (2016)"],
     "children_complete": false,

@@ -1027,3 +1027,10 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Quantum mechanics +16: blackbody radiation, photoelectric effect, Compton scattering, Bohr model, spherical harmonics, fine and hyperfine structure, Zeeman effect, selection rules, helium, exchange interaction, Landau levels, density of states, delta-function potential, Klein–Gordon and Dirac equations.
 - Quantum matter +21: tight binding, Fermi surface, graphene, moiré materials, Berry curvature, Weyl semimetals, SSH model, Thouless pump, Kondo effect, magnons, plasmons, charge density waves, Bose–Hubbard, AKLT, SPT phases, PEPS, MERA, SYK, many-body scars, string nets, fractons.
 - Every reference was looked up in Crossref.
+
+## 2026-12-30 — Expansion: hardware, quantum optics, cryptography, channels and algorithms +39
+- Quantum technology +20: charge, flux, fluxonium, singlet–triplet, donor and hole-spin qubits, group-IV colour centres, tunable couplers, crosstalk, two-level-system defects, quasiparticle poisoning; second-order coherence, dressed states, resonance fluorescence, superradiance, quantum Rabi model, Husimi function; gravitational-wave detectors, thermometry, Rydberg electrometry.
+- Communication, information and computing +19: privacy amplification, information reconciliation, six-state and B92 protocols, oblivious transfer, coin flipping, homomorphic encryption, entanglement-assisted telescopes; Pauli, unital, erasure and bosonic Gaussian channels, private capacity; port-based teleportation, remote state preparation; quantum PCA, qDRIFT, data encoding, interactive proofs.
+- Already on the map as theorems, so not added again: Mølmer–Sørensen gate, Glauber–Sudarshan representation, quantum clock network, Hellmann–Feynman and Wigner's theorem.
+- Roads: Thouless pump no longer lists the adiabatic theorem, which Berry curvature already needs.
+- Next: chemistry, field theory and gravity still lack standard topics (instantons, anomalies in the standard model, neutrino oscillations, wormholes, quantum cosmology); then written pages along the five opening paths.
