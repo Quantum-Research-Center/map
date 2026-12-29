@@ -464,11 +464,12 @@
     "summary": "Linear maps on operators that send states to positive operators even when applied to one part of a larger system: \\(\\Phi\\otimes\\mathrm{id}\\) must be positive for every size of ancilla. Positivity alone is not enough, since the transpose keeps every state positive yet produces a negative operator on half of a Bell pair, the fact behind the partial-transpose test for entanglement. Choi's theorem gives a finite test: a map is completely positive exactly when its Choi matrix is positive semidefinite, and then it has a Kraus form (Choi 1975).",
     "prereqs": ["density-operator", "tensor-product"],
     "related": ["trace-preserving-maps"],
+    "page": true,
     "sources": ["M.-D. Choi, Completely positive linear maps on complex matrices, Linear Algebra and its Applications 10, 285 (1975)", "K. Kraus, States, Effects, and Operations, Lecture Notes in Physics 190 (Springer, 1983)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), §8.2"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "trace-preserving-maps",

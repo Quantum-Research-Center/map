@@ -47,7 +47,8 @@
       ["hilbert-space", "Quantum amplitudes must be complex.", "A half swap \\(R\\) with \\(R^2=X\\) needs \\((\\det R)^2=-1\\), impossible over the reals."],
       ["observables", "Observables cannot all have values fixed independently of what is measured with them (Kochen–Specker, Mermin–Peres).", "The product of the nine values is \\(+1\\) counted by rows and \\(-1\\) counted by columns."],
       ["spectral-theorem", "Over the real numbers an operator may have no eigenvector.", "A \\(90^\\circ\\) rotation has \\(\\lambda^2=-1\\), which no real \\(\\lambda\\) satisfies, so the induction needs complex numbers."],
-      ["stabilizer-codes", "The checks of a stabilizer code must commute with each other.", "On a state left alone by two anticommuting checks, \\(S_1S_2\\ket\\psi=\\ket\\psi\\) and \\(S_1S_2\\ket\\psi=-S_2S_1\\ket\\psi=-\\ket\\psi\\), so there is no such state."]
+      ["stabilizer-codes", "The checks of a stabilizer code must commute with each other.", "On a state left alone by two anticommuting checks, \\(S_1S_2\\ket\\psi=\\ket\\psi\\) and \\(S_1S_2\\ket\\psi=-S_2S_1\\ket\\psi=-\\ket\\psi\\), so there is no such state."],
+      ["completely-positive-maps", "No device can transpose an unknown quantum state.", "Every outcome probability must be at least 0, but the transpose of one half of a Bell state has the eigenvalue \\(-\\tfrac12\\)."]
     ],
     "papers": [
       ["2612.30208", 0, "No fixed assignment of signs can win every round of the Peres–Mermin game.", "The nine signs multiply to \\(-1\\) by rows and \\(+1\\) by columns. The two-qubit observables commute within each setting and realize both product rules."],
@@ -64,7 +65,8 @@
     "uses": [
       ["linear-operators", "No machine copies an unknown state (no-cloning).", "Copying basis states and linearity force a superposition into an entangled pair rather than two copies."],
       ["quantum-teleportation", "Teleportation works for every unknown state.", "Rewriting \\(\\ket\\psi\\ket{\\Phi^+}\\) in the Bell basis is linear in \\(\\alpha\\) and \\(\\beta\\), so one Pauli correction per outcome restores every \\(\\ket\\psi\\) at once."],
-      ["superposition", "A superposition's probabilities contain an interference term.", "The amplitude of an outcome is \\(\\alpha A_a+\\beta A_b\\), the same combination of the parts' amplitudes, and squaring it produces the cross term."]
+      ["superposition", "A superposition's probabilities contain an interference term.", "The amplitude of an outcome is \\(\\alpha A_a+\\beta A_b\\), the same combination of the parts' amplitudes, and squaring it produces the cross term."],
+      ["controlled-not-gate", "A CNOT entangles its target with a control in superposition.", "The gate only permutes basis states; linearity then sends \\((\\alpha\\ket0+\\beta\\ket1)\\ket0\\) to \\(\\alpha\\ket{00}+\\beta\\ket{11}\\), which is not a product when \\(\\alpha\\beta\\ne0\\)."]
     ],
     "papers": [
       ["2612.30464", 1, "A shared measurement fixes interference between levels seen in different conditional Bell tests.", "Fix the projection of the shared direction \\(b\\) and subtract a multiple of it from \\(x\\) to make a vector orthogonal to \\(u\\). Linearity then fixes the projection of \\(x\\) in both tests."],

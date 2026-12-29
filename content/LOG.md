@@ -995,3 +995,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Bipartite entanglement: a determinant that tests a pure state of two qubits, how entanglement is measured, what it means for mixed states, a Bell state with noise, and what entanglement is not. The eigenvalues and the threshold were checked numerically.
 - No new places, and no place moved.
 - Next: a written page for Completely positive maps.
+
+## 2026-12-29 — Track P (Completely positive maps)
+- Track P: a written page for Completely positive maps: the three demands on a physical change of state, why the transpose fails the third, one test that decides, three equivalent descriptions, and the best physical approximation to the transpose. The threshold was checked numerically and the device by simulation. Moves: added to "Two computations disagree in sign".
+- No new places, and no place moved.
+- Next: a written page for Controlled-NOT gate.
