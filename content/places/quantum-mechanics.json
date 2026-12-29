@@ -440,12 +440,13 @@
     "pos": [38381, 44367],
     "summary": "\\(i\\hbar\\,\\partial_t\\ket{\\psi(t)}=H\\ket{\\psi(t)}\\): the equation of motion for the state of a closed quantum system (Schrödinger 1926). It is linear and first order in time, so the present state fixes the future and a superposition evolves term by term. For a Hamiltonian that does not change, its solutions are sums of stationary states, each energy eigenstate only gaining the phase \\(e^{-iEt/\\hbar}\\); in position space it becomes a wave equation for the wavefunction.",
     "prereqs": ["hamiltonian", "state-vectors"],
+    "page": true,
     "sources": ["E. Schrödinger, Quantisierung als Eigenwertproblem, Annalen der Physik 79, 361 (1926)", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 2"],
     "children_complete": false,
     "status": "described",
     "former_ids": ["schr-dinger-equation"],
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "time-evolution",

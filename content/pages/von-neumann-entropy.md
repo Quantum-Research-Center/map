@@ -34,7 +34,7 @@ For a pure state of two systems \(A\) and \(B\), the two halves always have the 
 
 with orthonormal vectors on both sides, and then \(\rho_A\) and \(\rho_B\) have the same eigenvalues \(\lambda_k\). Their common entropy is 0 for a product state and grows with the correlation between the halves. This is the [[entanglement-entropy|entanglement entropy]].
 
-It follows that the entropy of a part, given the whole minus that part, can be negative: \(S(AB) - S(B) = 0 - 1\) for a Bell pair. The [[conditional-quantum-entropy|conditional entropy]] gives this number a meaning.
+So what the pair adds to the entropy of one half can be negative: for a Bell pair \(S(AB) - S(B) = 0 - 1 = -1\). The [[conditional-quantum-entropy|conditional entropy]] gives this number a meaning.
 
 ## A worked example
 
@@ -67,6 +67,6 @@ Von Neumann found the formula in 1927 through thermodynamics, two decades before
 
 ## Where it leads
 
-Entropies of several systems obey [[entropy-inequalities|inequalities]] that limit how correlations can be shared, the most important being [[strong-subadditivity|strong subadditivity]]. The [[quantum-relative-entropy|relative entropy]] compares two states and contains most other entropies as special cases. Which rates of communication are possible over a noisy channel is always answered by some formula built from \(S\).
+Entropies of several systems obey [[entropy-inequalities|inequalities]] that limit how correlations can be shared, the most important being [[strong-subadditivity|strong subadditivity]]. The [[quantum-relative-entropy|relative entropy]] compares two states and contains most other entropies as special cases. The best rates of communication over many uses of a noisy channel are given by formulas built from \(S\).
 
 The chapter [Quantum Entropy](/education/information/11-quantum-entropy.html) of Quantum Information develops these properties with proofs.

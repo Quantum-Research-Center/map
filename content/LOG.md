@@ -920,3 +920,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Corrected: Lüders's paper on the state after a measurement is dated 1950, by the publisher's record, in the Projective measurement summary and page; both had said 1951 beside a source dated 1950.
 - No new places, and no place moved.
 - Next: a written page for Schrödinger equation, then Time evolution.
+
+## 2026-12-29 — Track P (Schrödinger equation)
+- Track P: a written page for Schrödinger equation: what each feature of the equation says, the three steps that solve it, its form in space, and where it holds. The worked example, a particle moving in a box, was checked numerically.
+- Von Neumann entropy: two sentences corrected, one of which claimed too much about channel capacities.
+- No new places, and no place moved.
+- Next: a written page in Quantum communication, which has none; Quantum key distribution is its most used place.
