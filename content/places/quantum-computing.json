@@ -25,11 +25,12 @@
     "summary": "The unit of quantum information: a two-level system whose state \\(\\alpha\\ket0+\\beta\\ket1\\), with \\(|\\alpha|^2+|\\beta|^2=1\\), can be any point on the Bloch sphere, and whose measurement gives 0 or 1 with probabilities \\(|\\alpha|^2\\) and \\(|\\beta|^2\\) (the name is Schumacher's, 1995). Describing \\(n\\) qubits takes \\(2^n\\) complex amplitudes, which is what quantum algorithms exploit and what makes them hard to simulate. Physical qubits are built from superconducting circuits, trapped ions, neutral atoms, electron spins in semiconductors and photons.",
     "prereqs": ["born-rule", "dirac-notation"],
     "related": ["superconducting-qubits", "trapped-ion-qubits", "neutral-atom-qubits", "photonic-qubits", "semiconductor-spin-qubits"],
+    "page": true,
     "sources": ["B. Schumacher, Quantum coding, Physical Review A 51, 2738 (1995)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "qudits",

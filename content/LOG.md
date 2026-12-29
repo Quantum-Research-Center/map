@@ -881,3 +881,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Strategies: Hamiltonian added to "Read a quantity as the generator of a motion", for energy conservation.
 - No new places, and no place moved.
 - Next: written pages outside Quantum mechanics, which has all but one of the pages so far; proof moves in the other fields need them.
+
+## 2026-12-29 — Track P (Qubits)
+- Track P: a written page for Qubits, the first in Quantum computing: the states of one qubit, why a relative phase is more than ignorance, what can and cannot be read out, and many qubits. Its worked example (three bases and the Bloch vector) was checked numerically.
+- No new places, and no place moved.
+- Next: written pages for Quantum circuits and Bell states.
