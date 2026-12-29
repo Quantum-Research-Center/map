@@ -912,7 +912,7 @@
   {
     "id": "coupled-cluster",
     "name": "Coupled cluster",
-    "aliases": ["CCSD(T)", "unitary coupled cluster"],
+    "aliases": ["CCSD(T)"],
     "kind": "topic",
     "type": "method",
     "area": "electronic-structure",
@@ -926,7 +926,7 @@
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "bornoppenheimer-approximation",

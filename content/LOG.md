@@ -811,3 +811,10 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Checked by eye: the region at z4 (light) and z6 (dark); the 16 place pages render at 1300 and 390 px with no problems.
 - For the site owner: the subfield now covers the methods of its standard review (Cai et al. 2023) except N-representability constraints. If that review is the agreed reference (roadmap R2), it can be marked `children_complete` once those have a place.
 - Next: Hybrid algorithms (15 places), the next thinnest subfield.
+
+## 2026-12-29 — Quantum computing › Hybrid algorithms
+- Expansion (15 places before, 42 now; roadmap R2). Eleven topics: Unitary coupled cluster, ADAPT-VQE, Quantum natural gradient, Variational quantum simulation, Grouping commuting measurements (all in the area of variational quantum circuits), Quantum circuit Born machines and Quantum reservoir computing (in quantum machine learning), Quantum imaginary-time evolution, Quantum subspace diagonalization, Sample-based quantum diagonalization and Circuit cutting. Three concepts: Hardware-efficient circuits, Warm-started QAOA, Recursive QAOA. Thirteen results, nine proved, three demonstrated (six-qubit VQE, Krylov diagonalization on 56 sites, the 77-qubit iron–sulphur computation) and one conditional (the quantum-kernel speedup, which assumes discrete logarithms are hard classically).
+- Every source checked against Crossref; the arXiv abstract of each was read, except Farhi et al. on the Sherrington–Kirkpatrick model, which was therefore not used. `place` gave positions to the 27 only; no existing place moved.
+- Aliases that are now places of their own removed: unitary coupled cluster (from Coupled cluster) and magic-state cultivation (from Magic-state distillation).
+- Checked by eye: the region at z4; the 27 place pages render at 1300 and 390 px with no problems.
+- Next: the subfields still under 25 places: Quantum states, Approximation methods, Quantum control, Quantum gates, Fault tolerance, Interpretations, Open quantum systems.
