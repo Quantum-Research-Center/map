@@ -1021,3 +1021,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Subfields have a path: to their main topic, with their other main topics lit. Directions to a field or subfield go to its main topic; before, 34 subfields gave a single step.
 - The card opens with the summary, the full page and the path; threads, proof moves and strategies start folded.
 - No place added or moved.
+
+## 2026-12-30 — Expansion: early quantum physics, atoms, and condensed matter +37
+- Learning paths merged into `main`. A search of about 400 standard terms against every name and alias showed large gaps, some of them basic.
+- Quantum mechanics +16: blackbody radiation, photoelectric effect, Compton scattering, Bohr model, spherical harmonics, fine and hyperfine structure, Zeeman effect, selection rules, helium, exchange interaction, Landau levels, density of states, delta-function potential, Klein–Gordon and Dirac equations.
+- Quantum matter +21: tight binding, Fermi surface, graphene, moiré materials, Berry curvature, Weyl semimetals, SSH model, Thouless pump, Kondo effect, magnons, plasmons, charge density waves, Bose–Hubbard, AKLT, SPT phases, PEPS, MERA, SYK, many-body scars, string nets, fractons.
+- Every reference was looked up in Crossref.
