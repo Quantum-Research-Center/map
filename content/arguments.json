@@ -152,5 +152,17 @@
       ["2612.18264", 0, "Implementing \\(\\ell\\) uses of \\(\\overline U\\) to diamond error below \\(1/d\\) needs \\(k\\ge\\ell(d-1)\\) calls to \\(U\\).", "On diagonal unitaries the output's phase frequencies have total weight \\(k+\\ell\\), and such a frequency vector can reach \\(\\ell\\) in at most \\(1+\\lfloor k/\\ell\\rfloor\\) coordinates, so fewer than \\(\\ell(d-1)\\) calls match fewer than \\(d\\) of the \\(d\\) branches."],
       ["2612.17690", 0, "No dissipator acting on one subsystem alone can drive an interacting system exactly to its global Gibbs state when the Gibbs state has full operator-Schmidt rank.", "Since the operators \\(B_k\\) are linearly independent, the dissipator must annihilate every Schmidt operator \\(A_k\\); at full rank \\(d_A^2\\) they span \\(A\\)'s whole operator space, so the dissipator is zero."]
     ]
+  },
+  {
+    "id": "unitaries-keep-overlaps",
+    "name": "A unitary keeps every overlap",
+    "move": "Write the wanted process as one unitary on the system together with everything it uses, apply it to two input states, and equate the inner product before with the inner product after. Whatever the outputs were to gain in distinguishability must have been there at the start.",
+    "instance": "If one unitary sent \\(\\ket0\\mapsto\\ket0\\) and \\(\\ket+\\mapsto\\ket1\\), the inner product \\(1/\\sqrt2\\) would have to equal 0.",
+    "yields": "impossibility",
+    "uses": [
+      ["unitary-operators", "Nothing done to a closed system makes two states easier to distinguish.", "\\(\\bra\\phi U^\\dagger U\\ket\\psi=\\braket{\\phi}{\\psi}\\), so the overlap after any evolution is the overlap before it."],
+      ["no-cloning-theorem", "One machine can copy two different states only if they are orthogonal.", "Equating the two sides gives \\(\\braket{\\phi}{\\psi}=\\braket{\\phi}{\\psi}^2\\braket{m_\\phi}{m_\\psi}\\), which leaves only overlap 0 or modulus 1."],
+      ["quantum-key-distribution", "An eavesdropper who leaves two non-orthogonal signals undisturbed learns nothing about which was sent.", "The unchanged factor \\(\\braket{\\phi}{\\psi}\\ne0\\) cancels, so \\(\\braket{e_\\phi}{e_\\psi}=1\\) and the device ends in the same state for both."]
+    ]
   }
 ]

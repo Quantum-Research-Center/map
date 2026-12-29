@@ -768,11 +768,12 @@
     "summary": "No physical process can copy an arbitrary unknown quantum state, \\(\\ket\\psi\\ket0\\mapsto\\ket\\psi\\ket\\psi\\) for all \\(\\ket\\psi\\) (Wootters and Zurek 1982; Dieks 1982). The proof is one line: unitary maps preserve inner products, and \\(\\braket{\\psi}{\\phi}\\ne\\braket{\\psi}{\\phi}^2\\) unless the states are equal or orthogonal. Cloning would allow signalling faster than light through entangled pairs, the proposal that prompted the theorem; it is why eavesdroppers on quantum key distribution are detected and why error correction cannot simply keep copies. The best universal copier makes two copies of a qubit each of fidelity \\(5/6\\) (Bužek and Hillery 1996).",
     "prereqs": ["unitary-operators", "tensor-product"],
     "related": ["no-signalling-principle"],
+    "page": true,
     "sources": ["W. K. Wootters and W. H. Zurek, A single quantum cannot be cloned, Nature 299, 802 (1982)", "D. Dieks, Communication by EPR devices, Physics Letters A 92, 271 (1982)", "V. Bužek and M. Hillery, Quantum copying: beyond the no-cloning theorem, Physical Review A 54, 1844 (1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "no-broadcasting-theorem",

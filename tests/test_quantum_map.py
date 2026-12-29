@@ -543,7 +543,7 @@ class ArgumentTests(unittest.TestCase):
         def field(a, m): a['uses'].append(['quantum-computing', 'A result.', 'A step.'])
         def kind(a, m): a['yields'] = 'insight'
         def few(a, m): del a['uses'][2:]; a['papers'] = []
-        def alone(a, m): del a['uses'][1:]; a['papers'] = [list(u) for u in m.arguments[-1]['papers']]
+        def alone(a, m): del a['uses'][1:]; a['papers'] = [list(u) for u in next(b for b in m.arguments if b.get('papers'))['papers']]
         for change, message in [(unknown, 'unknown place no-such-place'), (twice, 'is used twice'),
                                 (silent, 'needs the conclusion'), (field, 'not a field'), (kind, 'yields must be'),
                                 (few, 'at least three results'), (alone, 'at least two places')]:

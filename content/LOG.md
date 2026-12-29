@@ -931,3 +931,10 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Quantum key distribution, the first in Quantum communication: why reading a signal leaves a trace, the steps of a protocol, the simplest attack worked out, and what the method needs and does not give. The error rate and key rates were checked numerically.
 - No new places, and no place moved.
 - Next: a written page for the No-cloning theorem. Its proof and the trace argument here are the same move (a unitary keeps overlaps), which would be the first move decided mainly outside Quantum mechanics.
+
+## 2026-12-29 — Tracks P (No-cloning theorem) and moves
+- Track P: a written page for the No-cloning theorem: two proofs, which states can be copied together, what the theorem does not forbid, a CNOT used as a copier, and what cloning would do to signalling. The numbers were checked.
+- Moves: "A unitary keeps every overlap", the ninth, with three uses in three fields: Unitary operators, No-cloning theorem and Quantum key distribution. Each step was checked against the page that derives it.
+- Tests: one check of the moves assumed that the last move in the file cites papers, which are optional. It now takes a move that does.
+- No new places, and no place moved.
+- Next: written pages in Quantum matter and fields and in Quantum technology, the two fields still without one.
