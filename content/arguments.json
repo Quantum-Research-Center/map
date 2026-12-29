@@ -107,7 +107,8 @@
       ["probability-amplitudes", "Two layers of Hadamards return every qubit to \\(\\ket0\\).", "Half of the \\(2^n\\) routes to any \\(y\\ne0\\cdots0\\) carry \\(+1\\) and half \\(-1\\): \\(\\sum_x(-1)^{x\\cdot y}=0\\)."],
       ["linear-operators", "A balanced Mach–Zehnder sends every photon to one port.", "The two routes to the dark port carry \\(\\tfrac12\\) and \\(\\tfrac12 i^2=-\\tfrac12\\)."],
       ["superposition", "One detector of a balanced interferometer never fires.", "Its two route amplitudes are \\(\\tfrac12\\) and \\(-\\tfrac12\\), so the interference term cancels the rest."],
-      ["born-rule", "There is no three-path interference, \\(I_3=0\\) (Sorkin).", "Squaring a sum gives only pairwise cross terms, and in the alternating sum each one appears with opposite signs."]
+      ["born-rule", "There is no three-path interference, \\(I_3=0\\) (Sorkin).", "Squaring a sum gives only pairwise cross terms, and in the alternating sum each one appears with opposite signs."],
+      ["beam-splitters", "Two identical photons that enter a balanced beam splitter by opposite sides never leave by different outputs.", "Both transmitted carries \\(\\tfrac12\\) and both reflected \\(\\tfrac12i^2=-\\tfrac12\\), and identical photons make the two routes indistinguishable, so they add to 0."]
     ],
     "papers": [
       ["2612.17141", 0, "Sorkin's \\(m\\)-th order interference term is the state's weight in a single sector, which quantum density matrices leave empty for \\(m\\ge3\\).", "In the alternating sum over sets of open paths, Möbius inversion cancels every contribution except the sector in which all the paths of the set are open together."],
@@ -162,7 +163,8 @@
     "uses": [
       ["unitary-operators", "Nothing done to a closed system makes two states easier to distinguish.", "\\(\\bra\\phi U^\\dagger U\\ket\\psi=\\braket{\\phi}{\\psi}\\), so the overlap after any evolution is the overlap before it."],
       ["no-cloning-theorem", "One machine can copy two different states only if they are orthogonal.", "Equating the two sides gives \\(\\braket{\\phi}{\\psi}=\\braket{\\phi}{\\psi}^2\\braket{m_\\phi}{m_\\psi}\\), which leaves only overlap 0 or modulus 1."],
-      ["quantum-key-distribution", "An eavesdropper who leaves two non-orthogonal signals undisturbed learns nothing about which was sent.", "The unchanged factor \\(\\braket{\\phi}{\\psi}\\ne0\\) cancels, so \\(\\braket{e_\\phi}{e_\\psi}=1\\) and the device ends in the same state for both."]
+      ["quantum-key-distribution", "An eavesdropper who leaves two non-orthogonal signals undisturbed learns nothing about which was sent.", "The unchanged factor \\(\\braket{\\phi}{\\psi}\\ne0\\) cancels, so \\(\\braket{e_\\phi}{e_\\psi}=1\\) and the device ends in the same state for both."],
+      ["beam-splitters", "No lossless balanced beam splitter treats all four transmissions and reflections with the same phase.", "The two inputs have overlap 0, so the two outputs must too; four equal amplitudes would give overlap 1."]
     ]
   }
 ]

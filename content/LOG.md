@@ -943,3 +943,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Ising model, the first in Quantum matter and fields: why one dimension does not order and two do, the quantum version in a transverse field, two spins solved by hand, and what the model stands for beyond magnets. The energy gaps for chains of 2 to 10 spins (open ends) were computed.
 - No new places, and no place moved.
 - Next: a written page for Beam splitters, the first in Quantum technology.
+
+## 2026-12-29 — Tracks P (Beam splitters) and moves
+- Track P: a written page for Beam splitters, the first in Quantum technology, so that every field now has a written page: one photon and one splitter, two splitters in a row, two photons, the empty input, and what can be built. The interferometer's probabilities were checked numerically.
+- Moves: Beam splitters added to "Signed routes cancel" (two identical photons leave together) and to "A unitary keeps every overlap" (why a reflection needs a phase).
+- No new places, and no place moved.
+- Next: a written page for Stabilizer codes.

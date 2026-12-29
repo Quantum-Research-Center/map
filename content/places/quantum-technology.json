@@ -254,11 +254,12 @@
     "pos": [28092, 23075],
     "summary": "Partially reflecting optical elements that mix two input modes into two output modes by a unitary transformation of their field operators. A photon entering one port leaves in a superposition of both, and the empty input port must be counted as vacuum, which is where measurement noise in interferometers enters. Beam splitters and phase shifters together implement any unitary on a set of optical modes (Reck et al. 1994), the basis of linear optical quantum computing and boson sampling.",
     "prereqs": ["photons", "unitary-operators"],
+    "page": true,
     "sources": ["C. C. Gerry and P. L. Knight, Introductory Quantum Optics (Cambridge University Press, 2005)", "M. Reck, A. Zeilinger, H. J. Bernstein and P. Bertani, Experimental realization of any discrete unitary operator, Physical Review Letters 73, 58 (1994)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "optical-interferometry",
