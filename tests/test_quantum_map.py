@@ -324,6 +324,14 @@ class IndexTests(unittest.TestCase):
         self.assertNotIn('t', cards['alpha-0'])
         self.assertEqual(len(cards['alpha']['kids']), 8)
 
+    def test_the_opening_questions_lead_to_places_with_a_path(self):
+        start = re.search(r'<nav id="qmap-start".*?</nav>', (ROOT / 'template.html.in').read_text(), re.S).group(0)
+        goals, m = re.findall(r'#place=([a-z0-9-]+)', start), qmap.load()
+        self.assertGreaterEqual(len(goals), 3)
+        for x in goals:
+            self.assertIn(x, m.places)
+            self.assertTrue(m.places[x].get('prereqs') or m.places[x]['kind'] == 'subfield', x)
+
     def test_a_topic_is_drawn_larger_the_more_rests_on_it(self):
         m = qmap.load()
         size = qmap.importance(m)
@@ -844,6 +852,8 @@ class PageTests(unittest.TestCase):
                          'needs Node and Chrome')
     def test_search_finds_names_and_aliases_and_flies_to_the_choice(self):
         script = '''
+          const offScreen = () => { const c = document.querySelector('#quantum-map canvas').getBoundingClientRect(), t = quantumMap.trail();
+            return [...t.steps, ...t.next].filter(id => { const [x, y] = quantumMap.screenOf(id); return x < 0 || y < 0 || x > c.width || y > c.height; }); };
           const q = document.getElementById('qmap-q'), wait = ms => new Promise(r => setTimeout(r, ms));
           const names = () => [...document.querySelectorAll('#qmap-results li .name')].map(n => n.textContent);
           q.focus(); q.value = 'schrodinger'; q.dispatchEvent(new Event('input')); await wait(300);
@@ -853,7 +863,7 @@ class PageTests(unittest.TestCase):
           q.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown'}));
           q.dispatchEvent(new KeyboardEvent('keydown', {key: 'Enter'}));
           await wait(700); await quantumMap.idle();
-          return {accents, alias, selected: quantumMap.selected(), z: quantumMap.view().z, hash: location.hash,
+          return {accents, alias, selected: quantumMap.selected(), off: offScreen(), hash: location.hash,
                   card: document.getElementById('qmap-card-title').textContent};'''
         (r,) = self.browser('--eval', script)
         # Typing without the accent finds the accented names; other places may match through aliases.
@@ -861,7 +871,7 @@ class PageTests(unittest.TestCase):
         self.assertEqual(r['alias'][0], 'Quantum key distribution')
         self.assertEqual(r['selected'], qmap.load().places[r['selected']]['id'])
         self.assertEqual(r['card'], qmap.load().places[r['selected']]['name'])
-        self.assertGreaterEqual(r['z'], 5)
+        self.assertEqual(r['off'], [])   # arriving from search shows the whole learning path
         self.assertEqual(r['hash'], '#place=' + r['selected'])  # the address names the place, no coordinates
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
@@ -894,7 +904,12 @@ class PageTests(unittest.TestCase):
                 for x in trail['next']:
                     self.assertIn(goal, pre(x))
         self.assertIn(f"{longest('shors-algorithm') - 1} steps before this", r['card'])
-        self.assertIsNone(r['quantum-error-correction'])            # a subfield has no path of its own
+        subject = r['quantum-error-correction']                      # a subfield is reached by its main topic
+        self.assertEqual(m.places[subject['steps'][-1]]['parent'], 'quantum-error-correction')
+        for a, b in zip(subject['steps'], subject['steps'][1:]):
+            self.assertIn(a, pre(b))
+        self.assertTrue(subject['next'])
+        self.assertNotIn(None, subject['next'])
         self.assertNotIn('density-operator', r['learned']['steps'])  # what is learned drops out of the path
         self.assertIsNone(r['directions'])                           # directions draw their route in its place
 
@@ -902,9 +917,12 @@ class PageTests(unittest.TestCase):
                          'needs Node and Chrome')
     def test_address_bar_restores_place_and_view_and_directory_links_select(self):
         wait = "await new Promise(r => setTimeout(r, 800)); await quantumMap.idle();"
-        (place,) = self.browser('--hash', '#place=surface-code', '--eval', wait + 'return [quantumMap.selected(), quantumMap.view()]')
+        (place,) = self.browser('--hash', '#place=surface-code', '--eval', wait + '''
+          const c = document.querySelector('#quantum-map canvas').getBoundingClientRect(), t = quantumMap.trail(), panel = document.getElementById('qmap-card').getBoundingClientRect();
+          return [quantumMap.selected(), [...t.steps, ...t.next].filter(id => { const [x, y] = quantumMap.screenOf(id);
+            return x < panel.right - c.left || y < 0 || x > c.width || y > c.height; })];''')
         self.assertEqual(place[0], 'surface-code')
-        self.assertGreaterEqual(place[1]['z'], 5)
+        self.assertEqual(place[1], [])   # a link shows the whole learning path, clear of the card
         # An old address with numbers still opens its view, then names only the place.
         (both,) = self.browser('--hash', '#@40000,20000,3.5z&place=entanglement', '--eval', wait + 'return [quantumMap.selected(), quantumMap.view(), location.hash]')
         self.assertEqual(both, ['entanglement', {'x': 40000, 'y': 20000, 'z': 3.5}, '#place=entanglement'])

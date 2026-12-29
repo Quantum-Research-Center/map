@@ -400,7 +400,8 @@ Each session starts from this report (§B2).
   - concepts regular, and anything deeper small and muted
 - Labels claim screen space in rank order: a label sits to the right of its dot, or to the left if the right is taken, or is skipped while its dot stays. No label may cover a marker.
 - Roads: with nothing selected, only prerequisite roads with an end on screen, very faint; related roads and roads between two continents are not drawn (foundations feed every field, and their roads would cover the map). Selecting a place replaces them with its learning path (below).
-- **The learning path.** Selecting a topic, or anything inside one, lights the path to it: the longest chain of prerequisites that ends there, in `--blue-strong` with an arrowhead at each step, and up to four **next topics**, hollow rings in `--qmap-path` joined by dashed roads, so the two never differ by colour alone. The rest of the map fades to about a quarter, and no other road is drawn. Of equally long chains, the one through the place's own field is taken, then the one through the more important topic. The path is one line through what the place needs, not all of it: Directions lists everything. Next topics are those that need the place directly, the important ones first, less half a size for each other topic still missing. Places marked learned are left out of both. A theorem or concept without roads hangs from the topic it is in; a subfield or continent has no path. Directions, an area's district and a chosen course draw their own path in its place.
+- **The learning path.** Selecting a topic, or anything inside one, lights the path to it: the longest chain of prerequisites that ends there, in `--blue-strong` with an arrowhead at each step, and up to four **next topics**, hollow rings in `--qmap-path` joined by dashed roads, so the two never differ by colour alone. The rest of the map fades to about a quarter, and no other road is drawn. Of equally long chains, the one through the place's own field is taken, then the one through the more important topic. The path is one line through what the place needs, not all of it: Directions lists everything. Next topics are those that need the place directly, the important ones first, less half a size for each other topic still missing. Places marked learned are left out of both. A theorem or concept without roads hangs from the topic it is in; a subfield is reached by its main topic (the most important, and of those the soonest reached), and its other main topics are lit as rings with no roads; a continent has no path. Directions, an area's district and a chosen course draw their own path in its place.
+- **Line weight.** Dots, roads, arrows and outlines are drawn finer when zoomed out (half weight at the whole map, full from zoom 5.5; dots shrink less, since they are targets), so a long path does not cover the land it crosses.
 - Colours come from site tokens (`--violet`, `--blue`, `--topic-information`, `--warm`, …), so light and dark themes both work.
 
 ### Interaction
@@ -425,17 +426,22 @@ Selecting a place opens a side panel (a bottom sheet on narrow screens) containi
 - a **Read the full page** link to the place page
 - **Inside** (its children) and **Sources**, as disclosures
 - **Part of the area** (a member's area) and **Topics in this area**, and for an area or a member of one, a button that frames the whole area on the map
+- Threads, proof moves and strategies start folded; the card opens with the summary, the link to the full page and the path.
 - **Directions to here** (a route to it from scratch) and **Directions from here** (it is added to what you know, and the destination field gets focus), for every place but a continent
 
 A stub shows "Not yet described." When a summary contains `\(` or `\[`, the card loads the site's local MathJax bundle and typesets it. Show/hide sections use the site's standard disclosure toggle; every place named in the card is a button that selects and flies to it.
 
 Selecting works by clicking a marker or label on the map (clicking open ground clears the selection), from search, from a card, from the directory, or from the URL. The selected place gets a ring and always keeps its label; a selected continent or subfield gets its territory outlined. The **Show all of …** button on the card of an area, or of a topic that belongs to one, draws the area's **district**: the cells of the area and of every topic inside it, nested areas and other fields included, shaded in the area colour, with a dotted link from each topic to its area, and all of them labelled. Districts are drawn on request only: topics are placed by learning order (§A3), so most areas' topics lie apart, in two to five patches, and permanent districts would read as noise. `build.py` writes them once to `districts.json`, which the map loads on first request; a card names its district by the area's id (`dist`). The map frames the selection in the part of the screen not covered by the panel. Esc closes the card; `/` focuses search.
 
+### Opening question
+
+Until a place is chosen, the panel asks *What do you want to understand?* with five answers, each a link to a place whose path the map lights. They are written in `template.html.in`; a test checks that each leads to a place with a path. The whole map is framed in the part of the screen the panel leaves free, and a field's name is moved inward when it would run off the edge.
+
 ### Search
 
 - As-you-type matching on name and aliases, ignoring accents and case ("schrodinger" finds "Schrödinger equation"). Results rank exact, then prefix, then word prefix, then substring, then low `minzoom`; at most eight are shown. It follows the ARIA combobox pattern, with ↑/↓, Enter and Esc.
 - Each result shows its parent chain.
-- Choosing a result flies to the place at `max(minzoom + 1, current zoom)` and opens its card.
+- Choosing a result opens its card and frames its whole learning path beside it. A link (`#place=…`) does the same. A place without a path, or one chosen from a card, is flown to at `max(minzoom + 1, current zoom)`; clicking a place on the map moves nothing.
 
 ### Directions
 
@@ -443,6 +449,7 @@ Selecting works by clicking a marker or label on the map (clicking open ground c
 - The route is the minimal set of places still to learn: the destination and all of its prerequisites, transitively, minus everything you know and everything that needs. It is ordered by a depth-first walk from the destination that visits prerequisites in name order and lists each place after its own prerequisites, so each step comes after everything it needs, and a chain of related steps stays together.
 - On the map, the route's roads are drawn in `--blue-strong`, each with an arrowhead where it reaches the step that needs it (and a second midway on a road longer than 220 px on screen), and each step is a numbered marker that is labelled at any zoom when there is room; the destination's marker is larger. A road that starts from something you already know is dashed, and that place gets a hollow marker. The map frames the whole route beside the panel.
 - The panel lists the numbered steps, each with its subfield, and gives the step count, plus the total effort when efforts other than 1 are on the route. A step's name selects and flies to it, without replacing the panel. Closing the panel (×, or Esc inside it) restores the selected place's card.
+- A route to a field or subfield goes to its main topic, and says so.
 - A route can only follow prerequisites that are recorded. While roads are sparse, many routes are a single step; the panel says that the destination "has no prerequisites recorded yet".
 
 ### Layers

@@ -145,15 +145,27 @@ html[data-theme=dark] :is(.qmap, .qmap-bar) { --qmap-thread-1: #ff922b; --qmap-t
 .qmap-directory > ul { padding-left: 0; }
 .qmap-directory a { color: var(--blue-strong); text-decoration: none; }
 .qmap-directory a:hover { text-decoration: underline; }
-.qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
+
+/* The opening question, until a place is chosen: each answer is a place whose learning path the map lights. */
+.qmap-start { padding: 12px 16px; font: 14px/1.45 var(--sans); background: var(--card); border: 1px solid var(--line-strong); border-radius: 8px; overflow: auto; min-height: 0; }
+.qmap-start h2 { margin: 0 0 6px; font: 400 20px/1.25 Georgia, 'Times New Roman', serif; color: var(--heading); }
+.qmap-start ul { margin: 0; padding: 0; list-style: none; }
+.qmap-start a { display: block; padding: 4px 0; color: var(--blue-strong); text-decoration: none; }
+.qmap-start a:hover { text-decoration: underline; }
+.qmap-start p { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+.qmap-card:not([hidden]) ~ :is(.qmap-start, .qmap-directory) { display: none; }
+.qmap-card summary h3 { display: inline; margin: 0; }
 
 /* Narrow screens: search on top, the card as a bottom sheet. */
 @media (max-width: 720px) {
   .qmap-panel { left: 8px; right: 8px; width: auto; top: 8px; bottom: 8px; max-height: none; justify-content: space-between; }
   .qmap-card { max-height: 55%; }
-  .qmap-card:not([hidden]) ~ .qmap-directory { display: none; }
+  .qmap-start { margin-top: auto; padding: 8px 14px; max-height: 45%; }
+  .qmap-start h2 { font-size: 18px; margin-bottom: 2px; }
+  .qmap-start p { display: none; }
   .qmap-directory { max-height: 40%; }
-  .qmap-controls { bottom: auto; top: 60px; right: 8px; }
+  .qmap-controls { bottom: auto; top: 56px; right: 8px; flex-direction: row; }
+  .qmap-controls button { height: 32px; }
   .qmap-controls .qmap-highlight { bottom: auto; top: 100%; margin: 4px 0 0; }
   .qmap-level { display: none; }
 }

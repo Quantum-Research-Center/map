@@ -30,9 +30,13 @@
   // A topic's disc grows with its importance (§A6), from how much of the map rests on it: build.py gives each a size, 1 to 5.
   const SIZE = [0, 2.6, 3.6, 4.8, 6.2, 8];
   const TYPE_NAME = {area: 'Area', method: 'Method', object: 'Object', principle: 'Principle or effect'};
-  const radius = p => SIZE[p.i] || styleOf(p.kind).r;
+  const radius = p => (SIZE[p.i] || styleOf(p.kind).r) * (0.4 + 0.6 * pen);   // a dot shrinks less than a line: it is a target
   const DIM = 0.28;            // how strongly the rest of the map is drawn while a learning path is lit
   const NEXT = 4;              // how many next topics a selection lights
+  // Zoomed out, dots, roads and arrows are drawn finer, so a long path does not cover the land it crosses: pen runs from
+  // PEN_FAR at the whole map to 1 close up, and draw() sets it for each frame.
+  const PEN_FAR = 0.5, PEN_ZOOMS = [2, 5.5];
+  let pen = 1;
   const styleOf = kind => STYLE[KIND[kind]] || LEAF;
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const fade = (from, z) => clamp((z - from + FADE) / FADE, 0, 1);
@@ -63,9 +67,17 @@
   let W = 1, H = 1, dpr = 1, minZoom = 0, sized = false;
   const scale = () => 2 ** view.z / 256;
   const toWorld = (px, py) => [(px - W / 2) / scale() + view.x, (py - H / 2) / scale() + view.y];
+  const PANEL = 360;   // the side panel's width, as in map.css
+  const topBar = () => host.querySelector('.qmap-controls').getBoundingClientRect().bottom - canvas.getBoundingClientRect().top;   // on phones
   function fitted() {
-    const bw = (land[2] - land[0]) * 1.08, bh = (land[3] - land[1]) * 1.08;
-    return {x: (land[0] + land[2]) / 2, y: (land[1] + land[3]) / 2, z: Math.log2(Math.min(W / bw, H / bh) * 256)};
+    // The whole land, in the part of the map the panel leaves free: beside it when wide, between search and start on phones.
+    const bw = (land[2] - land[0]) * 1.08, bh = (land[3] - land[1]) * 1.08, box = canvas.getBoundingClientRect();
+    const edge = (id, side) => { const r = document.getElementById(id).getBoundingClientRect(); return r.width ? r[side] : 0; };
+    const wide = W >= 720, left = wide ? Math.max(0, edge('qmap-q', 'left') - box.left) + PANEL : 0;
+    const top = wide ? 0 : topBar(), start = wide ? 0 : edge('qmap-start', 'top');
+    const bottom = start ? box.bottom - start : 0;
+    const z = Math.log2(Math.min((W - left) / bw, Math.max(H - top - bottom, 120) / bh) * 256), s = 2 ** z / 256;
+    return {x: (land[0] + land[2]) / 2 - left / 2 / s, y: (land[1] + land[3]) / 2 - (top - bottom) / 2 / s, z};
   }
   function settle() {
     view.z = clamp(view.z, minZoom, MAX_ZOOM);
@@ -274,6 +286,7 @@
   }
   function draw() {
     const z = view.z, s = scale();
+    pen = PEN_FAR + (1 - PEN_FAR) * clamp((z - PEN_ZOOMS[0]) / (PEN_ZOOMS[1] - PEN_ZOOMS[0]), 0, 1);
     hits = [];
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.globalAlpha = 1;
@@ -292,7 +305,7 @@
       ctx.fill();
       ctx.globalAlpha = 0.5;
       ctx.strokeStyle = palette.land[i];
-      ctx.lineWidth = 1.2;
+      ctx.lineWidth = 1.2 * pen;
       ctx.stroke();
     });
 
@@ -334,7 +347,7 @@
       ctx.closePath();
       ctx.globalAlpha = 0.9;
       ctx.strokeStyle = palette.land[sel.c];
-      ctx.lineWidth = 2.5;
+      ctx.lineWidth = 2.5 * pen;
       ctx.stroke();
     }
 
@@ -352,11 +365,12 @@
 
     const capitals = Math.max(0, 1 - Math.max(0, z - 3) / 1.5);
     if (capitals > 0) {
-      const size = clamp(14 + 3 * z, 16, 30);
+      const size = clamp(14 + 3 * z, 16, 30) * (W < 480 ? 0.85 : 1);
       const font = `400 ${size}px Georgia, 'Times New Roman', serif`;
       ctx.textAlign = 'center';
       continents.forEach((c, i) => {
-        const x = sx(c.pos[0]), y = sy(c.pos[1]), w = measure(c.name, font);
+        const w = measure(c.name, font), y = sy(c.pos[1]), at = sx(c.pos[0]);
+        const x = at > -w / 2 && at < W + w / 2 && W > w + 16 ? clamp(at, w / 2 + 8, W - w / 2 - 8) : at;   // a name in view is read whole
         ctx.font = font;
         ctx.letterSpacing = '0px';
         if (capitals > 0.4 && !trail) {   // a lit path's names come before the fields'
@@ -417,10 +431,10 @@
       ctx.fill();
       if (mark && mark.next) {   // a next topic is hollow, so path and next never differ by colour alone
         ctx.strokeStyle = palette.path;
-        ctx.lineWidth = 2.5;
+        ctx.lineWidth = 1 + 1.5 * pen;
         ctx.stroke();
       }
-      claim([x - r, y - r, x + r, y + r]);  // no label may cover a marker
+      if (alpha(p) > DIM) claim([x - r, y - r, x + r, y + r]);  // no label may cover a marker, but a faded one yields to the path's names
       hits.push({id: p.id, b: [x - r - 4, y - r - 4, x + r + 4, y + r + 4]});
       if (p.id === selId) {
         ctx.beginPath();
@@ -507,7 +521,7 @@
       ctx.beginPath();
       for (const r of g.list) curve(r.x1, r.y1, r.x2, r.y2);
       ctx.globalAlpha = g.a * 0.1;
-      ctx.lineWidth = width(g.from);
+      ctx.lineWidth = width(g.from) * pen;
       ctx.stroke();
     }
     ctx.lineCap = 'butt';
@@ -1145,8 +1159,8 @@
     ctx.beginPath();
     curve(p.x, p.y, q.x, q.y);
     ctx.globalAlpha = known ? 0.55 : 0.75;
-    ctx.lineWidth = known ? 2 : 3.5;
-    ctx.setLineDash(known ? [5, 5] : []);
+    ctx.lineWidth = (known ? 2 : 3.5) * pen;
+    ctx.setLineDash(known ? [5, 5].map(d => d * (0.4 + 0.6 * pen)) : []);
     ctx.stroke();
     ctx.setLineDash([]);
     // Screen points of the curve; its tangent at t is 2(1−t)(C−P0) + 2t(P2−C).
@@ -1157,7 +1171,7 @@
       const dx = 2 * (1 - t) * (x1 - x0) + 2 * t * (x2 - x1), dy = 2 * (1 - t) * (y1 - y0) + 2 * t * (y2 - y1), d = Math.hypot(dx, dy) || 1;
       return [dx / d, dy / d];
     };
-    const length = Math.hypot(x2 - x0, y2 - y0), size = known ? 8 : 10;
+    const length = Math.hypot(x2 - x0, y2 - y0), size = (known ? 8 : 10) * (0.2 + 0.8 * pen);
     if (length >= r + size + 14) {               // else too short on screen to carry an arrow
       ctx.globalAlpha = known ? 0.7 : 0.95;
       let t = 1;                                 // step back along the curve until clear of the target's marker
@@ -1177,7 +1191,13 @@
       for (const [x, pre] of Object.entries(routes.pre)) for (const p of pre) (routes.lead[p] = routes.lead[p] || []).push(x);
     }
     const size = x => index.byId.get(x).i, name = x => index.byId.get(x).name;
-    let base = id;
+    let base = id, main = null;
+    const e = index.byId.get(id);
+    if (KIND[e.kind] === 'subfield') {
+      main = entries(routes, id).filter(x => !learned.has(x));
+      if (!main.length) return null;
+      base = main[0];
+    }
     while (base && !routes.pre[base] && !routes.lead[base]) base = index.byId.get(base).parent;
     if (!base || index.byId.get(base).kind < KIND.indexOf('topic')) return null;
     const chains = new Map();
@@ -1190,24 +1210,31 @@
       }
       return chains.get(x);
     };
-    const steps = [...chainTo(base), ...(base === id ? [] : [id])];
+    const steps = [...chainTo(base), ...(base === id || main ? [] : [id])];
     // Next: what builds directly on it, the important first, less half a size for each other topic still missing.
     const have = [...learned, id, base], known = new Set(route(routes, have, null).done);
     const score = new Map((routes.lead[base] || []).filter(x => !learned.has(x))
       .map(x => [x, size(x) - (route(routes, [...known], x).steps.length - 1) / 2]));
     const next = [...score.keys()].sort((a, b) => score.get(b) - score.get(a) || name(a).localeCompare(name(b))).slice(0, NEXT);
-    return {id, base, steps, next, needs: route(routes, [...learned], base).steps.filter(x => x !== base).length};
+    return {id, base, steps, next: main ? main.filter(x => !steps.includes(x)).slice(0, NEXT) : next, main: !!main,
+      needs: route(routes, [...learned], base).steps.filter(x => x !== base).length};
   }
+  // The topics of a field or subfield, the way into it first: the most important, and of those the soonest reached.
+  function entries(routes, id) {
+    const need = new Map(inside(id).filter(x => KIND[index.byId.get(x).kind] === 'topic').map(x => [x, route(routes, [], x).steps.length]));
+    return [...need.keys()].sort((a, b) => index.byId.get(b).i - index.byId.get(a).i || need.get(a) - need.get(b) || (a < b ? -1 : 1));
+  }
+  const isRegion = e => KIND[e.kind] === 'continent' || KIND[e.kind] === 'subfield';
   // Directions, an area's district and a course each draw their own path, and take the learning path's place.
   const trailShown = () => selection && selection.trail && !dir.open && !selection.district && !(layers.has('courses') && course)
     ? selection.trail : null;
   function drawTrail(trail) {   // place id → {e, r, next} for its markers
     const marks = new Map();
     if (!trail) return marks;
-    const put = (id, next) => { const e = index.byId.get(id); marks.set(id, {e, next, r: Math.max(radius(e), id === trail.id ? 7 : 4.5)}); };
+    const put = (id, next) => { const e = index.byId.get(id); marks.set(id, {e, next, r: Math.max(radius(e), (id === trail.id ? 7 : 4.5) * (0.4 + 0.6 * pen))}); };
     trail.steps.forEach(id => put(id, false));
     trail.next.forEach(id => put(id, true));
-    for (const id of trail.next) drawArrow(index.byId.get(trail.base), index.byId.get(id), {colour: palette.path, r: marks.get(id).r, known: true});
+    if (!trail.main) for (const id of trail.next) drawArrow(index.byId.get(trail.base), index.byId.get(id), {colour: palette.path, r: marks.get(id).r, known: true});
     trail.steps.slice(1).forEach((id, i) => drawArrow(index.byId.get(trail.steps[i]), index.byId.get(id), {colour: palette.route, r: marks.get(id).r}));
     return marks;
   }
@@ -1311,28 +1338,36 @@
     }
     return null;
   }
-  function covered() {  // map hidden by the open panel: [left, bottom] px (a side panel when wide, a bottom sheet on phones)
+  function covered() {  // map hidden by the panel: [left, bottom, top] px (a side panel when wide; on phones a bottom sheet, and search and buttons above)
     const open = !card.hidden ? card : !dirBox.hidden ? dirBox : null;
-    if (!open) return [0, 0];
+    if (!open) return [0, 0, 0];
     const p = open.getBoundingClientRect(), c = canvas.getBoundingClientRect();
-    return W < 720 ? [0, Math.max(0, c.bottom - p.top)] : [p.right - c.left, 0];
+    return W < 720 ? [0, Math.max(0, c.bottom - p.top), topBar()] : [p.right - c.left, 0, 0];
   }
   function framing(box, most) {  // the view that shows a world box [x0, y0, x1, y1] in the uncovered part of the map
-    const [left, bottom] = covered();
-    const z = clamp(Math.log2(Math.min((W - left) / ((box[2] - box[0]) * 1.15 || 1), (H - bottom) / ((box[3] - box[1]) * 1.15 || 1)) * 256),
+    const [left, bottom, top] = covered();
+    const z = clamp(Math.log2(Math.min((W - left) / ((box[2] - box[0]) * 1.15 || 1), Math.max(H - bottom - top, 80) / ((box[3] - box[1]) * 1.15 || 1)) * 256),
       minZoom, Math.min(most, MAX_ZOOM));
     const s = 2 ** z / 256;
-    return {x: (box[0] + box[2]) / 2 - left / 2 / s, y: (box[1] + box[3]) / 2 + bottom / 2 / s, z};
+    return {x: (box[0] + box[2]) / 2 - left / 2 / s, y: (box[1] + box[3]) / 2 + (bottom - top) / 2 / s, z};
   }
   function targetFor(e) {
     if (e.kind === 0) return framing(continents[e.c].box, MAX_ZOOM);
-    const z = clamp(Math.max(e.minzoom + 1, view.z), minZoom, MAX_ZOOM), [left, bottom] = covered(), s = 2 ** z / 256;
-    return {x: e.x - left / 2 / s, y: e.y + bottom / 2 / s, z};
+    const z = clamp(Math.max(e.minzoom + 1, view.z), minZoom, MAX_ZOOM), [left, bottom, top] = covered(), s = 2 ** z / 256;
+    return {x: e.x - left / 2 / s, y: e.y + (bottom - top) / 2 / s, z};
   }
   function go(t, instant) {
     if (instant || reduced.matches) { stopMotion(); Object.assign(view, t); settle(); request(); } else animateTo(t);
   }
-  async function select(id, {fly = false, instant = false, focus = false} = {}) {
+  function trailFrame(trail) {   // the view that holds the whole learning path and what comes next
+    const pts = [...trail.steps, ...trail.next].map(id => index.byId.get(id));
+    const box = [Math.min(...pts.map(p => p.x)), Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.x)), Math.max(...pts.map(p => p.y))];
+    const pad = Math.max(box[2] - box[0], box[3] - box[1], 2000) * 0.1;
+    return framing([box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad], 6);
+  }
+  // fly takes the map to the place. whole (search, links, the opening questions) shows its whole learning path instead,
+  // when it has one; a click on the map moves nothing.
+  async function select(id, {fly = false, whole = false, instant = false, focus = false} = {}) {
     const ix = await loadIndex();
     id = resolve(id);
     const e = id && ix.byId.get(id);
@@ -1342,14 +1377,15 @@
     projectView = null;
     if (!dir.open) renderCard(e, null, focus);
     else markStep();
-    if (fly) go(targetFor(e), instant);
+    if (fly && !whole) go(targetFor(e), instant);
     writeHash(true);
     request();
     const [data, routes] = await Promise.all([cardData(e), loadRoutes()]);
     if (!selection || selection.id !== id) return true;
     selection.trail = trailOf(routes, id);
-    selection.shape = KIND[e.kind] === 'continent' || KIND[e.kind] === 'subfield' ? data.t || null : null;
+    selection.shape = isRegion(e) ? data.t || null : null;
     if (!dir.open) renderCard(e, data, false);
+    if (fly && whole) go(trailShown() ? trailFrame(selection.trail) : targetFor(e), instant);
     request();
     return true;
   }
@@ -1393,7 +1429,7 @@
   function neighbourhood(e, data) {
     const pick = ids => (ids || []).map(id => index.byId.get(id)).filter(Boolean);
     const pre = pick(data.pre), rel = pick(data.rel);
-    const next = new Set(selection && selection.e === e && selection.trail ? selection.trail.next : []);
+    const next = new Set(selection && selection.e === e && selection.trail && !selection.trail.main ? selection.trail.next : []);
     const lead = pick([...next, ...(data.lead || []).filter(id => !next.has(id))]);   // the lit next topics come first
     if (!pre.length && !lead.length && !rel.length) return null;
     const NS = 'http://www.w3.org/2000/svg';
@@ -1443,18 +1479,13 @@
   function pathSection(trail) {   // the learning path the map has lit, in words
     const list = ids => el('ol', {className: 'qmap-path'}, ...ids.map(id => el('li', {}, placeButton(id))));
     const before = trail.steps.length - 1, all = trail.needs + (trail.base === trail.id ? 0 : 1);
-    const frame = () => {
-      selection.district = null;
-      const pts = [...trail.steps, ...trail.next].map(id => index.byId.get(id));
-      const box = [Math.min(...pts.map(p => p.x)), Math.min(...pts.map(p => p.y)), Math.max(...pts.map(p => p.x)), Math.max(...pts.map(p => p.y))];
-      const pad = Math.max(box[2] - box[0], box[3] - box[1], 2000) * 0.1;
-      go(framing([box[0] - pad, box[1] - pad, box[2] + pad, box[3] + pad], 6));
-    };
+    const frame = () => { selection.district = null; go(trailFrame(trail)); };
+    const goal = trail.main ? ` to ${index.byId.get(trail.base).name}, the way in` : ' before this', count = trail.main ? before + 1 : before;
     return [el('div', {className: 'qmap-trail'},
-      ...(before ? [el('details', {}, el('summary', {}, el('span', {className: 'qmap-dot', ariaHidden: 'true'}),
-        `Learning path: ${before} step${before > 1 ? 's' : ''} before this`), list(trail.steps),
+      ...(count ? [el('details', {}, el('summary', {}, el('span', {className: 'qmap-dot', ariaHidden: 'true'}),
+        `Learning path: ${count} step${count > 1 ? 's' : ''}${goal}`), list(trail.steps),
         ...(all > before ? [el('p', {className: 'meta', textContent: `The longest chain of what it needs. Directions lists all ${all}.`})] : []))] : []),
-      ...(trail.next.length ? [el('p', {className: 'qmap-next'}, el('span', {className: 'qmap-dot is-next', ariaHidden: 'true'}), 'Next: ',
+      ...(trail.next.length ? [el('p', {className: 'qmap-next'}, el('span', {className: 'qmap-dot is-next', ariaHidden: 'true'}), trail.main ? 'Main topics: ' : 'Next: ',
         ...trail.next.flatMap((id, i) => i ? [', ', placeButton(id)] : [placeButton(id)]))] : []),
       ...(before || trail.next.length ? [el('button', {type: 'button', className: 'qmap-link', textContent: 'Show the whole path', onclick: frame})] : []))];
   }
@@ -1471,8 +1502,13 @@
     const typed = e.t >= 0 ? ` · ${TYPE_NAME[meta.types[e.t]].toLowerCase()}` : '';
     const standing = data && data.sd ? ` · ${data.sd}` : '';   // how settled a result is (§A4 Theorems)
     nodes.push(title, el('p', {className: 'kind', textContent: (e.kind ? kindName(e.kind) : 'Field') + standing + typed + also}));
-    const hood = data && neighbourhood(e, data);
-    if (hood) nodes.push(hood);
+    const summary = el('p', {className: 'summary'});
+    if (!data) summary.textContent = 'Loading…';
+    else if (data.s) summary.textContent = data.s;
+    else { summary.textContent = 'Not yet described.'; summary.classList.add('missing'); }
+    nodes.push(summary);
+    if (data && data.as) nodes.push(el('p', {className: 'qmap-assumes', textContent: `Assumes ${data.as}.`}));
+    if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: at(data.pg), textContent: `Read the full page on ${e.name}`})));
     const trail = data && selection && selection.e === e && selection.trail;
     if (trail) nodes.push(...pathSection(trail));
     if (e.kind) {
@@ -1480,7 +1516,7 @@
         textContent: learned.has(e.id) ? 'Learned ✓' : 'Mark as learned'});
       mark.onclick = () => {
         setLearned(e.id, !learned.has(e.id));
-        loadRoutes().then(routes => { if (selection && selection.e === e) { selection.trail = trailOf(routes, e.id); request(); } });
+        loadRoutes().then(routes => { if (selection && selection.e === e) { selection.trail = trailOf(routes, e.id); card.querySelector('.qmap-trail')?.replaceWith(...(selection.trail ? pathSection(selection.trail) : [])); request(); } });
         mark.setAttribute('aria-pressed', String(learned.has(e.id)));
         mark.textContent = learned.has(e.id) ? 'Learned ✓' : 'Mark as learned';
       };
@@ -1488,17 +1524,14 @@
         el('button', {type: 'button', textContent: 'Directions to here', onclick: () => openDirections([], e.id, {fit: true, focus: 'steps'})}),
         el('button', {type: 'button', textContent: 'Directions from here', onclick: () => openDirections([e.id], null, {focus: 'to'})}), mark));
     }
-    const summary = el('p', {className: 'summary'});
-    if (!data) summary.textContent = 'Loading…';
-    else if (data.s) summary.textContent = data.s;
-    else { summary.textContent = 'Not yet described.'; summary.classList.add('missing'); }
-    nodes.push(summary);
-    if (data && data.as) nodes.push(el('p', {className: 'qmap-assumes', textContent: `Assumes ${data.as}.`}));
-    if (data && data.th.length) nodes.push(el('h3', {textContent: 'Threads through here'}),
-      el('ul', {}, ...data.th.map(([t, how]) => stationItem(threadButton(t), how))));
+    const hood = data && neighbourhood(e, data);
+    if (hood) nodes.push(hood);
+    const fold = (name, n) => el('summary', {}, el('h3', {textContent: name}), ` (${n})`);
+    if (data && data.th.length) nodes.push(el('details', {}, fold('Threads through here', data.th.length),
+      el('ul', {}, ...data.th.map(([t, how]) => stationItem(threadButton(t), how)))));
     let proved = null;  // the proof moves that decide a result here, and the other places they decide results in
     if (data && data.arg && data.arg.length) {
-      proved = el('div', {className: 'qmap-proved'}, el('h3', {textContent: 'Proved the same way'}),
+      proved = el('details', {className: 'qmap-proved'}, fold('Proved the same way', data.arg.length),
         el('ul', {}, ...data.arg.map(([id, name, , step, others, papers = []]) => el('li', {className: 'qmap-station'},
           el('strong', {}, highlightButton('move', id, name)), el('p', {textContent: step}),
           el('p', {className: 'meta'}, 'Also in ', ...others.flatMap(([o], i) => i ? [', ', placeButton(o)] : [placeButton(o)])),
@@ -1515,7 +1548,7 @@
         return el('details', {}, el('summary', {textContent: own ? 'How it is proved this way' : `How ${index.byId.get(thm).name} is proved this way`}),
           ...(x ? [stepList(x.steps, says)] : []), ...(own ? [] : [el('p', {className: 'meta'}, placeButton(thm))]));
       };
-      strategies = el('div', {className: 'qmap-proved'}, el('h3', {textContent: 'Proof strategies'}),
+      strategies = el('details', {className: 'qmap-proved'}, fold('Proof strategies', data.str.length),
         el('ul', {}, ...data.str.map(([id, name, here]) => {
           const x = strategyData && strategyData.byId.get(id);
           return el('li', {className: 'qmap-station'}, el('strong', {}, highlightButton('strategy', id, name)),
@@ -1524,7 +1557,6 @@
       nodes.push(strategies);
       if (!strategyData) loadStrategies().then(() => { if (selection && selection.e === e) renderCard(e, data, false); });
     }
-    if (data && data.pg) nodes.push(el('p', {className: 'qmap-more'}, el('a', {href: at(data.pg), textContent: `Read the full page on ${e.name}`})));
     if (data) {
       const kids = data.kids || [];
       const over = (ids, most) => (ids || []).length > most;  // the drawing shows the first few; the full list stays as text
@@ -1628,7 +1660,7 @@
     });
   }
   const input = document.getElementById('qmap-q');
-  combobox(input, document.getElementById('qmap-results'), e => select(e.id, {fly: true}), {keep: true});
+  combobox(input, document.getElementById('qmap-results'), e => select(e.id, {fly: true, whole: true}), {keep: true});
   document.addEventListener('keydown', ev => {
     if (ev.key === '/' && !/^(INPUT|TEXTAREA|SELECT)$/.test(ev.target.tagName)) { ev.preventDefault(); input.focus(); input.select(); }
     else if (ev.key === 'Escape' && card.contains(ev.target)) { deselect(); closeThread(); setHighlight(null); canvas.focus(); }
@@ -1665,6 +1697,8 @@
     const [, routes] = await Promise.all([loadIndex(), loadRoutes()]);
     dir.from = dir.from.map(resolve).filter(Boolean);
     dir.to = resolve(dir.to) || null;
+    if (dir.to && isRegion(index.byId.get(dir.to))) { dir.via = dir.to; dir.to = entries(routes, dir.to)[0] || dir.to; }   // a subject is reached by its main topic
+    else if (dir.via && !inside(dir.via).includes(dir.to)) dir.via = null;
     Object.assign(dir, route(routes, dir.from, dir.to));
     dirTo.value = dir.to ? index.byId.get(dir.to).name : '';
     dirFrom.replaceChildren(...dir.from.map(id => el('li', {}, el('span', {textContent: index.byId.get(id).name}),
@@ -1678,7 +1712,7 @@
     dirSummary.textContent = !to ? 'Choose where you want to go.'
       : !dir.steps.length ? `You already know ${to.name}.`
       : dir.steps.length === 1 ? `${to.name} has no prerequisites recorded yet, so you can start there.`
-      : `${dir.steps.length} steps ${start}` + (dir.effort !== dir.steps.length ? ` · effort ${+dir.effort.toFixed(1)}` : '') + '.';
+      : `${dir.steps.length} steps ${start}` + (dir.effort !== dir.steps.length ? ` · effort ${+dir.effort.toFixed(1)}` : '') + (dir.via ? ` to ${to.name}, the way into ${index.byId.get(dir.via).name}` : '') + '.';
     dirSteps.replaceChildren(...dir.steps.map(id => {
       const e = index.byId.get(id);
       return el('li', {}, placeButton(id), el('span', {className: 'where', textContent: chain(e).slice(-1).map(p => p.name).join('')}));
@@ -1704,6 +1738,7 @@
     dir.open = true;
     threadView = null;
     dir.from = [...from];
+    dir.via = null;
     dir.to = to;
     card.hidden = true;
     dirBox.hidden = false;
@@ -1776,7 +1811,7 @@
       if (!dir.open || h.dir.to !== dir.to || h.dir.from.join() !== dir.from.join())
         openDirections(h.dir.from, h.dir.to, {fit: !h.view && !h.place, instant: initial});
     } else closeDirections();
-    if (h.place && h.place !== (selection && selection.id)) select(h.place, {fly: !h.view, instant: initial, focus: !initial && !h.dir});
+    if (h.place && h.place !== (selection && selection.id)) select(h.place, {fly: !h.view, whole: true, instant: initial, focus: !initial && !h.dir});
     else if (!h.place && selection) deselect();
     if (!h.place && h.thread && h.thread !== threadView) openThread(h.thread, {fly: !h.view, instant: initial, focus: !initial});
     else if (!h.thread && threadView) closeThread();

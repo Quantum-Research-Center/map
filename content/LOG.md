@@ -1013,3 +1013,11 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - With nothing selected, only prerequisite roads with an end on screen are drawn, fainter.
 - An area's district, and the territory outline of a topic with places inside it, are no longer drawn on selection; the card's *Show all of …* button draws the district.
 - No place added or moved.
+
+## 2026-12-30 — Opening question, subject paths, finer lines (interface)
+- Dots, roads and arrows get finer as the map zooms out (asked for by the editor).
+- The panel opens with *What do you want to understand?* and five starting points. The whole map now stands clear of the panel, and field names no longer run off a phone's screen.
+- Search and links frame the whole learning path instead of zooming in on the place.
+- Subfields have a path: to their main topic, with their other main topics lit. Directions to a field or subfield go to its main topic; before, 34 subfields gave a single step.
+- The card opens with the summary, the full page and the path; threads, proof moves and strategies start folded.
+- No place added or moved.
