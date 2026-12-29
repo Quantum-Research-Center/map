@@ -975,3 +975,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Dirac notation: kets and bras, how the order decides the kind of object, the identity as a sum over a basis, a change of basis and the Hadamard gate worked out, and where care is needed.
 - No new places, and no place moved.
 - Next: written pages for Pure states, Bipartite entanglement and POVMs; proof moves for the new pages.
+
+## 2026-12-29 — Track P (Pure states)
+- Track P: a written page for Pure states: the question with a certain answer, three ways to recognise a pure state, superposition against mixture, and one half of an entangled pair. The purities were checked numerically.
+- No new places, and no place moved.
+- Next: a written page for Pauli gates.

@@ -325,11 +325,12 @@
     "summary": "States of maximal knowledge: those given by a single vector \\(\\ket{\\psi}\\), or equivalently density operators with \\(\\rho^2=\\rho\\) and purity \\(\\tr\\rho^2=1\\). For every pure state some measurement has a certain outcome, yet other measurements stay random, which separates quantum maximal knowledge from classical. A part of an entangled pure state is never pure.",
     "prereqs": ["state-vectors"],
     "related": ["mixed-states"],
+    "page": true,
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "mixed-states",
