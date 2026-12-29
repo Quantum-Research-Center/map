@@ -818,3 +818,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Aliases that are now places of their own removed: unitary coupled cluster (from Coupled cluster) and magic-state cultivation (from Magic-state distillation).
 - Checked by eye: the region at z4; the 27 place pages render at 1300 and 390 px with no problems.
 - Next: the subfields still under 25 places: Quantum states, Approximation methods, Quantum control, Quantum gates, Fault tolerance, Interpretations, Open quantum systems.
+
+## 2026-12-29 — Quantum mechanics › Approximation methods
+- Expansion (17 places before, 38 now; roadmap R2). Nine topics: Time-dependent perturbation theory, Sudden approximation, Rotating-wave approximation, Magnus expansion, Partial-wave analysis, Scattering resonances, S-matrix, Lippmann–Schwinger equation and Eikonal approximation. Four concepts: Degenerate perturbation theory, Connection formulas, Scattering length and Feshbach resonances. Eight results, all proved: convergence of the Magnus expansion, Bloch–Siegert shift, Breit–Wigner formula, Fano line shape, Wigner threshold law, the variational energy of helium, the quadratic Stark effect in hydrogen and the London dispersion force.
+- Papers checked against Crossref, and textbook chapters against the publisher's chapter records there. The helium bound (−77.5 eV at an effective charge of 27/16) and the tritium-decay probability ((8/9)³ = 0.70) were recomputed. `place` gave positions to the 21 only; no existing place moved.
+- Roads: Fermi's golden rule now needs Time-dependent perturbation theory, which needs the two topics it listed before. Aliases that are now places of their own were removed from Perturbation theory and Scattering theory.
+- Checked by eye: the region at z4 and z6; the 21 place pages render at 1300 and 390 px with no problems.
