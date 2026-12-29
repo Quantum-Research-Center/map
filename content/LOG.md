@@ -985,3 +985,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Pauli gates: the three gates, their algebra, how states, gates and errors are made of them, a small rotation caught by a check, and corrections kept on paper. The error probabilities were checked numerically.
 - No new places, and no place moved.
 - Next: a written page for Quantum harmonic oscillator.
+
+## 2026-12-29 — Track P (Quantum harmonic oscillator)
+- Track P: a written page for Quantum harmonic oscillator: the ladder of energies derived from one commutator, the zero-point energy, a trapped calcium ion in numbers, and photons as steps of the ladder. The numbers were computed.
+- No new places, and no place moved.
+- Next: written pages for Bipartite entanglement, Completely positive maps and Controlled-NOT gate.

@@ -835,11 +835,12 @@
     "pos": [37609, 42839],
     "summary": "A particle in a quadratic potential, \\(H=p^2/2m+m\\omega^2x^2/2\\), the model for any system near a stable equilibrium. Writing \\(H=\\hbar\\omega(a^\\dagger a+\\tfrac12)\\) with ladder operators \\(a\\) and \\(a^\\dagger\\) gives evenly spaced levels \\(E_n=\\hbar\\omega(n+\\tfrac12)\\) and a zero-point energy \\(\\hbar\\omega/2\\) (Dirac 1930). Each mode of light, each vibration of a molecule or crystal and each superconducting resonator is one, which is why photons, phonons and bosonic codes share its mathematics.",
     "prereqs": ["schrodinger-equation", "wavefunction", "commutators"],
+    "page": true,
     "sources": ["D. J. Griffiths and D. F. Schroeter, Introduction to Quantum Mechanics, 3rd edition, Cambridge University Press (2018), chapter 2", "P. A. M. Dirac, The Principles of Quantum Mechanics, Oxford University Press (1930)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "hydrogen-atom",
