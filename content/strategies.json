@@ -500,5 +500,95 @@
       ]
     ],
     "breaks": "The mappings are exact for the averaged or optimal quantity and approximate otherwise: practical decoders have lower thresholds than the Nishimori point, and the measurement-induced transition maps cleanly only at infinite qudit dimension. Kramers–Wannier duality relates the model to itself rather than to a new one."
+  },
+  {
+    "id": "eliminate-the-far-level",
+    "name": "Eliminate the far level",
+    "question": "How do two things that never exchange energy still act on each other?",
+    "idea": "Two systems are coupled only through a third state that lies too far away in energy to be occupied. Second-order perturbation theory removes that state and leaves a direct coupling in its place, of size (coupling)² divided by the energy distance. The intermediate state is never populated, so its own defects hardly matter.",
+    "engine": "schrieffer-wolff-transformation",
+    "steps": [
+      "Find the state that is coupled but too far away to be occupied",
+      "Go to second order: coupling squared over the energy distance",
+      "Read what remains as a direct interaction"
+    ],
+    "instances": [
+      [
+        "superexchange-from-hubbard",
+        "Two electrons on one site, which costs the repulsion \\(U\\), much more than the hopping \\(t\\).",
+        "An electron hops onto its neighbour's site and one hops back, lowering the energy by an amount of order \\(t^2/U\\).",
+        "The Pauli principle allows the hop only for opposite spins, so what remains is an antiferromagnetic coupling \\(J=4t^2/U\\) between spins."
+      ],
+      [
+        "dispersive-readout",
+        "The state in which the qubit has handed its energy to the resonator, detuned by \\(\\Delta\\), much more than the coupling \\(g\\).",
+        "The exchange happens only virtually and shifts the levels by \\(g^2/\\Delta\\).",
+        "The shift has opposite signs for the two qubit states, so the resonator's frequency tells which one the qubit is in."
+      ],
+      [
+        "molmer-sorensen-gate",
+        "States in which one ion has flipped and the shared vibration has gained or lost a quantum, which the two laser tones both miss by a detuning.",
+        "Pairs of ions flip together through these states, at a rate set by the square of the coupling over the detuning.",
+        "The paths through one quantum more and one quantum fewer combine so that the number of vibrations cancels, which leaves a coupling between the ions that works even when they are warm."
+      ],
+      [
+        "london-dispersion-force",
+        "States in which both atoms are excited at once, higher by the sum of two excitation energies.",
+        "The dipole coupling falls as \\(1/r^3\\), so its square over that energy falls as \\(1/r^6\\).",
+        "Second order always lowers a ground state, so the atoms attract, whatever their kind."
+      ],
+      [
+        "loss-divincenzo-exchange-gate",
+        "Both electrons in the same quantum dot, which costs the charging energy.",
+        "Tunnelling to that state and back lowers the singlet but not the triplet, by an amount of order the tunnelling squared over the charging energy.",
+        "The difference is an exchange coupling \\(J\\) that a gate voltage switches on and off, which makes it a gate and not a property of the material."
+      ]
+    ],
+    "breaks": "The argument needs the coupling to be small compared with the energy distance; near resonance the far state is really populated and the expansion fails. Fast Mølmer–Sørensen gates work there on purpose, letting the ions vibrate and choosing the duration so that the vibration returns to where it started. The effective coupling is second order, hence weak, so these schemes trade speed for protection."
+  },
+  {
+    "id": "correlation-excludes-the-outsider",
+    "name": "A strong correlation excludes the outsider",
+    "question": "How can two parties be sure that nobody else knows what they share?",
+    "idea": "Quantum correlations cannot be shared freely. The stronger the correlation two parties can show each other, the less a third can be correlated with either, whatever that third party did. So a number measured locally bounds the knowledge of someone who is never seen.",
+    "engine": "monogamy-of-entanglement",
+    "steps": [
+      "Measure how strongly the parties are correlated",
+      "Let monogamy or uncertainty cap what anyone else can hold",
+      "Turn the cap into the guarantee wanted"
+    ],
+    "instances": [
+      [
+        "shor-preskill-security",
+        "The error rates in the two bases of BB84, which say how close the shared state is to a perfect Bell pair.",
+        "A state close to a Bell pair is close to a pure state of the two, and so almost uncorrelated with anyone else.",
+        "A CSS code corrects both kinds of error at once, and its classical shadow is error correction followed by privacy amplification, which leaves a secret key up to an error rate of about 11 %."
+      ],
+      [
+        "arnon-friedman-di-security",
+        "The CHSH value observed over many rounds, with no assumption about what the devices do inside.",
+        "In each round the value bounds from below the entropy of the outcome given everything the eavesdropper holds.",
+        "Entropy accumulation adds up the rounds even though they may depend on each other, so the key rate is to first order that of independent rounds."
+      ],
+      [
+        "colbeck-randomness-expansion",
+        "The CHSH value \\(S\\) of two separated devices.",
+        "Above the classical bound, no one, the maker of the devices included, can guess an outcome with certainty: its min-entropy is at least \\(1-\\log_2(1+\\sqrt{2-S^2/4})\\).",
+        "An extractor turns many partly unpredictable outcomes into fewer nearly perfect random bits, more than were spent choosing the settings."
+      ],
+      [
+        "tfkw-bb84-monogamy-game",
+        "How often two separated players both guess a referee's outcome, measured in a random BB84 basis.",
+        "To guess in either basis each would have to be maximally entangled with the referee, which both cannot be; jointly they succeed with probability at most \\(\\tfrac12+\\tfrac1{2\\sqrt2}\\).",
+        "The bound multiplies over parallel rounds, so for \\(n\\) of them it falls exponentially, which is the form that security proofs of position verification and unclonable encryption use."
+      ],
+      [
+        "maassen-uffink-entropic-uncertainty",
+        "How well one holder of a quantum memory can predict one of two complementary measurements.",
+        "The two uncertainties of different holders add to at least \\(-2\\log c\\), so if one is small the other must be large.",
+        "It needs no model of the other holder at all, which is why one line of it replaces a long analysis of attacks."
+      ]
+    ],
+    "breaks": "The correlation has to be observed on a fair sample: detectors that fire selectively, or devices that leak, break the first step and not the mathematics, which is what quantum hacking exploits. The bounds also differ in what they trust: BB84 trusts the measuring devices, the CHSH proofs only that the devices are separated and the settings chosen at random."
   }
 ]

@@ -24,6 +24,7 @@
     "instance": "\\(\\ket\\psi=\\braket{\\phi}{\\psi}\\ket\\phi+\\ket{\\psi_\\perp}\\) gives \\(1=|\\braket{\\phi}{\\psi}|^2+\\|\\psi_\\perp\\|^2\\), so \\(|\\braket{\\phi}{\\psi}|^2\\le1\\).",
     "yields": "bound",
     "uses": [
+      ["projectors", "The probability of a yes answer, \\(\\bra\\psi P\\ket\\psi\\), is never above one.", "The part of the state inside the subspace and the part left over are orthogonal, so their squared lengths add to one."],
       ["inner-product", "A transition probability never exceeds one (Cauchy–Schwarz).", "Split \\(\\ket\\psi\\) along \\(\\ket\\phi\\) and orthogonal to it; the squared lengths of the two parts add to one."],
       ["spectral-theorem", "A Hermitian operator has an orthonormal eigenbasis.", "Vectors orthogonal to one eigenvector are mapped among themselves, \\(\\braket{v_1}{Aw}=\\lambda_1\\braket{v_1}{w}=0\\), so the argument repeats on that smaller space."],
       ["born-rule", "An outcome spanning a subspace has probability \\(\\|P_i\\ket\\psi\\|^2\\).", "The state splits into its part inside the outcome's subspace and a part orthogonal to it; the squared length of the first is the probability."]

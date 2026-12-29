@@ -859,3 +859,11 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Every source checked against Crossref. `place` gave positions to the 13 only; no existing place moved. Quantum equilibrium was not added: the map has it as Equivariance of the Born distribution.
 - One subfield still has fewer than 25 places, Quantum error mitigation (22).
 - Checked by eye: the region at z4; the 13 place pages render at 1300 and 390 px with no problems.
+
+## 2026-12-29 — Error mitigation again; tracks P (Projectors) and F (two strategies)
+- Expansion, Quantum error mitigation (22 places before, 26 now): topics N-representability constraints and Noise-estimation circuits, concept Exponential extrapolation, result Hartree–Fock on twelve qubits (demonstrated). The subfield now holds every method family of its standard review (Cai et al. 2023), and no subfield has fewer than 25 places, one half of roadmap R2's exit test. The other half, `children_complete`, waits for the site owner to agree a reference text per field; Cai et al. is the proposal here.
+- Track P: a written page for Projectors, the report's first candidate (417 routes). Its worked example (two questions asked in either order, 1/4 against 2/9) and its non-orthogonal counterexample were checked numerically. The move "Split into a parallel and an orthogonal part" now has Projectors as a fourth use.
+- Roadmap R3: two proof strategies. Eliminate the far level: superexchange, dispersive readout, the Mølmer–Sørensen gate, the London force and the exchange gate of quantum dots. A strong correlation excludes the outsider: Shor–Preskill, device-independent QKD, randomness expansion, the BB84 monogamy game and the entropic uncertainty relation. Every field now has at least four strategy instances.
+- Corrected: the entropic uncertainty relation with quantum memory gave both uncertainties conditioned on the same memory, which a maximally entangled pair violates; the two memories belong to different parties (Berta et al. 2010).
+- Roads: removed two prerequisites implied by another one. `place` gave positions to the 4 only; no existing place moved.
+- Next: written pages for Unitary operators and Hamiltonian; the three crowded labels; proof moves outside Quantum mechanics, which need written pages in the other fields first.
