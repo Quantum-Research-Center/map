@@ -1034,3 +1034,10 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Already on the map as theorems, so not added again: Mølmer–Sørensen gate, Glauber–Sudarshan representation, quantum clock network, Hellmann–Feynman and Wigner's theorem.
 - Roads: Thouless pump no longer lists the adiabatic theorem, which Berry curvature already needs.
 - Next: chemistry, field theory and gravity still lack standard topics (instantons, anomalies in the standard model, neutrino oscillations, wormholes, quantum cosmology); then written pages along the five opening paths.
+
+## 2026-12-30 — Expansion: field theory, gravity, chemistry and statistical physics +20
+- Field theory +8: instantons, neutrino oscillations, supersymmetry, grand unified theories, axions, magnetic monopoles, Schwinger effect, Chern–Simons theory.
+- Gravity +8: gravitons, Wheeler–DeWitt equation, quantum cosmology, fluctuations from inflation, wormholes and ER = EPR, Jackiw–Teitelboim gravity, asymptotic safety, causal sets.
+- Also molecular vibrations, time-dependent density functional theory, generalized Gibbs ensemble, frustrated magnets.
+- Roads: second-order coherence no longer lists Fock states, which coherent states already need.
+- Next: written pages along the five opening paths.

@@ -3541,5 +3541,23 @@
     "status": "described",
     "added": "2026-12-30",
     "updated": "2026-12-30"
+  },
+  {
+    "id": "generalized-gibbs-ensemble",
+    "name": "Generalized Gibbs ensemble",
+    "aliases": ["GGE"],
+    "kind": "topic",
+    "type": "object",
+    "parent": "quantum-thermodynamics",
+    "minzoom": 4,
+    "pos": [21410, 43157],
+    "summary": "The state \\(\\rho\\propto e^{-\\sum_j\\beta_jQ_j}\\) to which a system with many conserved quantities \\(Q_j\\) relaxes, in place of the ordinary thermal state (Rigol et al. 2007). Integrable systems have as many conserved quantities as particles, so they remember far more of their start than their energy. A one-dimensional gas of cold atoms was shown in 2015 to need several temperatures at once for its description.",
+    "prereqs": ["thermal-states"],
+    "related": ["thermalization", "eigenstate-thermalization"],
+    "sources": ["M. Rigol, V. Dunjko, V. Yurovsky and M. Olshanii, Relaxation in a completely integrable many-body quantum system, Physical Review Letters 98, 050405 (2007)", "T. Langen et al., Experimental observation of a generalized Gibbs ensemble, Science 348, 207 (2015)"],
+    "children_complete": false,
+    "status": "described",
+    "added": "2026-12-30",
+    "updated": "2026-12-30"
   }
 ]
