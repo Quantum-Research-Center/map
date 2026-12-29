@@ -892,3 +892,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Corrected on the Qubits page: \(\theta\) is the angle from the pole, not the latitude; and an electron's spin does have exactly two states.
 - No new places, and no place moved.
 - Next: a written page for Bell states.
+
+## 2026-12-29 — Track P (Bell states)
+- Track P: a written page for Bell states: the four states, random parts of a definite whole, how they are made and told apart, and why acting on one qubit reaches all four. Its worked example derives a Bell inequality from three measurement angles. The circuit, the Pauli actions and the probabilities were checked numerically.
+- No new places, and no place moved.
+- Next: written pages for Density operator and Projective measurement, the most used places still without one.
