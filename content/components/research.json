@@ -162,24 +162,9 @@
    ]
   },
   {
-   "href": "references/index.html",
-   "title": "Bibliography",
-   "kind": "page"
-  },
-  {
    "href": "students/index.html",
    "title": "Students and contributions",
    "kind": "page"
-  },
-  {
-   "href": "theorem-of-the-day/index.html",
-   "title": "Theorem of the Day",
-   "kind": "page"
-  },
-  {
-   "href": "theorem-of-the-day/no-cloning/index.html",
-   "title": "The no-cloning theorem",
-   "kind": "theorem"
   }
  ],
  "projects": [

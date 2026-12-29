@@ -224,6 +224,18 @@
    ]
   },
   {
+   "href": "articles/israel-second-national-quantum-center-jerusalem/index.html",
+   "title": "Israel picks a consortium to build its second national quantum computing centre, in Jerusalem",
+   "kind": "news",
+   "date": "2026-12-29",
+   "lastmod": "2026-12-29",
+   "places": [
+    "superconducting-qubits",
+    "trapped-ion-qubits",
+    "neutral-atom-qubits"
+   ]
+  },
+  {
    "href": "articles/matrix-multiplication-exponent-nine-fourths/index.html",
    "title": "OpenAI claims the matrix multiplication exponent is exactly 9/4",
    "kind": "news",
@@ -303,6 +315,13 @@
    "kind": "news",
    "date": "2026-12-13",
    "lastmod": "2026-12-21"
+  },
+  {
+   "href": "articles/openai-birch-swinnerton-dyer-full-formula/index.html",
+   "title": "OpenAI claims the full Birch and Swinnerton-Dyer formula, beyond the prize problem",
+   "kind": "news",
+   "date": "2026-12-27",
+   "lastmod": "2026-12-27"
   },
   {
    "href": "articles/openai-exponential-time-hypothesis/index.html",
@@ -6111,6 +6130,52 @@
    ]
   },
   {
+   "href": "papers/2612.35061/index.html",
+   "title": "Improved Quantum Triangle Finding via Graph Collision",
+   "kind": "paper",
+   "id": "2612.35061",
+   "methods": [
+    "Sampling centres to make marked pairs rare",
+    "Using a large marked degree as a signal"
+   ],
+   "date": "2026-12-21",
+   "lastmod": "2026-12-29",
+   "places": [
+    "quantum-query-complexity"
+   ]
+  },
+  {
+   "href": "papers/2612.35180/index.html",
+   "title": "Strong additivity of minimum output von Neumann entropy for all qubit-input channels",
+   "kind": "paper",
+   "id": "2612.35180",
+   "methods": [
+    "A two-term entropy inequality for block sums",
+    "Classifying supports with Schmidt rank at most two"
+   ],
+   "date": "2026-12-21",
+   "lastmod": "2026-12-29",
+   "places": [
+    "entropy-inequalities",
+    "quantum-channel-capacity"
+   ]
+  },
+  {
+   "href": "papers/2612.35356/index.html",
+   "title": "An Exponential Lower Bound for Parity in \\(\\mathsf{QAC}^0\\)",
+   "kind": "paper",
+   "id": "2612.35356",
+   "methods": [
+    "Bell-pair tests that turn Fourier weight into a count of failures",
+    "Two-sided moments of a circuit and its inverse"
+   ],
+   "date": "2026-12-21",
+   "lastmod": "2026-12-29",
+   "places": [
+    "shallow-quantum-circuits"
+   ]
+  },
+  {
    "href": "papers/2612.36545/index.html",
    "title": "Most incompatible dichotomic qubit measurements: four and six settings via the cut polytope and the elliptope",
    "kind": "paper",
@@ -6203,6 +6268,84 @@
    ]
   },
   {
+   "href": "papers/2612.38829/index.html",
+   "title": "Undecidability of consistency of generalised probabilistic theories with a finite number of systems",
+   "kind": "paper",
+   "id": "2612.38829",
+   "methods": [
+    "Matrix products from repeated postselected teleportation",
+    "An outcome that is negative only past a threshold"
+   ],
+   "date": "2026-12-23",
+   "lastmod": "2026-12-29"
+  },
+  {
+   "href": "papers/2612.39274/index.html",
+   "title": "Separating Squashed Entanglement from Conditional Entanglement of Mutual Information",
+   "kind": "paper",
+   "id": "2612.39274",
+   "methods": [
+    "Extracting a classical record from separate memories",
+    "Simultaneous recovery on a binary tree"
+   ],
+   "date": "2026-12-23",
+   "lastmod": "2026-12-29",
+   "places": [
+    "entanglement-measures"
+   ]
+  },
+  {
+   "href": "papers/2612.39294/index.html",
+   "title": "A Tsirelson-type theorem for quantum-input Bell scenarios",
+   "kind": "paper",
+   "id": "2612.39294",
+   "methods": [
+    "Moving a correlation to an orthonormal operator basis",
+    "Normalising a simulation to bound its amplification"
+   ],
+   "date": "2026-12-23",
+   "lastmod": "2026-12-29",
+   "places": [
+    "bell-inequalities"
+   ]
+  },
+  {
+   "href": "papers/2612.39828/index.html",
+   "title": "Entanglement on a plate, served by classical gravity",
+   "kind": "paper",
+   "id": "2612.39828",
+   "methods": [
+    "Closed-form negativity rate for a ZZ master equation",
+    "Measurement-and-feedback unravelling of classical gravity"
+   ],
+   "date": "2026-12-23",
+   "lastmod": "2026-12-27"
+  },
+  {
+   "href": "papers/2612.39927/index.html",
+   "title": "A complete characterization of fermionic Gaussian unitaries in the Clifford hierarchy",
+   "kind": "paper",
+   "id": "2612.39927",
+   "methods": [
+    "Householder reflections from Majorana vectors",
+    "Induction on dyadic angles"
+   ],
+   "date": "2026-12-23",
+   "lastmod": "2026-12-27"
+  },
+  {
+   "href": "papers/2612.40049/index.html",
+   "title": "The Local Hamiltonian problem on a line of qubits is QMA-complete",
+   "kind": "paper",
+   "id": "2612.40049",
+   "methods": [
+    "Informationally complete occupation projectors from a recurrence",
+    "Projection lemma with residual penalty energy"
+   ],
+   "date": "2026-12-23",
+   "lastmod": "2026-12-27"
+  },
+  {
    "href": "papers/2612.40447/index.html",
    "title": "Non-Interactive Classical Verification of Quantum Computation in the Plain Model",
    "kind": "paper",
@@ -6231,6 +6374,30 @@
    "places": [
     "bell-inequalities"
    ]
+  },
+  {
+   "href": "papers/2612.40968/index.html",
+   "title": "Approximate Sampling Hardness of Ising Spin Dynamics at Polynomially Short Times",
+   "kind": "paper",
+   "id": "2612.40968",
+   "methods": [
+    "Rescaled leading term as an additive estimator",
+    "Hiding across a Poisson window"
+   ],
+   "date": "2026-12-24",
+   "lastmod": "2026-12-27"
+  },
+  {
+   "href": "papers/2612.41279/index.html",
+   "title": "Quantum theory from correlations",
+   "kind": "paper",
+   "id": "2612.41279",
+   "methods": [
+    "Information causality as a tool for identifying post-measurement states",
+    "Repeat-until-success teleportation as a limit channel"
+   ],
+   "date": "2026-12-24",
+   "lastmod": "2026-12-27"
   },
   {
    "href": "papers/2612.41286/index.html",
@@ -6294,6 +6461,18 @@
    ]
   },
   {
+   "href": "papers/2612.41419/index.html",
+   "title": "Classical Obfuscation of Quantum Channels",
+   "kind": "paper",
+   "id": "2612.41419",
+   "methods": [
+    "Non-Clifford gates as classical functions of teleportation outcomes",
+    "An ideal functionality that depends only on the channel"
+   ],
+   "date": "2026-12-24",
+   "lastmod": "2026-12-27"
+  },
+  {
    "href": "papers/archive/2026-10/index.html",
    "title": "Research papers: October 2026",
    "kind": "page"
@@ -6317,6 +6496,7 @@
  "files": [
   "articles/feed.xml",
   "feed.xml",
-  "index.json"
+  "index.json",
+  "papers/map.json"
  ]
 }

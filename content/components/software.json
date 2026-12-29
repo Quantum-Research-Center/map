@@ -17,7 +17,8 @@
    "summary": "Point a qubit state on the Bloch sphere by dragging or by setting its two angles. Aim the axis of any unitary with the green axis handle, apply the named gates or a gate you build from that axis, angle and phase, measure the qubit, and read the amplitudes behind the picture.",
    "places": [
     "bloch-sphere"
-   ]
+   ],
+   "scale": "One qubit"
   },
   {
    "href": "tools/two-qubit.html",
@@ -26,7 +27,8 @@
    "summary": "Every vector of a two-qubit state in one complex plane: four amplitude arrows at their true lengths and angles over a heat map of the concurrence, plus the needle that measures entanglement. The same state is redrawn in Schmidt form on one Bloch sphere, where the first qubit's basis is unit length and the second qubit's vectors carry the branch amplitudes as their lengths. Stretch and turn the arrows by hand, press Normalize to restore the weights, and build a Bell state with CNOT.",
    "places": [
     "bipartite-entanglement"
-   ]
+   ],
+   "scale": "Two qubits"
   },
   {
    "href": "tools/three-qubit.html",
@@ -36,7 +38,8 @@
    "places": [
     "ghz-states",
     "w-states"
-   ]
+   ],
+   "scale": "Three qubits"
   },
   {
    "href": "tools/majorana.html",
@@ -45,7 +48,8 @@
    "summary": "A symmetric state of many qubits drawn as one point per spin on one Bloch sphere. Drag the stars, or prepare a cat, coherent, Dicke or single-excitation state, and read the amplitudes, the collective spin and the geometric measure of entanglement. The page states exactly which states the picture can and cannot describe.",
    "places": [
     "spin"
-   ]
+   ],
+   "scale": "Many symmetric qubits"
   },
   {
    "href": "games/quantum-2028.html",
@@ -57,5 +61,10 @@
     "superposition"
    ]
   }
+ ],
+ "files": [
+  "tools/tools.css",
+  "part.json",
+  "sitemap.xml"
  ]
 }

@@ -3255,13 +3255,13 @@
     "minzoom": 4,
     "pos": [13953, 34949],
     "summary": "Estimating the error rates of a device's noise after twirling has made it a Pauli channel, from the decay of Pauli expectation values over repeated layers, which separates the gate errors from state-preparation and measurement errors (Flammia and Wallman 2020; Erhard et al. 2019). The learned models feed error mitigation, but some of their parameters are fixed only up to a gauge and cannot be learned in this robust way.",
-    "prereqs": ["randomized-benchmarking", "pauli-gates"],
+    "prereqs": ["randomized-benchmarking"],
     "related": ["randomized-compiling"],
     "sources": ["S. T. Flammia and J. J. Wallman, Efficient estimation of Pauli channels, ACM Transactions on Quantum Computing 1, 3 (2020)", "A. Erhard et al., Characterizing large-scale quantum computers via cycle benchmarking, Nature Communications 10, 5347 (2019)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-25",
-    "updated": "2026-12-25"
+    "updated": "2026-12-29"
   },
   {
     "id": "cycle-benchmarking",
@@ -3301,12 +3301,12 @@
     "minzoom": 4,
     "pos": [14588, 32182],
     "summary": "Inserting random Pauli gates around each layer of a circuit and absorbing them into neighbouring gates, so that the circuit is unchanged but its coherent errors average into stochastic Pauli noise without extra depth (Wallman and Emerson 2016). Pauli noise accumulates predictably, which makes benchmarked error rates representative of real circuits and is the starting point of most error-mitigation methods.",
-    "prereqs": ["pauli-gates", "randomized-benchmarking"],
+    "prereqs": ["randomized-benchmarking"],
     "sources": ["J. J. Wallman and J. Emerson, Noise tailoring for scalable quantum computation via randomized compiling, Physical Review A 94, 052325 (2016)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-25",
-    "updated": "2026-12-25"
+    "updated": "2026-12-29"
   },
   {
     "id": "interleaved-randomized-benchmarking",

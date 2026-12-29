@@ -1412,13 +1412,13 @@
     "minzoom": 4,
     "pos": [17724, 23338],
     "summary": "The division of a quantum network's control into layers, as in the classical internet: a physical layer attempts entanglement, a link layer delivers entangled pairs between neighbours on request with a promised fidelity, and network and transport layers join links by swapping and hand qubits to applications (Dahlberg et al. 2019). Each layer can then be designed and tested without the details below it; the stack has delivered entanglement between two diamond nodes on demand (Pompili et al. 2022).",
-    "prereqs": ["entanglement-distribution", "heralded-entanglement-generation"],
+    "prereqs": ["heralded-entanglement-generation"],
     "related": ["network-routing", "quantum-internet"],
     "sources": ["A. Dahlberg et al., A link layer protocol for quantum networks, Proceedings of ACM SIGCOMM 2019, 159", "M. Pompili et al., Experimental demonstration of entanglement delivery using a quantum network stack, npj Quantum Information 8, 121 (2022)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-25",
-    "updated": "2026-12-25"
+    "updated": "2026-12-29"
   },
   {
     "id": "distributed-quantum-sensing",
