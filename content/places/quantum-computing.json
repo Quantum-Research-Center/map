@@ -289,11 +289,12 @@
     "summary": "The two-qubit gate that flips a target qubit when the control is \\(\\ket1\\): \\(\\ket{a,b}\\mapsto\\ket{a,a\\oplus b}\\). Acting on \\(\\ket+\\ket0\\) it makes the Bell state \\((\\ket{00}+\\ket{11})/\\sqrt2\\), and with all one-qubit gates it is universal (Barenco et al. 1995). Two-qubit gates usually dominate the error on hardware, so CNOT count and depth are standard cost measures; a paper this site reviewed shows that finding the fewest CNOTs for a Clifford operation is NP-complete.",
     "prereqs": ["pauli-gates"],
     "related": ["bell-states"],
+    "page": true,
     "sources": ["A. Barenco, C. H. Bennett, R. Cleve, D. P. DiVincenzo, N. Margolus, P. Shor, T. Sleator, J. A. Smolin and H. Weinfurter, Elementary gates for quantum computation, Physical Review A 52, 3457 (1995)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010)", "S. F. Jørgensen, Clifford synthesis is NP-complete, arXiv:2610.40886 (2026)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-19"
+    "updated": "2026-12-29"
   },
   {
     "id": "controlled-z-gate",

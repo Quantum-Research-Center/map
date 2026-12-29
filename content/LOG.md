@@ -1000,3 +1000,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Completely positive maps: the three demands on a physical change of state, why the transpose fails the third, one test that decides, three equivalent descriptions, and the best physical approximation to the transpose. The threshold was checked numerically and the device by simulation. Moves: added to "Two computations disagree in sign".
 - No new places, and no place moved.
 - Next: a written page for Controlled-NOT gate.
+
+## 2026-12-29 — Track P (Controlled-NOT gate)
+- Track P: a written page for Controlled-NOT gate: the gate and what linearity makes of it, influence in both directions, how errors travel, a SWAP from three CNOT gates and what it costs on a chip, and why the gate is enough. The circuit and the rules for errors were checked numerically. Moves: added to "Apply linearity to a superposition".
+- No new places, and no place moved.
+- Next: written pages for POVMs, Kraus operators, Spin and Angular momentum.
