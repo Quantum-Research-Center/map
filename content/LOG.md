@@ -965,3 +965,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Time evolution: one operator for all states, constant and changing Hamiltonians, why the order of the steps matters, and where unitary evolution ends. The worked example, two pulses in either order, and the 1/n error of the repeated short steps were checked numerically.
 - No new places, and no place moved.
 - Next: written pages for Wavefunction and Dirac notation.
+
+## 2026-12-29 — Track P (Wavefunction)
+- Track P: a written page for Wavefunction: the state seen in the position basis, a density and not a probability, what the phase carries, the Gaussian worked out with numbers for an electron and a grain of sand, and why several particles share one function.
+- No new places, and no place moved.
+- Next: a written page for Dirac notation.

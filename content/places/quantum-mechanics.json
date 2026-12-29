@@ -252,11 +252,12 @@
     "pos": [30953, 41828],
     "summary": "The state of a particle written as a function of position, \\(\\psi(x)=\\braket{x}{\\psi}\\): the amplitude to find the particle at \\(x\\), with \\(|\\psi(x)|^2\\) a probability density. It obeys the Schrödinger equation, and its Fourier transform is the wavefunction in momentum. For one particle it lives in ordinary space; for \\(N\\) particles it is a function on \\(3N\\)-dimensional configuration space, which is why many-body problems are hard.",
     "prereqs": ["born-rule"],
+    "page": true,
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "E. Schrödinger, Quantisierung als Eigenwertproblem, Annalen der Physik 79, 361 (1926)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "superposition",
