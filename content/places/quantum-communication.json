@@ -971,14 +971,14 @@
     "type": "method",
     "area": "quantum-memories",
     "parent": "quantum-networks",
-    "minzoom": 4,
+    "minzoom": 5,
     "pos": [18704, 27409],
     "summary": "A way to store light in an ensemble with a broad absorption line: the line is shaped into a comb of narrow peaks spaced by \\(\\Delta\\), so an absorbed photon dephases and then rephases, to be re-emitted after a time \\(2\\pi/\\Delta\\) (Afzelius et al. 2009). Many time modes fit in one comb, so it suits rare-earth-doped crystals and multimode repeater memories.",
     "prereqs": ["quantum-memories"],
     "sources": ["M. Afzelius, C. Simon, H. de Riedmatten and N. Gisin, Multimode quantum memory based on atomic frequency combs, Physical Review A 79, 052329 (2009)"],
     "status": "described",
     "added": "2026-12-20",
-    "updated": "2026-12-20"
+    "updated": "2026-12-29"
   },
   {
     "id": "rare-earth-doped-crystals",
@@ -1547,7 +1547,7 @@
     "kind": "topic",
     "type": "method",
     "parent": "quantum-cryptography",
-    "minzoom": 4,
+    "minzoom": 5,
     "pos": [20367, 24165],
     "summary": "Quantum key distribution among more than two parties at once, who distil a common secret key from shared multipartite entangled states such as GHZ states. In networks with bottlenecks it can need fewer uses of the network than building the key from pairwise QKD links.",
     "prereqs": ["quantum-key-distribution", "ghz-states"],
@@ -1555,7 +1555,7 @@
     "children_complete": false,
     "status": "described",
     "added": "2026-12-25",
-    "updated": "2026-12-25"
+    "updated": "2026-12-29"
   },
   {
     "id": "twin-field-qkd",

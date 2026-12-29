@@ -183,11 +183,12 @@
     "pos": [34840, 29247],
     "summary": "Operators that preserve inner products, \\(U^\\dagger U=I\\), and so map orthonormal bases to orthonormal bases and keep total probability at one. Closed-system time evolution is unitary, \\(U(t)=e^{-iHt/\\hbar}\\) for a time-independent Hamiltonian, and so is every quantum gate. Wigner's theorem says that every symmetry that preserves transition probabilities is unitary or antiunitary (Wigner 1931).",
     "prereqs": ["linear-operators", "inner-product"],
+    "page": true,
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "E. P. Wigner, Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren, Vieweg (1931)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-29"
   },
   {
     "id": "hermitian-operators",

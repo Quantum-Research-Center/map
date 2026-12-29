@@ -646,6 +646,13 @@ class PlacePageTests(unittest.TestCase):
                      '/no/such/page.html is not a page', 'never closed'):
             self.assertIn(text, joined)
 
+    def test_bold_that_contains_math_is_reported(self):
+        _, problems = self.render('**Asking twice: \\(P^2=P\\).** Fine.')
+        self.assertTrue(any('bold cannot contain math' in p for p in problems))
+        out, problems = self.render('**Asking twice:** \\(P^2=P\\). `a**b`')
+        self.assertEqual(problems, [])
+        self.assertIn('<strong>Asking twice:</strong>', out)
+
     def test_a_page_needs_a_summary_and_sources(self):
         m = qmap.load()
         m.places['quantum-teleportation'].pop('sources')

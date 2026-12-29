@@ -867,3 +867,11 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Corrected: the entropic uncertainty relation with quantum memory gave both uncertainties conditioned on the same memory, which a maximally entangled pair violates; the two memories belong to different parties (Berta et al. 2010).
 - Roads: removed two prerequisites implied by another one. `place` gave positions to the 4 only; no existing place moved.
 - Next: written pages for Unitary operators and Hamiltonian; the three crowded labels; proof moves outside Quantum mechanics, which need written pages in the other fields first.
+
+## 2026-12-29 — Tracks P (Unitary operators) and C; the builder reports unmatched bold
+- Track P: a written page for Unitary operators, the report's next candidate. Its worked example (images, orthogonality, eigenvalues, square) was checked numerically.
+- Track C: Atomic frequency comb memory and Quantum conference key agreement appear one zoom later. Superactivation of quantum capacity stays crowded at zoom 8: a single place at zoom 9 adds a whole level of tiles to the index in the page, 76 KB to 202 KB (gzip), over the start budget.
+- `check` now reports `**` left without its partner in a page body. Bold cannot contain math, and the first version of the Projectors page showed literal asterisks that no check caught. With a test.
+- All 164 place pages added or changed today render at 1300 and 390 px with no problems.
+- Not done: this machine has no GitHub login for git, so today's commits are local and need a push. Track L was left out, because it edits the news and education repositories.
+- Next: a written page for Hamiltonian; `children_complete`, once a reference text per field is agreed.

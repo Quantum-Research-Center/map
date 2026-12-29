@@ -1477,6 +1477,8 @@ def markdown(text, place_href, site_href_, problems):
             t = re.sub(r'\[([^\]]+)\]\(([^)\s]+)\)', lambda g: f'<a href="{html.escape(site_href_(html.unescape(g[2]), problems))}">{g[1]}</a>', t)
             t = re.sub(r'\*\*(.+?)\*\*', r'<strong>\1</strong>', t)
             t = re.sub(r'(?<![*\w])\*(?![\s*])(.+?)(?<![\s*])\*(?![*\w])', r'<em>\1</em>', t)
+            if '**' in re.sub(r'<code>.*?</code>', '', t):
+                problems.append(f'** without its partner (bold cannot contain math): {line.strip()[:40]}')
             out.append(t)
         return ''.join(out)
 
