@@ -886,3 +886,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Qubits, the first in Quantum computing: the states of one qubit, why a relative phase is more than ignorance, what can and cannot be read out, and many qubits. Its worked example (three bases and the Bloch vector) was checked numerically.
 - No new places, and no place moved.
 - Next: written pages for Quantum circuits and Bell states.
+
+## 2026-12-29 — Track P (Quantum circuits)
+- Track P: a written page for Quantum circuits: how to read one, universal gate sets, size and depth, and a worked example that prepares a GHZ state in two ways, with a short proof that the depth must grow with the number of qubits. Both circuits were checked numerically for four qubits.
+- Corrected on the Qubits page: \(\theta\) is the angle from the pole, not the latitude; and an electron's spin does have exactly two states.
+- No new places, and no place moved.
+- Next: a written page for Bell states.

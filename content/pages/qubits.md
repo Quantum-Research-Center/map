@@ -18,7 +18,7 @@ Two complex numbers are four real ones, but not all four matter. The condition o
 \ket\psi = \cos\tfrac\theta2\,\ket0 + e^{i\varphi}\sin\tfrac\theta2\,\ket1 .
 \]
 
-They are the latitude and longitude of a point on a sphere, the [[bloch-sphere|Bloch sphere]]. The poles are \(\ket0\) and \(\ket1\), and orthogonal states always sit at opposite points.
+They fix a point on a sphere, the [[bloch-sphere|Bloch sphere]]: \(\theta\) is its angle from the north pole and \(\varphi\) its longitude. The poles are \(\ket0\) and \(\ket1\), and orthogonal states always sit at opposite points.
 
 ## More than a random bit
 
@@ -60,10 +60,10 @@ On the sphere the state is the point with coordinates \((0, \tfrac{24}{25}, -\tf
 
 ## What makes a real system a qubit
 
-No system in a laboratory has exactly two states. An atom has many energy levels; two of them are chosen, and the work is to keep the system in those two. The two levels must be prepared, turned into any superposition and measured reliably, and they must hold their relative phase for much longer than one operation takes. [[superconducting-qubits|Superconducting circuits]], [[trapped-ion-qubits|trapped ions]], [[neutral-atom-qubits|neutral atoms]], [[photonic-qubits|photons]] and [[semiconductor-spin-qubits|electron spins]] meet these demands in different ways, and none is best at all of them.
+Hardly any system in a laboratory has only two states. An atom has many energy levels, and even an electron, whose spin has exactly two, can also move. Two states are chosen, and part of the work is to keep the system in those two. The two levels must be prepared, turned into any superposition and measured reliably, and they must hold their relative phase for much longer than one operation takes. [[superconducting-qubits|Superconducting circuits]], [[trapped-ion-qubits|trapped ions]], [[neutral-atom-qubits|neutral atoms]], [[photonic-qubits|photons]] and [[semiconductor-spin-qubits|electron spins]] meet these demands in different ways, and none is best at all of them.
 
 ## Where it leads
 
 Unitary operations on a few qubits at a time are quantum gates, and a sequence of gates and measurements is a [[quantum-circuits|quantum circuit]]. Two qubits are enough for the [[bell-states|Bell states]], the simplest entangled states. Systems with more than two levels are [[qudits|qudits]].
 
-The [The Qubit](/education/foundations/07-the-qubit.html) chapter of Quantum Foundations derives the qubit's state space, and [Qubit States](/education/qubit-mechanics/05-qubit-states.html) in Qubit Mechanics gives practice with it.
+The chapter [The Qubit](/education/foundations/07-the-qubit.html) of Quantum Foundations derives the qubit's state space, and [Qubit States](/education/qubit-mechanics/05-qubit-states.html) in Qubit Mechanics gives practice with it.

@@ -61,11 +61,12 @@
     "summary": "The standard model of quantum computation: qubits drawn as wires, gates as unitary boxes applied in sequence, and measurements at the end or, in dynamic circuits, partway through (Deutsch 1989). Size counts the gates and depth the layers of gates that act at once; polynomial-size uniform circuit families define what a quantum computer can do efficiently, and Yao (1993) showed the model equivalent to quantum Turing machines.",
     "prereqs": ["qubits", "unitary-operators", "tensor-product", "projective-measurement"],
     "related": ["bqp"],
+    "page": true,
     "sources": ["D. Deutsch, Quantum computational networks, Proceedings of the Royal Society A 425, 73 (1989)", "A. C.-C. Yao, Quantum circuit complexity, Proceedings of the 34th Symposium on Foundations of Computer Science, 352 (1993)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "universal-gate-sets",
