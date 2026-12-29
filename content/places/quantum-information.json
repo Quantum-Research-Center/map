@@ -24,11 +24,12 @@
     "pos": [23163, 36141],
     "summary": "The quantum counterpart of Shannon entropy, \\(S(\\rho)=-\\tr\\rho\\log\\rho\\), which equals the Shannon entropy of the density operator's eigenvalues (von Neumann 1927). It is zero exactly for pure states and at most \\(\\log d\\) in dimension \\(d\\). Schumacher's theorem makes it the number of qubits per copy needed to compress a quantum source, and for a pure state of two systems the entropy of either half measures their entanglement.",
     "prereqs": ["density-operator", "spectral-theorem"],
+    "page": true,
     "sources": ["J. von Neumann, Thermodynamik quantenmechanischer Gesamtheiten, Nachrichten von der Gesellschaft der Wissenschaften zu Göttingen, 273 (1927)", "A. Wehrl, General properties of entropy, Reviews of Modern Physics 50, 221 (1978)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), ch. 11"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-29"
   },
   {
     "id": "quantum-relative-entropy",

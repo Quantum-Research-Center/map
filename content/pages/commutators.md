@@ -99,4 +99,4 @@ Moving the time dependence from the states to the operators gives the [[heisenbe
 
 When \(A\) and \(B\) do not commute, \(e^{A+B}\) is not \(e^A e^B\). The [[baker-campbell-hausdorff-formula|Baker–Campbell–Hausdorff formula]] writes the correction in terms of commutators, and [[product-formulas|product formulas]] use this to simulate a Hamiltonian piece by piece. In error correction, a set of commuting operators can be checked together, which is the basis of [[stabilizer-codes|stabilizer codes]].
 
-The chapter [Observables](/education/foundations/10-observables.html) of Quantum Foundations treats commuting observables in detail.
+The chapter [Observables and Uncertainty](/education/foundations/10-observables.html) of Quantum Foundations treats commuting observables in detail.

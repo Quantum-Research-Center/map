@@ -659,7 +659,7 @@
     "parent": "measurement",
     "minzoom": 4,
     "pos": [31431, 43819],
-    "summary": "A measurement given by orthogonal projectors \\(P_i\\) that sum to the identity: outcome \\(i\\) occurs with probability \\(\\bra{\\psi}P_i\\ket{\\psi}\\) and leaves the state \\(P_i\\ket{\\psi}/\\|P_i\\ket{\\psi}\\|\\) (von Neumann 1932; Lüders 1951). Repeating it at once gives the same outcome. Measuring an observable is a projective measurement onto its eigenspaces, and every more general measurement is a projective one on the system together with an ancilla (Naimark's theorem).",
+    "summary": "A measurement given by orthogonal projectors \\(P_i\\) that sum to the identity: outcome \\(i\\) occurs with probability \\(\\bra{\\psi}P_i\\ket{\\psi}\\) and leaves the state \\(P_i\\ket{\\psi}/\\|P_i\\ket{\\psi}\\|\\) (von Neumann 1932; Lüders 1950). Repeating it at once gives the same outcome. Measuring an observable is a projective measurement onto its eigenspaces, and every more general measurement is a projective one on the system together with an ancilla (Naimark's theorem).",
     "prereqs": ["observables", "projectors", "born-rule"],
     "page": true,
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "J. von Neumann, Mathematische Grundlagen der Quantenmechanik, Springer (1932); English translation, Mathematical Foundations of Quantum Mechanics, Princeton University Press (1955)", "G. Lüders, Über die Zustandsänderung durch den Meßprozeß, Annalen der Physik 443, 322 (1950)"],

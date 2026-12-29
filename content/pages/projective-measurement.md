@@ -29,7 +29,7 @@ A = \sum_i a_i P_i ,
 
 and the average over many runs is \(\sum_i a_i p_i = \bra\psi A \ket\psi\). Conversely, the [[spectral-theorem|spectral theorem]] splits every Hermitian operator in this way, with one projector for each distinct eigenvalue.
 
-"For each distinct eigenvalue" is important. When an eigenvalue belongs to a subspace of two or more dimensions, the measurement projects onto that whole subspace and does not pick a direction inside it. A superposition inside the subspace survives. The original rule of von Neumann left this case open, and Lüders settled it in 1951.
+"For each distinct eigenvalue" is important. When an eigenvalue belongs to a subspace of two or more dimensions, the measurement projects onto that whole subspace and does not pick a direction inside it. A superposition inside the subspace survives. The original rule of von Neumann left this case open, and Lüders settled it in 1950.
 
 ## A worked example
 

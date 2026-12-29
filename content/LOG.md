@@ -914,3 +914,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Track P: a written page for Commutators: the rules, shared eigenvectors, position and momentum, and what a commutator controls (joint sharpness and change in time). The worked example takes the Pauli matrices through an uncertainty bound and the precession of a spin, and was checked numerically.
 - No new places, and no place moved.
 - Next: a written page for Von Neumann entropy.
+
+## 2026-12-29 — Track P (Von Neumann entropy)
+- Track P: a written page for Von Neumann entropy: which probabilities to use, what follows at once, a whole with less entropy than its parts, and compression. It continues the worked example of the Density operator page; the numbers were checked.
+- Corrected: Lüders's paper on the state after a measurement is dated 1950, by the publisher's record, in the Projective measurement summary and page; both had said 1951 beside a source dated 1950.
+- No new places, and no place moved.
+- Next: a written page for Schrödinger equation, then Time evolution.
