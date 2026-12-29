@@ -904,3 +904,8 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Tests: the check that papers can complete a move with two places looked for a move with exactly two places in the live content, and that addition removed the last one. It now cuts a real move down to two places, and checks the same rule.
 - No new places, and no place moved.
 - Next: a written page for Projective measurement.
+
+## 2026-12-29 — Track P (Projective measurement)
+- Track P: a written page for Projective measurement: the rule for probabilities and for the state left behind, asking twice, observables with repeated eigenvalues, how a joint question is asked with a third qubit, and what the rule leaves open. The worked example, one question about two qubits, was checked numerically.
+- No new places, and no place moved.
+- Next: a written page for Commutators.
