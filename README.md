@@ -50,6 +50,15 @@ python3 build.py
 python3 -m unittest discover -s tests
 ```
 
+`python3 scripts/run_tests.py` runs the same tests in several processes, in about a minute.
+
+Install the check that runs before every push once per checkout. It does what the deploy does, on the commit being pushed, and
+stops a push that would fail to publish:
+
+```sh
+ln -s ../../scripts/check_push.sh .git/hooks/pre-push
+```
+
 The map page loads the site's styles from the site's root. To see it, run `python3 scripts/components.py link map` in the
 site's checkout, and serve the site's root. The browser tests do the same: they serve the site checkout beside this one
 (or `QRC_SITE`), with this repository linked in as `map/`.
