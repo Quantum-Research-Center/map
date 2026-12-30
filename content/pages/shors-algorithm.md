@@ -68,4 +68,4 @@ It has not been proved that factoring is hard for classical computers. The advan
 
 Shor's algorithm is one case of the [[hidden-subgroup-problem|hidden subgroup problem]], which asks for hidden symmetries of all kinds. [[regev-factoring|Regev's algorithm]] of 2023 uses smaller circuits, run several times. The circuits for multiplication are studied in [[quantum-arithmetic|quantum arithmetic]], where most of the savings have been found.
 
-The chapter [Order Finding](/education/programming/12-order-finding.html) of Quantum Programming builds the quantum part in code.
+The chapter [Order Finding & Factoring](/education/programming/11-order-finding.html) of Quantum Programming builds the quantum part in code.

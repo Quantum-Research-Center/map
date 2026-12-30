@@ -62,4 +62,4 @@ This decides how useful the method is. To find the lowest energy of a molecule, 
 
 With multiplication modulo \(N\) as the unitary, phase estimation becomes [[shors-algorithm|Shor's algorithm]]. The [[hhl-algorithm|HHL algorithm]] for linear equations uses it to divide by eigenvalues, and [[amplitude-estimation|amplitude estimation]] to measure a probability with fewer samples. For early machines with noise there are versions with shorter circuits and more runs.
 
-The chapter [Phase Estimation](/education/programming/11-phase-estimation.html) of Quantum Programming runs it in code.
+The chapter [Quantum Fourier Transform & Phase Estimation](/education/programming/10-qft-phase-estimation.html#section-10-2) of Quantum Programming runs it in code.

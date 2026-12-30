@@ -69,4 +69,4 @@ If \(r\) does not divide \(N\), the peaks are not perfectly sharp, but they stay
 
 Reading a phase with the transform run backwards is [[phase-estimation|phase estimation]], and applied to the powers of a number it leads to [[shors-algorithm|Shor's algorithm]]. The rhythm can be more general than a repetition along a line. For any group there is a Fourier transform that fits it, and the [[hidden-subgroup-problem|hidden subgroup problem]] asks which symmetries it can uncover.
 
-The chapter [Quantum Fourier Transform](/education/programming/10-qft.html) of Quantum Programming builds the circuit in code.
+The chapter [Quantum Fourier Transform & Phase Estimation](/education/programming/10-qft-phase-estimation.html#section-10-1) of Quantum Programming builds the circuit in code.

@@ -53,4 +53,4 @@ The circuit is also not the only model. A computation can be driven by measureme
 
 Circuits are the language of nearly everything in quantum computing: [[phase-estimation|phase estimation]], [[grovers-algorithm|Grover's search]] and [[syndrome-measurement|syndrome measurement]] are all stated as circuits. Asking which circuits an ordinary computer can follow leads to [[classical-simulation|classical simulation]].
 
-The [Circuits](/education/programming/04-circuits.html) chapter of Quantum Programming builds and runs them in code.
+The [Multi-Qubit Circuits & Composition](/education/programming/06-circuits.html) chapter of Quantum Programming builds and runs them in code.

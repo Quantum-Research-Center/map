@@ -93,4 +93,4 @@ The theorem limits, and it protects. An eavesdropper cannot keep a copy of a sig
 
 For mixed states the corresponding statement is the [[no-broadcasting-theorem|no-broadcasting theorem]]: only states whose density operators commute can be shared out in this way.
 
-The [No-Cloning](/education/programming/05-no-cloning.html) chapter of Quantum Programming runs the failed copy in code.
+The [No-Cloning & Quantum Teleportation](/education/programming/07-no-cloning-teleportation.html#section-7-2) chapter of Quantum Programming runs the failed copy in code.

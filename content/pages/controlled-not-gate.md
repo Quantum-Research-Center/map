@@ -74,4 +74,4 @@ Together with the Hadamard and phase gates alone, the CNOT generates the [[cliff
 
 With two controls the gate becomes the [[toffoli-gate|Toffoli gate]], which contains all of classical logic. Replacing the flip by any other operation gives the [[controlled-unitaries|controlled unitaries]] that drive phase estimation. Measuring a check with CNOT gates and an extra qubit is [[syndrome-measurement|syndrome measurement]].
 
-The chapter [Gates](/education/programming/03-gates.html) of Quantum Programming builds circuits with it.
+The chapter [Unitary Operators & Quantum Gates](/education/programming/05-gates.html#section-5-3) of Quantum Programming builds circuits with it.

@@ -81,4 +81,4 @@ It also shows what they cannot do. Pauli gates move the states \(\ket0, \ket1, \
 
 Products of Pauli gates that commute with each other define the [[stabilizer-codes|stabilizer codes]]. The [[controlled-not-gate|CNOT gate]] is an \(X\) that depends on another qubit, and other [[controlled-unitaries|controlled gates]] follow the same plan. As observables of a spin, the same matrices multiplied by \(\hbar/2\) are the components of its angular momentum, which is where Pauli introduced them in 1927.
 
-The chapter [Gates](/education/programming/03-gates.html) of Quantum Programming runs them in code.
+The chapter [Unitary Operators & Quantum Gates](/education/programming/05-gates.html) of Quantum Programming runs them in code.
