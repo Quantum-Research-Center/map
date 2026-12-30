@@ -1058,3 +1058,13 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - The numbers in the worked examples were recomputed. Looked up: cosmic Bell tests, the fine-tuning argument, the 2016 flux-qubit test of macrorealism, the bound on an eavesdropper's guess, ML-KEM and ML-DSA sizes, the SIKE break, surface-code decoder thresholds, the two-dot Kitaev chain and the 2021 Majorana retraction.
 - One new use of a proof move: nonlocal games.
 - No place added or moved.
+
+## 2026-12-30 — Track P: the topics most learning paths pass through
+- Counted with the map's own path logic: the learning path of each of the 1478 places that have one, and how often each topic lies on another's path. Seventeen topics on 30 or more paths had no written page; now they do.
+- Light and fields: photons (139 paths), creation and annihilation operators (105), quantum fields (93), Fock states, coherent states, laser, photonic qubits, path-integral quantization.
+- Dynamics: Heisenberg and interaction pictures, adiabatic theorem, master equations.
+- Computing and matter: variational quantum circuits, Clifford group, universal gate sets, band theory, Born–Oppenheimer approximation.
+- The numbers in the worked examples were computed. Looked up: the 2023 electron moment, photon counting up to seven and Fock states up to six photons, the T count of rotations, the energies of H2 and D2, the 2008 lattice masses, barren plateaus and simulability, the success rate of the first optical gate.
+- Two new uses of proof moves: Heisenberg picture, creation and annihilation operators.
+- No place added or moved.
+- Next by the same count: Deutsch–Jozsa algorithm, measurement problem, Feynman diagrams, electronic structure, rotating-wave approximation, semiclassical gravity, entanglement entropy.

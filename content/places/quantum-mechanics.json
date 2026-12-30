@@ -498,11 +498,12 @@
     "pos": [38591, 45692],
     "summary": "The description of dynamics in which states stay fixed and observables evolve, \\(A(t)=U^\\dagger(t)\\,A\\,U(t)\\), obeying \\(dA/dt=\\tfrac{i}{\\hbar}[H,A]\\) for an observable with no explicit time dependence (Heisenberg 1925). It makes the parallel with classical mechanics visible, the commutator taking the place of the Poisson bracket, and it is the natural language for conserved quantities, correlation functions and the spreading of operators in many-body systems.",
     "prereqs": ["time-evolution", "commutators"],
+    "page": true,
     "sources": ["W. Heisenberg, Über quantentheoretische Umdeutung kinematischer und mechanischer Beziehungen, Zeitschrift für Physik 33, 879 (1925)", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 2"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "schrodinger-picture",
@@ -533,11 +534,12 @@
     "pos": [39478, 46514],
     "summary": "A description between the other two: split \\(H=H_0+V\\), let observables evolve under the solvable part \\(H_0\\), and let states evolve only under \\(V_I(t)=e^{iH_0t/\\hbar}\\,V\\,e^{-iH_0t/\\hbar}\\). The fast, known dynamics is removed and the slow effect of the perturbation remains. It is the starting point of time-dependent perturbation theory, Fermi's golden rule, the rotating-wave approximation and the Dyson series behind Feynman diagrams (Dyson 1949).",
     "prereqs": ["schrodinger-picture", "heisenberg-picture"],
+    "page": true,
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 5", "F. J. Dyson, The radiation theories of Tomonaga, Schwinger, and Feynman, Physical Review 75, 486 (1949)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "propagators",
@@ -584,11 +586,12 @@
     "pos": [42247, 43446],
     "summary": "A system that starts in an eigenstate of a slowly changing Hamiltonian stays in the corresponding instantaneous eigenstate, provided a gap separates that level from the rest of the spectrum (Born and Fock 1928; Kato 1950). Slow is measured against the gap: the time needed grows as an inverse power of the smallest gap, typically its square. The theorem underlies adiabatic quantum computing and annealing, adiabatic state preparation and the Berry phase; when the gap is small, Landau–Zener transitions describe how it fails.",
     "prereqs": ["time-evolution"],
+    "page": true,
     "sources": ["M. Born and V. Fock, Beweis des Adiabatensatzes, Zeitschrift für Physik 51, 165 (1928)", "T. Kato, On the adiabatic theorem of quantum mechanics, Journal of the Physical Society of Japan 5, 435 (1950)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "berry-phase",
@@ -1407,11 +1410,12 @@
     "pos": [26862, 45644],
     "summary": "Equations of motion for the density operator of an open system alone, obtained by tracing out the environment. Exact forms exist but are rarely solvable (Nakajima 1958; Zwanzig 1960); in practice one expands in the weak coupling, as in the Born–Markov and Redfield equations, and when the environment forgets quickly the result takes Lindblad form. They are the working tool for lasers and quantum optics, qubit noise and chemical reaction rates.",
     "prereqs": ["systemenvironment-coupling", "time-evolution"],
+    "page": true,
     "sources": ["H.-P. Breuer and F. Petruccione, The Theory of Open Quantum Systems, Oxford University Press (2002)", "S. Nakajima, On quantum theory of transport phenomena, Progress of Theoretical Physics 20, 948 (1958)", "R. Zwanzig, Ensemble method in the theory of irreversibility, Journal of Chemical Physics 33, 1338 (1960)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-29"
+    "updated": "2026-12-30"
   },
   {
     "id": "lindblad-equation",

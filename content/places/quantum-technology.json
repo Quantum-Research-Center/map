@@ -79,11 +79,12 @@
     "summary": "Qubits carried by single photons, in their polarisation, path or arrival time. Photons barely interact with their surroundings and travel at room temperature, which suits communication, but for the same reason two-photon gates are hard; Knill, Laflamme and Milburn (2001) showed that measurement and feed-forward make linear optics universal, at a high cost in resources, and fusion-based designs build large entangled states from small ones. Loss is the dominant error, and photonic machines have so far shown advantage mainly in sampling tasks such as Gaussian boson sampling.",
     "prereqs": ["photons", "qubits"],
     "related": ["linear-optical-quantum-computing", "boson-sampling"],
+    "page": true,
     "sources": ["E. Knill, R. Laflamme and G. J. Milburn, A scheme for efficient quantum computation with linear optics, Nature 409, 46 (2001)", "P. Kok, W. J. Munro, K. Nemoto, T. C. Ralph, J. P. Dowling and G. J. Milburn, Linear optical quantum computing with photonic qubits, Reviews of Modern Physics 79, 135 (2007)", "H.-S. Zhong et al., Quantum computational advantage using photons, Science 370, 1460 (2020)", "S. Bartolucci et al., Fusion-based quantum computation, Nature Communications 14, 912 (2023)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "semiconductor-spin-qubits",
@@ -184,11 +185,12 @@
     "pos": [28842, 27279],
     "summary": "The quanta of the electromagnetic field: each mode of the field is a harmonic oscillator, and its excitations are photons of energy \\(\\hbar\\omega\\). Einstein introduced light quanta in 1905 to explain the photoelectric effect, but many effects once taken as proof can also be explained with classical light; the clean evidence is photon antibunching, the absence of two detections at the same time from a single emitter (Kimble, Dagenais and Mandel 1977). Photons carry quantum information in their polarisation, path, time or frequency.",
     "prereqs": ["quantum-harmonic-oscillator"],
+    "page": true,
     "sources": ["R. Loudon, The Quantum Theory of Light, 3rd edition (Oxford University Press, 2000)", "C. C. Gerry and P. L. Knight, Introductory Quantum Optics (Cambridge University Press, 2005)", "H. J. Kimble, M. Dagenais and L. Mandel, Photon antibunching in resonance fluorescence, Physical Review Letters 39, 691 (1977)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "coherent-states",
@@ -202,11 +204,12 @@
     "summary": "The quantum states closest to a classical oscillation: eigenstates of the annihilation operator, \\(a\\ket\\alpha=\\alpha\\ket\\alpha\\), obtained by displacing the vacuum (Glauber 1963). They have the minimum uncertainty allowed, equal in both quadratures, and Poisson-distributed photon numbers with mean \\(|\\alpha|^2\\), and an ideal laser emits them. Because coherent states form an overcomplete set, any state of light can be written as a mixture of them with the Glauber–Sudarshan \\(P\\) function, and light is called nonclassical when that function is not a probability density.",
     "prereqs": ["fock-states"],
     "related": ["laser"],
+    "page": true,
     "sources": ["R. J. Glauber, Coherent and incoherent states of the radiation field, Physical Review 131, 2766 (1963)", "E. C. G. Sudarshan, Equivalence of semiclassical and quantum mechanical descriptions of statistical light beams, Physical Review Letters 10, 277 (1963)", "C. C. Gerry and P. L. Knight, Introductory Quantum Optics (Cambridge University Press, 2005)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "squeezed-states",
@@ -237,11 +240,12 @@
     "pos": [27768, 25155],
     "summary": "States with a definite number \\(n\\) of photons, or quanta, in a mode, the eigenstates \\(\\ket n\\) of the number operator \\(a^\\dagger a\\). They have completely undefined phase, so their field averages zero, and they form the basis in which every state of the mode is written. Fock states with more than one photon are hard to make; they have been prepared one by one in microwave cavities with Rydberg atoms and in superconducting resonators with a qubit (Hofheinz et al. 2008).",
     "prereqs": ["photons"],
+    "page": true,
     "sources": ["R. Loudon, The Quantum Theory of Light, 3rd edition (Oxford University Press, 2000)", "M. Hofheinz et al., Generation of Fock states in a superconducting quantum circuit, Nature 454, 310 (2008)", "B. T. H. Varcoe, S. Brattke, M. Weidinger and H. Walther, Preparing pure photon number states of the radiation field, Nature 403, 743 (2000)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "beam-splitters",
@@ -853,11 +857,12 @@
     "pos": [23749, 18490],
     "summary": "Light amplified by stimulated emission: a photon passing an excited atom triggers the emission of an identical one (Einstein 1917), and a gain medium with more atoms up than down, inside a mirrored cavity, builds this into an intense beam in one mode (Schawlow and Townes 1958; Maiman 1960). Above threshold the output is close to a coherent state of fixed amplitude whose phase slowly diffuses, which sets the fundamental Schawlow–Townes linewidth. Stabilised to reference cavities, lasers reach fractional frequency instabilities below \\(10^{-16}\\), and they are the instrument behind cooling, trapping, clocks, interferometry, photon-pair sources and most qubit control.",
     "prereqs": ["coherent-states"],
+    "page": true,
     "sources": ["A. L. Schawlow and C. H. Townes, Infrared and optical masers, Phys. Rev. 112, 1940 (1958)", "T. H. Maiman, Stimulated optical radiation in ruby, Nature 187, 493 (1960)", "R. J. Glauber, Coherent and incoherent states of the radiation field, Phys. Rev. 131, 2766 (1963)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-19"
+    "updated": "2026-12-30"
   },
   {
     "id": "optical-tweezers",
