@@ -1689,11 +1689,12 @@
     "summary": "Tests of macrorealism: the view that a macroscopic object always has one of its possible states and can, in principle, be looked at without being disturbed. Such an object's correlations between measurements at three times obey an inequality that quantum mechanics violates, as Bell's inequalities bound correlations between distant places (Leggett and Garg 1985). Violations have been reported in superconducting circuits, photons and nuclear spins; the loophole is that the measurements must be shown not to disturb, usually by making them weak or ideal-negative.",
     "prereqs": ["bell-inequalities"],
     "related": ["classical-limit", "quantum-nondemolition-measurement"],
+    "page": true,
     "sources": ["A. J. Leggett and A. Garg, Quantum mechanics versus macroscopic realism: is the flux there when nobody looks?, Phys. Rev. Lett. 54, 857 (1985)", "A. Palacios-Laloy et al., Experimental violation of a Bell's inequality in time with weak measurement, Nat. Phys. 6, 442 (2010)", "C. Emary, N. Lambert and F. Nori, Leggett–Garg inequalities, Rep. Prog. Phys. 77, 016001 (2014)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-30"
   },
   {
     "id": "indefinite-causal-order",
@@ -1793,11 +1794,12 @@
     "summary": "Bell's theorem assumes that the settings chosen for a measurement are statistically independent of the hidden variables of the particles measured. Superdeterministic theories drop that assumption: settings and particles are correlated through their common past, so local hidden variables can reproduce quantum correlations ('t Hooft 2016; Hossenfelder and Palmer 2020). Critics argue that this would undermine the randomised trials all of science relies on; cosmic Bell tests, which choose settings with light from distant stars, push any such correlation back by centuries.",
     "prereqs": ["bell-inequalities"],
     "related": ["bohmian-mechanics"],
+    "page": true,
     "sources": ["G. 't Hooft, The Cellular Automaton Interpretation of Quantum Mechanics, Springer (2016)", "S. Hossenfelder and T. Palmer, Rethinking superdeterminism, Front. Phys. 8, 139 (2020)", "J. Handsteiner et al., Cosmic Bell test: measurement settings from Milky Way stars, Phys. Rev. Lett. 118, 060401 (2017)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-30"
   },
   {
     "id": "wigners-friend",
@@ -4760,11 +4762,12 @@
     "summary": "Models in which what happens to a particle may depend on the settings of measurements made on it later. Bell's theorem assumes this cannot happen, so such models can reproduce entanglement correlations with influences that travel only along the particles' paths (Wharton and Argaman 2020). They must also explain why the dependence can never be used to send a message to the past.",
     "prereqs": ["bell-inequalities"],
     "related": ["superdeterminism"],
+    "page": true,
     "sources": ["K. B. Wharton and N. Argaman, Colloquium: Bell's theorem and locally mediated reformulations of quantum mechanics, Reviews of Modern Physics 92, 021002 (2020)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-29",
-    "updated": "2026-12-29"
+    "updated": "2026-12-30"
   },
   {
     "id": "gravity-induced-collapse",

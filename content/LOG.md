@@ -1052,3 +1052,9 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 ## 2026-12-30 — Equations that fit a phone
 - 57 displayed equations on the older written pages were wider than a phone screen and had to be scrolled sideways. Each now breaks at an equals sign or between statements; the mathematics is unchanged.
 - A new test sets every displayed equation of every written page in a 390 px page and fails if one is too wide.
+
+## 2026-12-30 — Track P: what the five opening paths offer next
+- Sixteen written pages, so every *Next* topic of the five opening questions has one: nonlocal games, Leggett–Garg inequalities, retrocausal models, superdeterminism; BB84, oblivious transfer, B92, E91; post-quantum cryptography; logical qubits, syndrome measurement, decoding, CSS codes; Josephson effect, BCS theory, Majorana zero modes.
+- The numbers in the worked examples were recomputed. Looked up: cosmic Bell tests, the fine-tuning argument, the 2016 flux-qubit test of macrorealism, the bound on an eavesdropper's guess, ML-KEM and ML-DSA sizes, the SIKE break, surface-code decoder thresholds, the two-dot Kitaev chain and the 2021 Majorana retraction.
+- One new use of a proof move: nonlocal games.
+- No place added or moved.

@@ -1120,11 +1120,12 @@
     "pos": [44640, 24860],
     "summary": "Stabilizer codes built from two classical linear codes \\(C_2\\subset C_1\\), with \\(X\\)-type and \\(Z\\)-type checks measured separately, so bit flips and phase flips are corrected independently (Calderbank and Shor 1996; Steane 1996). The seven-qubit Steane code, built from the Hamming code, is the smallest that corrects any single-qubit error, and surface, toric, color and most quantum LDPC codes are CSS codes. CNOT is transversal in every one of them.",
     "prereqs": ["stabilizer-codes", "classical-linear-codes"],
+    "page": true,
     "sources": ["A. R. Calderbank and P. W. Shor, Good quantum error-correcting codes exist, Physical Review A 54, 1098 (1996)", "A. M. Steane, Multiple-particle interference and quantum error correction, Proceedings of the Royal Society A 452, 2551 (1996)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-25"
+    "updated": "2026-12-30"
   },
   {
     "id": "surface-code",
@@ -1286,11 +1287,12 @@
     "pos": [46039, 25085],
     "summary": "Measuring a code's stabilizer generators, usually by entangling each with an ancilla qubit and measuring the ancilla, to learn which errors occurred without learning the encoded state. Ancillas and gates are faulty too, so measurements are repeated over many rounds and compared in time, and circuits are arranged so one fault cannot spread to many data qubits, using Shor's cat-state ancillas, Steane's encoded ancillas or flag qubits (Shor 1996; Steane 1997; Chao and Reichardt 2018). A paper this site reviewed gives a transversal construction that measures the syndromes of any stabilizer code.",
     "prereqs": ["stabilizer-codes", "controlled-not-gate"],
+    "page": true,
     "sources": ["P. W. Shor, Fault-tolerant quantum computation, Proceedings of the 37th Symposium on Foundations of Computer Science, 56 (1996)", "A. M. Steane, Active stabilization, quantum computation, and quantum state synthesis, Physical Review Letters 78, 2252 (1997)", "R. Chao and B. W. Reichardt, Quantum error correction with only two extra qubits, Physical Review Letters 121, 050502 (2018)", "M. D. Gorman, Transversal syndrome extraction: a unifying construction for measuring the error syndromes of any stabilizer code, arXiv:2610.30279 (2026)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-20"
+    "updated": "2026-12-30"
   },
   {
     "id": "logical-qubits",
@@ -1303,11 +1305,12 @@
     "pos": [44258, 22612],
     "summary": "Qubits stored in an error-correcting code spread over many physical qubits, characterised by the code distance \\(d\\) and a logical error rate per round or per operation. A logical qubit is worth having only if its error rate falls as the code grows, which needs physical errors below threshold; headline counts of logical qubits often refer to small codes, to error detection rather than correction, or to results kept only after postselection. Recent experiments have entangled logical qubits on an IBM processor, and Quantinuum reports a color-code logical qubit at about five errors per million operations, not yet peer reviewed.",
     "prereqs": ["stabilizer-codes"],
+    "page": true,
     "sources": ["B. M. Terhal, Quantum error correction for quantum memories, Reviews of Modern Physics 87, 307 (2015)", "D. Bluvstein et al., Logical quantum processor based on reconfigurable atom arrays, Nature 626, 58 (2024)", "Google Quantum AI and collaborators, Quantum error correction below the surface code threshold, Nature 638, 920 (2025)", "R. Harper, X. C. Kolesnikow, C. K. McLauchlan, G. M. Nixon, S. D. Bartlett and B. J. Brown, Entangled logical qubits on a superconducting quantum processor, arXiv:2610.32347 (2026)", "Lavasani et al., Quantum error correction well below the color code threshold, arXiv:2610.24077 (2026)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-20"
+    "updated": "2026-12-30"
   },
   {
     "id": "decoding",
@@ -1320,11 +1323,12 @@
     "pos": [47074, 25068],
     "summary": "Turning syndrome measurements into a correction: the decoder infers the most likely class of error from detection events in space and time, and it must keep pace with the hardware or a backlog builds up (Terhal 2015). For the surface code, matching and union-find decoders are fast and close to optimal, while neural-network and tensor-network decoders trade speed for accuracy (Higgott and Gidney 2023; Delfosse and Nickerson 2021; Bausch et al. 2024). Real-time decoding is now an industry in its own right: Quantinuum decoded a logical computation on a GPU fast enough to choose the next operation mid-circuit, and Riverlane raised $140 million for its decoding layer.",
     "prereqs": ["syndrome-measurement"],
+    "page": true,
     "sources": ["E. Dennis, A. Kitaev, A. Landahl and J. Preskill, Topological quantum memory, Journal of Mathematical Physics 43, 4452 (2002)", "B. M. Terhal, Quantum error correction for quantum memories, Reviews of Modern Physics 87, 307 (2015)", "O. Higgott and C. Gidney, Sparse Blossom: correcting a million errors per core second with minimum-weight matching, arXiv:2303.15933 (2023)", "N. Delfosse and N. H. Nickerson, Almost-linear time decoding algorithm for topological codes, Quantum 5, 595 (2021)", "J. Bausch et al., Learning high-accuracy error decoding for quantum processors, Nature 635, 834 (2024)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "quantum-error-mitigation",
@@ -1666,11 +1670,12 @@
     "summary": "Cooperative games in which a referee questions players who cannot communicate, and they win if their answers satisfy a rule. The CHSH game is Bell's inequality recast: classical players win at most 75 % of the time, players sharing entanglement about 85 %, and in the magic-square game entangled players always win. With entangled provers, interactive proofs can verify answers to the halting problem, MIP* = RE (Ji, Natarajan, Vidick, Wright and Yuen 2020), a result that also settled Tsirelson's problem and Connes' embedding problem in the negative.",
     "prereqs": ["bell-inequalities"],
     "related": ["quantum-communication-complexity", "device-independent-certification"],
+    "page": true,
     "sources": ["R. Cleve, P. Høyer, B. Toner and J. Watrous, Consequences and limits of nonlocal strategies, Proc. 19th IEEE CCC, 236 (2004)", "G. Brassard, A. Broadbent and A. Tapp, Quantum pseudo-telepathy, Found. Phys. 35, 1877 (2005)", "Z. Ji, A. Natarajan, T. Vidick, J. Wright and H. Yuen, MIP* = RE, arXiv:2001.04383 (2020)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-30"
   },
   {
     "id": "proofs-of-quantumness",

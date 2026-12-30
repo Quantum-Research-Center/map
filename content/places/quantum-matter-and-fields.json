@@ -325,11 +325,12 @@
     "pos": [53117, 28736],
     "summary": "The microscopic theory of conventional superconductivity (Bardeen, Cooper and Schrieffer 1957): electrons near the Fermi surface form Cooper pairs through phonon-mediated attraction, and the ground state is a coherent superposition of pair occupations. It predicts an energy gap \\(\\Delta\\approx1.76\\,k_BT_c\\) for breaking a pair, which explains zero resistance, the specific heat and the isotope effect. Its ideas, a paired condensate with a gap, recur in superfluid helium-3, nuclear matter and atomic Fermi gases.",
     "prereqs": ["superconductivity", "second-quantization"],
+    "page": true,
     "sources": ["J. Bardeen, L. N. Cooper and J. R. Schrieffer, Theory of superconductivity, Physical Review 108, 1175 (1957)", "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "josephson-effect",
@@ -343,11 +344,12 @@
     "summary": "Cooper pairs tunnel through a thin barrier between two superconductors, carrying a current \\(I=I_c\\sin\\varphi\\) set by the difference \\(\\varphi\\) of their phases, with no voltage (Josephson 1962). A constant voltage \\(V\\) makes the current oscillate at frequency \\(2eV/h\\), which now defines the volt, and loops with junctions form SQUIDs, the most sensitive magnetometers. The junction's nonlinear inductance is what makes superconducting qubits possible; macroscopic quantum tunnelling and quantised levels in junction circuits (Martinis, Devoret and Clarke 1985) won the 2025 Nobel Prize in Physics.",
     "prereqs": ["superconductivity", "quantum-tunneling"],
     "related": ["superconducting-qubits"],
+    "page": true,
     "sources": ["B. D. Josephson, Possible new effects in superconductive tunnelling, Physics Letters 1, 251 (1962)", "P. W. Anderson and J. M. Rowell, Probable observation of the Josephson superconducting tunneling effect, Physical Review Letters 10, 230 (1963)", "J. M. Martinis, M. H. Devoret and J. Clarke, Energy-level quantization in the zero-voltage state of a current-biased Josephson junction, Physical Review Letters 55, 1543 (1985)", "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "quantum-hall-effect",
@@ -435,11 +437,12 @@
     "summary": "Zero-energy states at defects or wire ends of topological superconductors, each half of an ordinary fermion, so that a pair of them stores one qubit non-locally (Kitaev 2001). Proposals using semiconductor nanowires with strong spin–orbit coupling on superconductors (Lutchyn, Sau and Das Sarma 2010; Oreg, Refael and von Oppen 2010) led to many experiments with zero-bias conductance peaks, but such peaks also arise without Majoranas and a prominent 2018 report was retracted. Microsoft's 2025 parity measurements in such devices were published with an editorial note that they do not establish Majorana modes, so their existence in these systems remains unconfirmed.",
     "prereqs": ["superconductivity", "topological-insulators"],
     "related": ["anyons", "topological-qubits"],
+    "page": true,
     "sources": ["A. Yu. Kitaev, Unpaired Majorana fermions in quantum wires, Physics-Uspekhi 44, 131 (2001)", "R. M. Lutchyn, J. D. Sau and S. Das Sarma, Majorana fermions and a topological phase transition in semiconductor-superconductor heterostructures, Physical Review Letters 105, 077001 (2010)", "Y. Oreg, G. Refael and F. von Oppen, Helical liquids and Majorana bound states in quantum wires, Physical Review Letters 105, 177002 (2010)", "Microsoft Azure Quantum et al., Interferometric single-shot parity measurement in InAs–Al hybrid devices, Nature 638, 651 (2025)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "spin-liquids",

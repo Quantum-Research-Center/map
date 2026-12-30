@@ -49,7 +49,8 @@
       ["spectral-theorem", "Over the real numbers an operator may have no eigenvector.", "A \\(90^\\circ\\) rotation has \\(\\lambda^2=-1\\), which no real \\(\\lambda\\) satisfies, so the induction needs complex numbers."],
       ["stabilizer-codes", "The checks of a stabilizer code must commute with each other.", "On a state left alone by two anticommuting checks, \\(S_1S_2\\ket\\psi=\\ket\\psi\\) and \\(S_1S_2\\ket\\psi=-S_2S_1\\ket\\psi=-\\ket\\psi\\), so there is no such state."],
       ["completely-positive-maps", "No device can transpose an unknown quantum state.", "Every outcome probability must be at least 0, but the transpose of one half of a Bell state has the eigenvalue \\(-\\tfrac12\\)."],
-      ["pauli-exclusion-principle", "No two identical fermions share a state.", "Exchanging two fermions in the same state changes nothing, yet must change the sign: \\(\\ket{a,a}=-\\ket{a,a}\\), so the vector is zero."]
+      ["pauli-exclusion-principle", "No two identical fermions share a state.", "Exchanging two fermions in the same state changes nothing, yet must change the sign: \\(\\ket{a,a}=-\\ket{a,a}\\), so the vector is zero."],
+      ["nonlocal-games", "No plan made in advance wins the three-player GHZ game every time.", "Multiplying the four winning conditions, every prearranged sign appears twice, so the left side is \\(+1\\), while the right side is \\(-1\\)."]
     ],
     "papers": [
       ["2612.30208", 0, "No fixed assignment of signs can win every round of the Peres–Mermin game.", "The nine signs multiply to \\(-1\\) by rows and \\(+1\\) by columns. The two-qubit observables commute within each setting and realize both product rules."],

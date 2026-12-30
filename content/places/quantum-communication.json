@@ -45,11 +45,12 @@
     "summary": "The first quantum key distribution protocol (Bennett and Brassard 1984): Alice sends single qubits prepared in one of four states from two conjugate bases, Bob measures each in a randomly chosen basis, and they keep the rounds where the bases agree. Shor and Preskill proved it secure with one-way error correction up to an 11 percent bit error rate, and two-way classical processing extends this to 20 percent (Chau 2002). A preprint reported on this site (arXiv:2612.06566) proves that no classical post-processing can go beyond 20 percent, and another (arXiv:2610.30645) checks its finite-key security proof in the Rocq proof assistant.",
     "prereqs": ["quantum-key-distribution"],
     "related": ["e91-protocol"],
+    "page": true,
     "sources": ["C. H. Bennett and G. Brassard, Quantum cryptography: public key distribution and coin tossing, Proceedings of the IEEE International Conference on Computers, Systems and Signal Processing, Bangalore, 175 (1984); reprinted in Theoretical Computer Science 560, 7 (2014)", "P. W. Shor and J. Preskill, Simple proof of security of the BB84 quantum key distribution protocol, Physical Review Letters 85, 441 (2000)", "H. F. Chau, Practical scheme to share a secret key through a quantum channel with a 27.6% bit error rate, Physical Review A 66, 060302 (2002)", "V. Scarani, H. Bechmann-Pasquinucci, N. J. Cerf, M. Dušek, N. Lütkenhaus and M. Peev, The security of practical quantum key distribution, Reviews of Modern Physics 81, 1301 (2009)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "e91-protocol",
@@ -63,11 +64,12 @@
     "pos": [19452, 28943],
     "summary": "Ekert's 1991 key distribution protocol, in which a source sends the two halves of entangled pairs to the parties, who measure in randomly chosen bases and use some of the outcomes to test a Bell inequality. A violation shows that the correlations cannot have been fixed in advance, so an eavesdropper cannot hold a copy; with trusted devices the scheme is equivalent to BB84 (Bennett, Brassard and Mermin 1992), and its reliance on Bell violation is the seed of device-independent QKD. In 2020 the Micius satellite used it to share keys between ground stations 1,120 km apart without trusting the satellite.",
     "prereqs": ["quantum-key-distribution", "bell-states", "bell-inequalities"],
+    "page": true,
     "sources": ["A. K. Ekert, Quantum cryptography based on Bell's theorem, Physical Review Letters 67, 661 (1991)", "C. H. Bennett, G. Brassard and N. D. Mermin, Quantum cryptography without Bell's theorem, Physical Review Letters 68, 557 (1992)", "J. Yin et al., Entanglement-based secure quantum cryptography over 1,120 kilometres, Nature 582, 501 (2020)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "decoy-state-protocols",
@@ -501,11 +503,12 @@
     "summary": "Classical public-key cryptography built on problems believed hard even for quantum computers, chiefly problems on lattices such as learning with errors (Regev 2005), and hash functions. NIST standardised the first schemes in 2024: ML-KEM for key exchange and ML-DSA and SLH-DSA for signatures. Unlike quantum key distribution it runs on existing networks and hardware, but its security is computational and some candidates have fallen to classical attacks, such as the isogeny scheme SIKE in 2022. The urgency comes from data recorded today that a future quantum computer could decrypt.",
     "prereqs": ["shors-algorithm"],
     "related": ["quantum-key-distribution"],
+    "page": true,
     "sources": ["O. Regev, On lattices, learning with errors, random linear codes, and cryptography, J. ACM 56, 34 (2009)", "D. J. Bernstein and T. Lange, Post-quantum cryptography, Nature 549, 188 (2017)", "NIST, FIPS 203: Module-Lattice-Based Key-Encapsulation Mechanism Standard (2024)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2026-12-30"
   },
   {
     "id": "quantum-money",
@@ -1897,6 +1900,7 @@
     "summary": "Quantum key distribution with only two states that are not orthogonal (Bennett 1992). The receiver measures so that some outcomes identify the state with certainty and drops the rest, which shows that two overlapping states are enough for secrecy. An eavesdropper can do the same and block what she fails to identify, so plain B92 tolerates much less loss than BB84.",
     "prereqs": ["quantum-key-distribution", "unambiguous-state-discrimination"],
     "related": ["bb84-protocol"],
+    "page": true,
     "sources": ["C. H. Bennett, Quantum cryptography using any two nonorthogonal states, Physical Review Letters 68, 3121 (1992)"],
     "children_complete": false,
     "status": "described",
@@ -1914,6 +1918,7 @@
     "summary": "A sender offers two messages and the receiver learns the one of their choice; the sender does not learn which, and the receiver learns nothing of the other. From it any two-party computation can be built. Quantum mechanics cannot provide it with unconditional security (Lo 1997), but can build it from one-way functions, a weaker assumption than classical protocols are known to need, or from an adversary's limited quantum memory.",
     "prereqs": ["quantum-key-distribution"],
     "related": ["pseudorandom-quantum-states", "unclonable-cryptography"],
+    "page": true,
     "sources": ["H.-K. Lo, Insecurity of quantum secure computations, Physical Review A 56, 1154 (1997)", "J. Bartusek, A. Coladangelo, D. Khurana and F. Ma, One-way functions imply secure computation in a quantum world, Advances in Cryptology — CRYPTO 2021, 467 (2021)"],
     "children_complete": false,
     "status": "described",
