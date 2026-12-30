@@ -97,11 +97,12 @@
     "summary": "Collections of fermions in which the exclusion principle fills states one by one up to the Fermi energy, so that even at zero temperature the particles move fast and push back with degeneracy pressure. The model describes electrons in metals, neutrons in neutron stars and, since 1999, ultracold atomic gases (DeMarco and Jin 1999). In atomic gases the interaction can be tuned with Feshbach resonances, taking the gas continuously from a BCS superfluid of loose pairs to a condensate of tightly bound molecules.",
     "prereqs": ["pauli-exclusion-principle", "thermal-states"],
     "related": ["boseeinstein-condensation"],
+    "page": true,
     "sources": ["N. W. Ashcroft and N. D. Mermin, Solid State Physics (Holt, Rinehart and Winston, 1976)", "B. DeMarco and D. S. Jin, Onset of Fermi degeneracy in a trapped atomic gas, Science 285, 1703 (1999)", "S. Giorgini, L. P. Pitaevskii and S. Stringari, Theory of ultracold atomic Fermi gases, Reviews of Modern Physics 80, 1215 (2008)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "hubbard-model",
@@ -287,11 +288,12 @@
     "summary": "The state of some materials below a critical temperature in which electrical resistance vanishes and magnetic fields are expelled, the Meissner effect (Kamerlingh Onnes 1911; Meissner and Ochsenfeld 1933). It is a macroscopic quantum state of paired electrons with a single phase, explained for conventional metals by BCS theory; the copper oxides found in 1986 superconduct far above BCS expectations, by a mechanism still not settled. Superconductors give MRI magnets and particle-accelerator magnets, and superconducting circuits are among the leading qubit platforms.",
     "prereqs": ["cooper-pairs"],
     "related": ["superconducting-qubits"],
+    "page": true,
     "sources": ["M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)", "W. Meissner and R. Ochsenfeld, Ein neuer Effekt bei Eintritt der Supraleitfähigkeit, Naturwissenschaften 21, 787 (1933)", "J. G. Bednorz and K. A. Müller, Possible high Tc superconductivity in the Ba–La–Cu–O system, Zeitschrift für Physik B 64, 189 (1986)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "cooper-pairs",
@@ -305,11 +307,12 @@
     "pos": [49422, 27426],
     "summary": "Pairs of electrons bound by a weak effective attraction in the presence of a filled Fermi sea, which Cooper showed form for any attraction however small (Cooper 1956). In conventional superconductors the attraction comes from lattice vibrations, and the pairs, with opposite momenta and spins, act as bosons that condense into one coherent state. Their charge \\(2e\\) shows up in the flux quantum \\(h/2e\\) measured in superconducting rings (Deaver and Fairbank 1961; Doll and Näbauer 1961).",
     "prereqs": ["fermi-gases", "phonons"],
+    "page": true,
     "sources": ["L. N. Cooper, Bound electron pairs in a degenerate Fermi gas, Physical Review 104, 1189 (1956)", "B. S. Deaver and W. M. Fairbank, Experimental evidence for quantized flux in superconducting cylinders, Physical Review Letters 7, 43 (1961)", "M. Tinkham, Introduction to Superconductivity, 2nd edition (McGraw-Hill, 1996)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "bcs-theory",

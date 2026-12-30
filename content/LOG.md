@@ -1041,3 +1041,10 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Also molecular vibrations, time-dependent density functional theory, generalized Gibbs ensemble, frustrated magnets.
 - Roads: second-order coherence no longer lists Fock states, which coherent states already need.
 - Next: written pages along the five opening paths.
+
+## 2026-12-30 — Track P: the five opening paths
+- Seventeen written pages, so every step on the five opening paths has one: compatible observables, EPR paradox, Bell inequalities; controlled unitaries, quantum Fourier transform, phase estimation, Shor's algorithm; Kraus operators, Knill–Laflamme conditions, and quantum error correction, the first page of a subfield; angular momentum, spin, fermions, Pauli exclusion principle, Fermi gases, Cooper pairs, superconductivity.
+- The numbers in the worked examples were recomputed.
+- Five new uses of proof moves: Pauli exclusion principle, quantum Fourier transform, angular momentum, phase estimation, controlled unitaries.
+- No place added or moved.
+- Next: pages for the topics each path offers next (BB84, nonlocal games, logical qubits, BCS theory, Josephson effect).

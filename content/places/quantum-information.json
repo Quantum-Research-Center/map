@@ -499,11 +499,12 @@
     "pos": [20316, 37322],
     "summary": "Every quantum channel can be written \\(\\Phi(\\rho)=\\sum_kK_k\\rho K_k^\\dagger\\) with \\(\\sum_kK_k^\\dagger K_k=I\\) (Kraus 1971; Choi 1975), and at most \\(d_\\mathrm{in}d_\\mathrm{out}\\) operators are ever needed. Each \\(K_k\\) is what happens to the system when the environment records outcome \\(k\\), so a noise process reads as a list of possible errors, the starting point of quantum error correction. The operators are not unique: two sets give the same channel exactly when one is a unitary mixture of the other.",
     "prereqs": ["completely-positive-maps", "trace-preserving-maps"],
+    "page": true,
     "sources": ["K. Kraus, General state changes in quantum theory, Annals of Physics 64, 311 (1971)", "M.-D. Choi, Completely positive linear maps on complex matrices, Linear Algebra and its Applications 10, 285 (1975)", "M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, 10th anniversary edition (Cambridge University Press, 2010), §8.2.3–8.2.4"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-30"
   },
   {
     "id": "stinespring-dilation",

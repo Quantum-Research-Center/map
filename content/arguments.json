@@ -48,7 +48,8 @@
       ["observables", "Observables cannot all have values fixed independently of what is measured with them (Kochen–Specker, Mermin–Peres).", "The product of the nine values is \\(+1\\) counted by rows and \\(-1\\) counted by columns."],
       ["spectral-theorem", "Over the real numbers an operator may have no eigenvector.", "A \\(90^\\circ\\) rotation has \\(\\lambda^2=-1\\), which no real \\(\\lambda\\) satisfies, so the induction needs complex numbers."],
       ["stabilizer-codes", "The checks of a stabilizer code must commute with each other.", "On a state left alone by two anticommuting checks, \\(S_1S_2\\ket\\psi=\\ket\\psi\\) and \\(S_1S_2\\ket\\psi=-S_2S_1\\ket\\psi=-\\ket\\psi\\), so there is no such state."],
-      ["completely-positive-maps", "No device can transpose an unknown quantum state.", "Every outcome probability must be at least 0, but the transpose of one half of a Bell state has the eigenvalue \\(-\\tfrac12\\)."]
+      ["completely-positive-maps", "No device can transpose an unknown quantum state.", "Every outcome probability must be at least 0, but the transpose of one half of a Bell state has the eigenvalue \\(-\\tfrac12\\)."],
+      ["pauli-exclusion-principle", "No two identical fermions share a state.", "Exchanging two fermions in the same state changes nothing, yet must change the sign: \\(\\ket{a,a}=-\\ket{a,a}\\), so the vector is zero."]
     ],
     "papers": [
       ["2612.30208", 0, "No fixed assignment of signs can win every round of the Peres–Mermin game.", "The nine signs multiply to \\(-1\\) by rows and \\(+1\\) by columns. The two-qubit observables commute within each setting and realize both product rules."],
@@ -66,7 +67,8 @@
       ["linear-operators", "No machine copies an unknown state (no-cloning).", "Copying basis states and linearity force a superposition into an entangled pair rather than two copies."],
       ["quantum-teleportation", "Teleportation works for every unknown state.", "Rewriting \\(\\ket\\psi\\ket{\\Phi^+}\\) in the Bell basis is linear in \\(\\alpha\\) and \\(\\beta\\), so one Pauli correction per outcome restores every \\(\\ket\\psi\\) at once."],
       ["superposition", "A superposition's probabilities contain an interference term.", "The amplitude of an outcome is \\(\\alpha A_a+\\beta A_b\\), the same combination of the parts' amplitudes, and squaring it produces the cross term."],
-      ["controlled-not-gate", "A CNOT entangles its target with a control in superposition.", "The gate only permutes basis states; linearity then sends \\((\\alpha\\ket0+\\beta\\ket1)\\ket0\\) to \\(\\alpha\\ket{00}+\\beta\\ket{11}\\), which is not a product when \\(\\alpha\\beta\\ne0\\)."]
+      ["controlled-not-gate", "A CNOT entangles its target with a control in superposition.", "The gate only permutes basis states; linearity then sends \\((\\alpha\\ket0+\\beta\\ket1)\\ket0\\) to \\(\\alpha\\ket{00}+\\beta\\ket{11}\\), which is not a product when \\(\\alpha\\beta\\ne0\\)."],
+      ["controlled-unitaries", "An eigenphase of the target appears on the control (phase kickback).", "The gate multiplies \\(\\ket1\\ket u\\) by \\(e^{i\\phi}\\) and leaves \\(\\ket0\\ket u\\) alone; linearity then gives \\((\\alpha\\ket0+e^{i\\phi}\\beta\\ket1)\\ket u\\)."]
     ],
     "papers": [
       ["2612.30464", 1, "A shared measurement fixes interference between levels seen in different conditional Bell tests.", "Fix the projection of the shared direction \\(b\\) and subtract a multiple of it from \\(x\\) to make a vector orthogonal to \\(u\\). Linearity then fixes the projection of \\(x\\) in both tests."],
@@ -89,7 +91,8 @@
       ["hermitian-operators", "\\(e^{-iAt}=\\cos t\\,I-i\\sin t\\,A\\) when \\(A^2=I\\).", "The eigenvalues are \\(\\pm1\\), so in the eigenbasis the exponential acts as \\(e^{\\mp it}\\) and splits into even and odd parts."],
       ["observables", "Measuring \\(x\\) between two \\(z\\) measurements erases the \\(z\\) value.", "Expanding \\(\\ket{\\uparrow_z}\\) in the \\(x\\) eigenbasis and \\(\\ket{\\uparrow_x}\\) in the \\(z\\) eigenbasis gives \\(1/2\\) at each step."],
       ["state-vectors", "Three tests recover a qubit's Bloch angles.", "Expanding the state in the eigenbases of \\(Z\\), \\(X\\) and \\(Y\\) gives three averages, the Bloch coordinates."],
-      ["tensor-product", "After A is measured, B's state depends on A's outcome.", "Regrouping the joint state in A's measurement basis gives \\((\\ket0\\ket++\\ket1\\ket-)/\\sqrt2\\)."]
+      ["tensor-product", "After A is measured, B's state depends on A's outcome.", "Regrouping the joint state in A's measurement basis gives \\((\\ket0\\ket++\\ket1\\ket-)/\\sqrt2\\)."],
+      ["phase-estimation", "Phase estimation on any state returns each eigenvalue with probability \\(|c_u|^2\\).", "In the eigenbasis of \\(U\\) each part \\(c_u\\ket u\\) is joined to its own phase, and the measurement picks one."]
     ],
     "papers": [
       ["2610.36936", 1, "When the environment's state commutes with its conditional evolution, pure dephasing creates no qubit–environment entanglement: the environment acts as a classical random phase.", "In the shared eigenbasis \\(\\ket n\\) each environment component only adds a phase \\(\\phi_n\\) to the qubit's coherence, so the joint state is a mixture of products and the coherence is multiplied by \\(\\sum_np_ne^{i\\phi_n}\\)."],
@@ -111,7 +114,8 @@
       ["linear-operators", "A balanced Mach–Zehnder sends every photon to one port.", "The two routes to the dark port carry \\(\\tfrac12\\) and \\(\\tfrac12 i^2=-\\tfrac12\\)."],
       ["superposition", "One detector of a balanced interferometer never fires.", "Its two route amplitudes are \\(\\tfrac12\\) and \\(-\\tfrac12\\), so the interference term cancels the rest."],
       ["born-rule", "There is no three-path interference, \\(I_3=0\\) (Sorkin).", "Squaring a sum gives only pairwise cross terms, and in the alternating sum each one appears with opposite signs."],
-      ["beam-splitters", "Two identical photons that enter a balanced beam splitter by opposite sides never leave by different outputs.", "Both transmitted carries \\(\\tfrac12\\) and both reflected \\(\\tfrac12i^2=-\\tfrac12\\), and identical photons make the two routes indistinguishable, so they add to 0."]
+      ["beam-splitters", "Two identical photons that enter a balanced beam splitter by opposite sides never leave by different outputs.", "Both transmitted carries \\(\\tfrac12\\) and both reflected \\(\\tfrac12i^2=-\\tfrac12\\), and identical photons make the two routes indistinguishable, so they add to 0."],
+      ["quantum-fourier-transform", "A state of period 4 on 8 values gives only even results.", "The two terms of \\((\\ket1+\\ket5)/\\sqrt2\\) reach \\(\\ket k\\) with a relative sign \\((-1)^k\\), so they cancel for odd \\(k\\)."]
     ],
     "papers": [
       ["2612.17141", 0, "Sorkin's \\(m\\)-th order interference term is the state's weight in a single sector, which quantum density matrices leave empty for \\(m\\ge3\\).", "In the alternating sum over sets of open paths, Möbius inversion cancels every contribution except the sector in which all the paths of the set are open together."],
@@ -127,7 +131,8 @@
     "uses": [
       ["hermitian-operators", "Every continuous one-parameter family of unitaries is \\(e^{-iHt}\\) for exactly one Hermitian \\(H\\), and a quantity whose generator commutes with the Hamiltonian is conserved.", "\\(e^{-iHt}\\) is unitary for every \\(t\\) and satisfies \\(U(s)U(t)=U(s+t)\\); Stone's theorem gives the converse, so Hermitian operators and continuous symmetries correspond one to one."],
       ["observables", "Momentum is \\(p=-i\\hbar\\,d/dx\\), and \\([x,p]=i\\hbar\\).", "Translations form a unitary family that composes by adding distances, so they are \\(e^{-iap/\\hbar}\\); comparing both sides for a small shift fixes \\(p\\)."],
-      ["hamiltonian", "Energy is conserved in a closed system whose Hamiltonian does not depend on time.", "\\(H\\) generates the evolution \\(e^{-iHt/\\hbar}\\) and commutes with itself, so the probability of every energy stays the same."]
+      ["hamiltonian", "Energy is conserved in a closed system whose Hamiltonian does not depend on time.", "\\(H\\) generates the evolution \\(e^{-iHt/\\hbar}\\) and commutes with itself, so the probability of every energy stays the same."],
+      ["angular-momentum", "Angular momentum obeys \\([J_x,J_y]=i\\hbar J_z\\).", "\\(J_z\\) generates rotations \\(e^{-i\\theta J_z/\\hbar}\\); rotations about different axes do not commute, and comparing the two orders for small angles gives the commutator."]
     ],
     "papers": [
       ["2611.13428", 0, "A Gaussian rotation moves a fermionic Gaussian state by at most \\(\\tfrac12\\|A\\|_F\\) in trace distance, whatever the number of modes.", "The rotation is \\(e^{-iK_A}\\) with a quadratic generator \\(K_A\\), so the Mandelstam–Tamm bound limits the trace distance by \\(\\sqrt{\\mathrm{Var}(K_A)}\\), which the covariance matrix gives in closed form."],

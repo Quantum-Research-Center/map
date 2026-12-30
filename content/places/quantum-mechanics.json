@@ -770,11 +770,12 @@
     "pos": [30283, 43202],
     "summary": "Observables that can be measured together, in either order, without disturbing each other's results. For sharp observables this happens exactly when the operators commute; they then share a basis of eigenvectors, so a complete set of commuting observables labels states uniquely, as \\(n\\), \\(l\\) and \\(m\\) label hydrogen's orbitals without spin. For general measurements compatibility becomes joint measurability, which is weaker than commuting, and its failure is what Bell violations and steering need.",
     "prereqs": ["observables", "commutators"],
+    "page": true,
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 1", "O. Gühne, E. Haapasalo, T. Kraft, J.-P. Pellonpää and R. Uola, Incompatible measurements in quantum information science, Reviews of Modern Physics 95, 011003 (2023)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "quantum-instruments",
@@ -904,11 +905,12 @@
     "pos": [38473, 39968],
     "summary": "The observables \\(J_x, J_y, J_z\\) defined by \\([J_x,J_y]=i\\hbar J_z\\) and its cyclic versions, which generate rotations. The commutation relations alone fix the spectrum: \\(J^2\\) has eigenvalues \\(\\hbar^2j(j+1)\\) with \\(j\\) a whole or half-whole number, and \\(J_z\\) takes the \\(2j+1\\) values \\(m\\hbar\\), \\(m=-j,\\dots,j\\). Orbital angular momentum has whole \\(j\\) only; half-whole values are spin. Rotational symmetry makes angular momentum conserved, which is why atomic orbitals carry the labels \\(l\\) and \\(m\\).",
     "prereqs": ["commutators", "observables"],
+    "page": true,
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 3"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "spin",
@@ -922,11 +924,12 @@
     "summary": "Angular momentum that a particle carries intrinsically, not from moving through space. An electron has spin one-half, so its component along any axis is \\(\\pm\\hbar/2\\), which the Stern–Gerlach experiment showed as two separate beams (Gerlach and Stern 1922; Uhlenbeck and Goudsmit 1925). A spin one-half is the simplest quantum system, described by the Pauli matrices, and the prototype qubit. Spin decides whether a particle is a boson or a fermion, and its magnetic moment makes it controllable by magnetic resonance.",
     "prereqs": ["angular-momentum"],
     "related": ["qubits"],
+    "page": true,
     "sources": ["W. Gerlach and O. Stern, Der experimentelle Nachweis der Richtungsquantelung im Magnetfeld, Zeitschrift für Physik 9, 349 (1922)", "G. E. Uhlenbeck and S. Goudsmit, Ersetzung der Hypothese vom unmechanischen Zwang durch eine Forderung bezüglich des inneren Verhaltens jedes einzelnen Elektrons, Die Naturwissenschaften 13, 953 (1925)", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 3"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "addition-of-angular-momenta",
@@ -991,11 +994,12 @@
     "pos": [40130, 41786],
     "summary": "Particles whose many-particle states are antisymmetric under exchange; they have half-whole spin. Electrons, protons, neutrons and quarks are fermions. Antisymmetry forbids two in the same state, so fermions fill levels one at a time, which gives the periodic table, the Fermi sea of a metal and the degeneracy pressure that holds up white dwarfs and neutron stars (Fermi 1926; Dirac 1926). Many-fermion states are written as Slater determinants or with creation operators that anticommute.",
     "prereqs": ["identical-particles", "spin"],
+    "page": true,
     "sources": ["E. Fermi, Zur Quantelung des idealen einatomigen Gases, Zeitschrift für Physik 36, 902 (1926)", "P. A. M. Dirac, On the theory of quantum mechanics, Proceedings of the Royal Society A 112, 661 (1926)", "J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 7"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "pauli-exclusion-principle",
@@ -1008,11 +1012,12 @@
     "pos": [38620, 41194],
     "summary": "No two identical fermions can occupy the same quantum state (Pauli 1925). It follows from antisymmetry: a state antisymmetric under exchange of two particles that share a single-particle state is zero. It explains the shell structure of atoms and the periodic table, band filling in solids, which separates metals from insulators, and the stability of ordinary matter, which would collapse without it (Dyson and Lenard 1967; Lieb and Thirring 1975).",
     "prereqs": ["fermions"],
+    "page": true,
     "sources": ["W. Pauli, Über den Zusammenhang des Abschlusses der Elektronengruppen im Atom mit der Komplexstruktur der Spektren, Zeitschrift für Physik 31, 765 (1925)", "F. J. Dyson and A. Lenard, Stability of matter I, Journal of Mathematical Physics 8, 423 (1967)", "E. H. Lieb and W. E. Thirring, Bound for the kinetic energy of fermions which proves the stability of matter, Physical Review Letters 35, 687 (1975)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "approximation-methods",
@@ -1177,11 +1182,12 @@
     "pos": [32444, 43600],
     "summary": "Einstein, Podolsky and Rosen argued that for two particles in an entangled state, measuring one's position or its momentum lets one predict the other's with certainty without disturbing it, so both must be elements of reality, which quantum mechanics cannot assign together; they concluded the theory is incomplete (EPR 1935). Bohr replied that the two measurement arrangements exclude each other (Bohr 1935), and Bohm restated the argument with spins (1951). Bell turned the dispute into an experiment by showing that local hidden values of the kind EPR wanted conflict with quantum predictions.",
     "prereqs": ["bipartite-entanglement", "compatible-observables"],
+    "page": true,
     "sources": ["A. Einstein, B. Podolsky and N. Rosen, Can quantum-mechanical description of physical reality be considered complete?, Physical Review 47, 777 (1935)", "N. Bohr, Can quantum-mechanical description of physical reality be considered complete?, Physical Review 48, 696 (1935)", "D. Bohm, Quantum Theory, Prentice-Hall (1951)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-11"
+    "updated": "2026-12-30"
   },
   {
     "id": "bell-inequalities",
@@ -1195,11 +1201,12 @@
     "summary": "Bounds that every theory with local hidden variables must satisfy for correlations between distant measurements; in the CHSH form, \\[|E(a,b)+E(a,b')+E(a',b)-E(a',b')|\\le2\\] (Bell 1964; Clauser, Horne, Shimony and Holt 1969). Entangled states violate them, up to Tsirelson's bound \\(2\\sqrt2\\), so quantum correlations have no local explanation. Experiments from Aspect's (1982) to the loophole-free tests of 2015 (Hensen et al.; Giustina et al.; Shalm et al.) confirm the violation, recognised by the 2022 Nobel prize; violations now certify randomness and keys without trusting the devices.",
     "prereqs": ["epr-paradox", "projective-measurement"],
     "related": ["contextuality"],
+    "page": true,
     "sources": ["J. S. Bell, On the Einstein Podolsky Rosen paradox, Physics 1, 195 (1964)", "J. F. Clauser, M. A. Horne, A. Shimony and R. A. Holt, Proposed experiment to test local hidden-variable theories, Physical Review Letters 23, 880 (1969)", "B. Hensen et al., Loophole-free Bell inequality violation using electron spins separated by 1.3 kilometres, Nature 526, 682 (2015)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-19"
+    "updated": "2026-12-30"
   },
   {
     "id": "contextuality",
