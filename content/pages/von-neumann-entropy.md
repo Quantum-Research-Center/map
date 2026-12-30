@@ -41,14 +41,19 @@ So what the pair adds to the entropy of one half can be negative: for a Bell pai
 A machine sends \(\ket0\) or \(\ket+ = (\ket0 + \ket1)/\sqrt2\), each with probability \(\tfrac12\). The density operator is
 
 \[
-\rho = \begin{pmatrix} \tfrac34 & \tfrac14 \\ \tfrac14 & \tfrac14 \end{pmatrix}, \qquad
-\lambda_\pm = \frac{2 \pm \sqrt2}4 \approx 0.854,\ 0.146 .
+\begin{aligned}
+\rho &= \begin{pmatrix} \tfrac34 & \tfrac14 \\ \tfrac14 & \tfrac14 \end{pmatrix}, \\
+\lambda_\pm &= \frac{2 \pm \sqrt2}4 \approx 0.854,\ 0.146 .
+\end{aligned}
 \]
 
 Its entropy is
 
 \[
-S(\rho) \approx 0.854 \cdot 0.228 + 0.146 \cdot 2.771 \approx 0.601 .
+\begin{aligned}
+S(\rho) &\approx 0.854 \cdot 0.228 + 0.146 \cdot 2.771 \\
+&\approx 0.601 .
+\end{aligned}
 \]
 
 Compare three numbers.

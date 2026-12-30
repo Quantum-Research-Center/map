@@ -25,7 +25,10 @@ Probability zero means the states never pass each other's tests, so one measurem
 Could real weights do? Consider an operation that, done twice, swaps \(\ket0\) and \(\ket1\): half a beam splitter, or half a spin flip. Its matrix \(R\) would satisfy \(R^2 = X\), where \(X\) is the swap. Determinants multiply, so \((\det R)^2 = \det X = -1\), which no real number satisfies. With complex entries it works:
 
 \[
-R = \tfrac12\begin{pmatrix} 1+i & 1-i \\ 1-i & 1+i \end{pmatrix}, \qquad R^2 = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\begin{aligned}
+R &= \tfrac12\begin{pmatrix} 1+i & 1-i \\ 1-i & 1+i \end{pmatrix}, \\
+R^2 &= \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}.
+\end{aligned}
 \]
 
 Every operation that can be done continuously can be done halfway, so continuous reversible dynamics pushes the weights to the complex numbers. The [Larger Systems](/education/foundations/08-larger-systems.html) chapter of Quantum Foundations derives the whole structure, complex numbers included, from physical assumptions of this kind.
@@ -47,7 +50,10 @@ Take \(c_n = 1/n\). Since \(\sum_{n\ge1} 1/n^2 = \pi^2/6\), the vector
 has length one. The particle is in the lowest level with probability \(6/\pi^2 \approx 0.608\), and in one of the first ten with probability about \(0.942\). Cut the sum off after \(N\) terms to get \(\ket{\psi_N}\), a finite superposition. The distance to \(\ket\psi\) is the length of the tail,
 
 \[
-\big\|\ket\psi - \ket{\psi_N}\big\| = \frac{\sqrt6}{\pi}\Big(\sum_{n>N}\frac1{n^2}\Big)^{1/2} \approx \frac{\sqrt6}{\pi}\cdot\frac1{\sqrt N},
+\begin{aligned}
+\big\|\ket\psi - \ket{\psi_N}\big\| &= \frac{\sqrt6}{\pi}\Big(\sum_{n>N}\frac1{n^2}\Big)^{1/2} \\
+&\approx \frac{\sqrt6}{\pi}\cdot\frac1{\sqrt N},
+\end{aligned}
 \]
 
 about \(0.24\) for \(N = 10\), and it shrinks to zero. The truncations approach \(\ket\psi\), which belongs to the space even though no finite superposition equals it.

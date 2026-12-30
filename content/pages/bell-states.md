@@ -15,8 +15,10 @@ It is not a product of a state of the first qubit and a state of the second. A p
 Changing the sign, flipping one of the qubits, or doing both gives three more:
 
 \[
-\ket{\Phi^-} = \frac{\ket{00} - \ket{11}}{\sqrt2}, \qquad
-\ket{\Psi^\pm} = \frac{\ket{01} \pm \ket{10}}{\sqrt2} .
+\begin{aligned}
+\ket{\Phi^-} &= \frac{\ket{00} - \ket{11}}{\sqrt2}, \\
+\ket{\Psi^\pm} &= \frac{\ket{01} \pm \ket{10}}{\sqrt2} .
+\end{aligned}
 \]
 
 The four are orthogonal to each other and have length one. The space of two qubits has four dimensions, so they form a basis of it.
@@ -57,8 +59,10 @@ Four perfectly distinguishable states are reached by touching one qubit, althoug
 Two people, Alice and Bob, share \(\ket{\Phi^+}\). Each picks an angle and measures in the basis
 
 \[
-\ket{a} = \cos a\,\ket0 + \sin a\,\ket1, \qquad
-\ket{a^\perp} = -\sin a\,\ket0 + \cos a\,\ket1 .
+\begin{aligned}
+\ket{a} &= \cos a\,\ket0 + \sin a\,\ket1, \\
+\ket{a^\perp} &= -\sin a\,\ket0 + \cos a\,\ket1 .
+\end{aligned}
 \]
 
 If Alice uses \(a\) and Bob uses \(b\), the amplitude for both to find the first vector is \((\cos a \cos b + \sin a \sin b)/\sqrt2 = \cos(a - b)/\sqrt2\). The amplitude for both to find the second is the same. So their answers agree with probability

@@ -41,19 +41,25 @@ For polynomials this agrees with the algebra, since \(P_iP_j = 0\) for \(i \ne j
 Take the qubit [[density-operator|density operator]]
 
 \[
-\rho = \frac14\begin{pmatrix} 3 & 1 \\ 1 & 1 \end{pmatrix} = \frac12\Big(I + \frac{1}{\sqrt2}A\Big), \qquad A = \frac{X + Z}{\sqrt2} ,
+\begin{aligned}
+\rho &= \frac14\begin{pmatrix} 3 & 1 \\ 1 & 1 \end{pmatrix} = \frac12\Big(I + \frac{1}{\sqrt2}A\Big), \\
+A &= \frac{X + Z}{\sqrt2} ,
+\end{aligned}
 \]
 
 where \(A\) is the spin component of the Hermitian operators page, with eigenvalues \(\pm1\) and projectors \(P_\pm\). Since \(I = P_+ + P_-\) and \(A = P_+ - P_-\),
 
 \[
-\rho = \tfrac12\big(1 + \tfrac{1}{\sqrt2}\big) P_+ + \tfrac12\big(1 - \tfrac{1}{\sqrt2}\big) P_- \approx 0.854\, P_+ + 0.146\, P_- .
+\begin{aligned}
+\rho &= \tfrac12\big(1 + \tfrac{1}{\sqrt2}\big) P_+ + \tfrac12\big(1 - \tfrac{1}{\sqrt2}\big) P_- \\
+&\approx 0.854\, P_+ + 0.146\, P_- .
+\end{aligned}
 \]
 
 This is its spectral decomposition: a mixture of the two eigenstates of \(A\) with weights \(0.854\) and \(0.146\), which sum to one as they must. Now apply functions.
 
 - **Entropy.** The entropy is less than one bit, because the state is partly known:
-  \[-\tr(\rho\log_2\rho) = -0.854\log_2 0.854 - 0.146\log_2 0.146 \approx 0.601 \text{ bits.}\]
+  \[\begin{aligned} -\tr(\rho\log_2\rho) = &-0.854\log_2 0.854 \\ &- 0.146\log_2 0.146 \\ \approx {}&0.601 \text{ bits.} \end{aligned}\]
 - **Distance from the maximally mixed state.** \(\rho - I/2 = \tfrac{1}{2\sqrt2}(P_+ - P_-)\) has eigenvalues \(\pm\tfrac{1}{2\sqrt2} \approx \pm 0.354\), so its trace distance from \(I/2\) is \(\tfrac12(0.354 + 0.354) \approx 0.354\).
 
 Neither number could be computed from the matrix entries directly; both come from the eigenvalues.

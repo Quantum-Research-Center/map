@@ -35,8 +35,10 @@ The two agree only if \(\alpha\beta = 0\). A machine that copies the basis state
 A second proof shows exactly where the line runs. The machine may contain anything else it needs, in a starting state \(\ket m\), and the whole evolves by a [[unitary-operators|unitary]]. If it copies both \(\ket\psi\) and \(\ket\phi\),
 
 \[
-\ket\psi\ket0\ket m \mapsto \ket\psi\ket\psi\ket{m_\psi}, \qquad
-\ket\phi\ket0\ket m \mapsto \ket\phi\ket\phi\ket{m_\phi} .
+\begin{aligned}
+\ket\psi\ket0\ket m &\mapsto \ket\psi\ket\psi\ket{m_\psi}, \\
+\ket\phi\ket0\ket m &\mapsto \ket\phi\ket\phi\ket{m_\phi} .
+\end{aligned}
 \]
 
 A unitary keeps inner products, so

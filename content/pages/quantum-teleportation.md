@@ -7,7 +7,10 @@ Alice holds a qubit in a state \(\ket{\psi} = \alpha\ket{0} + \beta\ket{1}\) tha
 Alice and Bob share \(\ket{\Phi^+} = (\ket{00} + \ket{11})/\sqrt{2}\), Alice holding the first qubit and Bob the second. With Alice's unknown qubit added, the three qubits are in \(\ket{\psi}\ket{\Phi^+}\). Nothing has been done yet, but rewriting Alice's two qubits in the Bell basis gives an exact identity, with Bob's qubit last:
 
 \[
-\ket{\psi}\ket{\Phi^+} = \tfrac{1}{2}\Big[\ket{\Phi^+}\ket{\psi} + \ket{\Phi^-}Z\ket{\psi} + \ket{\Psi^+}X\ket{\psi} + \ket{\Psi^-}XZ\ket{\psi}\Big]
+\begin{aligned}
+\ket{\psi}\ket{\Phi^+} = \tfrac{1}{2}\Big[&\ket{\Phi^+}\ket{\psi} + \ket{\Phi^-}Z\ket{\psi} \\
+{}+{} &\ket{\Psi^+}X\ket{\psi} + \ket{\Psi^-}XZ\ket{\psi}\Big]
+\end{aligned}
 \]
 
 Read term by term, it says that whichever Bell state Alice's two qubits are found in, Bob's qubit already carries \(\ket{\psi}\), up to a Pauli operator that depends only on which Bell state it was. So Alice measures her two qubits in the Bell basis (a controlled-NOT and a Hadamard, then both qubits in the computational basis). Each of the four outcomes has probability \(1/4\), whatever \(\alpha\) and \(\beta\) are. She sends Bob the two bits naming the outcome, and he undoes the Pauli: nothing for \(\ket{\Phi^+}\), \(Z\) for \(\ket{\Phi^-}\), \(X\) for \(\ket{\Psi^+}\), and \(X\) followed by \(Z\) for \(\ket{\Psi^-}\).

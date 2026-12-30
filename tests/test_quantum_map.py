@@ -801,6 +801,35 @@ class PageTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
                          'needs Node and Chrome')
+    def test_displayed_equations_fit_a_phone_screen(self):
+        """Every displayed equation of every written page, set in one page 390 px wide, is no wider than its column."""
+        ids = sorted(p.stem for p in (qmap.DATA / 'pages').glob('*.md'))
+        (r,) = self.browser('--url', f'map/places/{ids[0]}.html', '--size', '390x900', '--eval', """
+          while (!(window.MathJax && MathJax.startup && MathJax.startup.promise)) await new Promise(r => setTimeout(r, 50));
+          await MathJax.startup.promise;
+          const host = document.querySelector('.article-prose'), sets = [];   // the column and the type the pages use
+          const pages = await Promise.all(%s.map(async id => [id, new DOMParser().parseFromString(await (await fetch(id + '.html')).text(), 'text/html')]));
+          host.replaceChildren();
+          for (const [id, doc] of pages) for (const el of doc.querySelectorAll('main p, main li')) {
+            if (!el.textContent.includes('\\\\[') || el.querySelector('p, li')) continue;
+            const copy = document.importNode(el, true);
+            if (el.tagName === 'LI') { const ul = document.createElement('ul'); ul.append(copy); host.append(ul); } else host.append(copy);
+            sets.push([id, copy]);
+          }
+          await MathJax.typesetPromise([host]);
+          const wide = []; let shown = 0;
+          for (const [id, el] of sets) for (const m of el.querySelectorAll('mjx-container[display="true"]')) {
+            shown++;
+            const over = Math.round(m.querySelector('svg').getBoundingClientRect().width - m.clientWidth);
+            if (over > 0) wide.push(`${id}: display ${shown} is ${over} px too wide`);
+          }
+          return {shown, wide};""" % json.dumps(ids))
+        written = sum(len(re.findall(r'\\\[', (qmap.DATA / 'pages' / f'{i}.md').read_text())) for i in ids)
+        self.assertGreaterEqual(r['shown'], written)   # none was skipped
+        self.assertEqual(r['wide'], [])
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')),
+                         'needs Node and Chrome')
     def test_map_renders_in_a_browser_without_errors(self):
         if not (ROOT / 'index.html').is_file():
             self.skipTest('run python3 build.py first, and link this repository into the site checkout')

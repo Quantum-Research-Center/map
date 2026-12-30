@@ -27,7 +27,10 @@ and its adjoint \(a^\dagger\). Multiplying out, with care for the order, gives
 The [[commutators|commutator]] alone now yields all the energies. From \([a, a^\dagger] = 1\) follows \([H, a] = -\hbar\omega\,a\). If \(\ket E\) has energy \(E\), then
 
 \[
-H\,a\ket E = \big(aH - \hbar\omega\,a\big)\ket E = (E - \hbar\omega)\,a\ket E .
+\begin{aligned}
+H\,a\ket E &= \big(aH - \hbar\omega\,a\big)\ket E \\
+&= (E - \hbar\omega)\,a\ket E .
+\end{aligned}
 \]
 
 So \(a\) takes the system down by one step \(\hbar\omega\), and \(a^\dagger\) takes it up by one.
@@ -41,7 +44,10 @@ E_n = \hbar\omega\big(n + \tfrac12\big), \qquad n = 0, 1, 2, \dots
 The levels are equally spaced. With states of length one, the steps are
 
 \[
-a\ket n = \sqrt n\,\ket{n-1}, \qquad a^\dagger\ket n = \sqrt{n+1}\,\ket{n+1} .
+\begin{aligned}
+a\ket n &= \sqrt n\,\ket{n-1}, \\
+a^\dagger\ket n &= \sqrt{n+1}\,\ket{n+1} .
+\end{aligned}
 \]
 
 ## The lowest state is not at rest

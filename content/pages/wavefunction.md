@@ -49,7 +49,10 @@ Its square is a bell curve of standard deviation \(s\), so \(\Delta x = s\), and
 For the momentum, the average is zero, because \(\psi\) is real. The average of \(p^2\) is
 
 \[
-\langle p^2 \rangle = \hbar^2\int |\psi'(x)|^2\,dx = \hbar^2\int \frac{x^2}{4s^4}\,|\psi(x)|^2\,dx = \frac{\hbar^2}{4s^2},
+\begin{aligned}
+\langle p^2 \rangle &= \hbar^2\int |\psi'(x)|^2\,dx \\
+&= \hbar^2\int \frac{x^2}{4s^4}\,|\psi(x)|^2\,dx = \frac{\hbar^2}{4s^2},
+\end{aligned}
 \]
 
 so \(\Delta p = \hbar/2s\) and

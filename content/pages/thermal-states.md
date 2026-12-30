@@ -32,7 +32,10 @@ What counts as cold depends on the system. The gap \(\Delta\) between the lowest
 Of all states with the same average energy, it is the one with the largest [[von-neumann-entropy|entropy]]. It claims to know nothing beyond the energy. The proof is short. Measure entropy with the natural logarithm, and let \(\rho\) be any state. Its [[quantum-relative-entropy|relative entropy]] to \(\gamma\) is never negative, and \(\ln\gamma = -\beta H - \ln Z\), so
 
 \[
-0 \le \operatorname{tr}\rho\,(\ln\rho - \ln\gamma) = -S(\rho) + \beta\operatorname{tr}(\rho H) + \ln Z .
+\begin{aligned}
+0 &\le \operatorname{tr}\rho\,(\ln\rho - \ln\gamma) \\
+&= -S(\rho) + \beta\operatorname{tr}(\rho H) + \ln Z .
+\end{aligned}
 \]
 
 The right side is zero for \(\rho = \gamma\) and only for it. If \(\rho\) has the same average energy as \(\gamma\), the last two terms are the same for both, and what is left says \(S(\rho) \le S(\gamma)\).

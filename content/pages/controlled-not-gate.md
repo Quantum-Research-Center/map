@@ -7,8 +7,10 @@ Gates on single qubits can never make two of them depend on each other. For a co
 The first qubit is the control, the second the target:
 
 \[
-\ket{00} \mapsto \ket{00}, \quad \ket{01} \mapsto \ket{01}, \quad
-\ket{10} \mapsto \ket{11}, \quad \ket{11} \mapsto \ket{10} .
+\begin{aligned}
+\ket{00} &\mapsto \ket{00}, & \ket{01} &\mapsto \ket{01}, \\
+\ket{10} &\mapsto \ket{11}, & \ket{11} &\mapsto \ket{10} .
+\end{aligned}
 \]
 
 In one formula, \(\ket{a, b} \mapsto \ket{a, a \oplus b}\), where \(\oplus\) is addition without carrying. As an operator,

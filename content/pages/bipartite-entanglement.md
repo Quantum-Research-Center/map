@@ -7,7 +7,10 @@ Two dice in two closed boxes each show some number, whether or not anyone looks.
 A pure state of two systems \(A\) and \(B\) is a product if it can be written \(\ket a\ket b\). If not, it is entangled. For two qubits there is a quick test. Write
 
 \[
-\ket\Psi = c_{00}\ket{00} + c_{01}\ket{01} + c_{10}\ket{10} + c_{11}\ket{11} .
+\begin{aligned}
+\ket\Psi = {}&c_{00}\ket{00} + c_{01}\ket{01} \\
+&+ c_{10}\ket{10} + c_{11}\ket{11} .
+\end{aligned}
 \]
 
 A product has \(c_{ij} = a_ib_j\), and then \(c_{00}c_{11} = a_0b_0a_1b_1 = c_{01}c_{10}\). The converse holds too. So the state is a product exactly when
@@ -47,8 +50,10 @@ States that can be written in this way are called separable. Finding out whether
 **A pure state.** Take \(\ket\Psi = (\ket{00} + \ket{01} + \ket{10})/\sqrt3\). The determinant is \(0 - \tfrac13 = -\tfrac13\), so the state is entangled. The state of the first qubit is
 
 \[
-\rho_A = \tfrac13\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \qquad
-\lambda_\pm = \tfrac12 \pm \tfrac{\sqrt5}6 \approx 0.873,\ 0.127 ,
+\begin{aligned}
+\rho_A &= \tfrac13\begin{pmatrix} 2 & 1 \\ 1 & 1 \end{pmatrix}, \\
+\lambda_\pm &= \tfrac12 \pm \tfrac{\sqrt5}6 \approx 0.873,\ 0.127 ,
+\end{aligned}
 \]
 
 and \(E \approx 0.550\). From a large number of copies one can obtain about 55 Bell pairs for every 100.

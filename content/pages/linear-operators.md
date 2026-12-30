@@ -27,7 +27,10 @@ form a matrix whose \(j\)th column lists the components of \(A\ket j\). Acting o
 The order of a product matters. For the bit flip \(X\) and the phase flip \(Z\) of a qubit,
 
 \[
-XZ = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \qquad ZX = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = -XZ ,
+\begin{aligned}
+XZ &= \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}, \\
+ZX &= \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix} = -XZ ,
+\end{aligned}
 \]
 
 so flipping then phasing differs from phasing then flipping by a sign. How far two operators fail to commute is measured by their [[commutators|commutator]], \(AB - BA\), and it is behind the uncertainty relations.
@@ -53,8 +56,10 @@ Taking \(\ket\phi = \ket i\) and \(\ket\psi = \ket j\) shows \((A^\dagger)_{ij} 
 A balanced beam splitter sends a photon on path \(\ket0\) to \((\ket0 + i\ket1)/\sqrt2\) and a photon on path \(\ket1\) to \((i\ket0 + \ket1)/\sqrt2\); the factor \(i\) is the phase picked up on reflection. Those two images are the columns of its matrix:
 
 \[
-B = \frac{1}{\sqrt2}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}, \qquad
-B^\dagger = \frac{1}{\sqrt2}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}.
+\begin{aligned}
+B &= \frac{1}{\sqrt2}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}, \\
+B^\dagger &= \frac{1}{\sqrt2}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}.
+\end{aligned}
 \]
 
 Multiplying, \(B^\dagger B = \tfrac12\begin{pmatrix} 1 + 1 & i - i \\ -i + i & 1 + 1 \end{pmatrix} = I\), so \(B\) is unitary and conserves probability. It is not Hermitian, since \(B^\dagger \ne B\): it is something done to a photon, not a quantity measured on it.
@@ -62,7 +67,10 @@ Multiplying, \(B^\dagger B = \tfrac12\begin{pmatrix} 1 + 1 & i - i \\ -i + i & 1
 Now send the photon through two beam splitters, as in a Mach–Zehnder interferometer:
 
 \[
-B^2 = \frac12\begin{pmatrix} 1 + i^2 & 2i \\ 2i & i^2 + 1 \end{pmatrix} = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}, \qquad B^2\ket0 = i\ket1 .
+\begin{aligned}
+B^2 &= \frac12\begin{pmatrix} 1 + i^2 & 2i \\ 2i & i^2 + 1 \end{pmatrix} = \begin{pmatrix} 0 & i \\ i & 0 \end{pmatrix}, \\
+B^2\ket0 &= i\ket1 .
+\end{aligned}
 \]
 
 A photon that enters on path \(\ket0\) always leaves on path \(\ket1\). The two routes to \(\ket0\) carry amplitudes \(\tfrac12\) and \(\tfrac12 i^2 = -\tfrac12\), and they cancel; the detector on that port never fires. Up to the phase \(i\), \(B\) is a square root of the swap \(X\), the operation that the [[hilbert-space|Hilbert space]] page showed needs complex numbers.

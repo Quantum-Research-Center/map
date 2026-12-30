@@ -5,9 +5,11 @@ A classical bit allows one change: flip it. A [[qubits|qubit]] has a second prop
 ## The three gates
 
 \[
+\begin{gathered}
 X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
-Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \\
 Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} .
+\end{gathered}
 \]
 
 - **The bit flip** \(X\) exchanges \(\ket0\) and \(\ket1\).
@@ -47,7 +49,10 @@ where \(x\), \(y\) and \(z\) are the averages of the three measurements. Three a
 **Gates.** Every unitary on one qubit is, up to a phase, a rotation about some axis \((n_x, n_y, n_z)\) of length one:
 
 \[
-e^{-i\theta(n_xX + n_yY + n_zZ)/2} = \cos\tfrac\theta2\,I - i\sin\tfrac\theta2\,(n_xX + n_yY + n_zZ) .
+\begin{aligned}
+&e^{-i\theta(n_xX + n_yY + n_zZ)/2} \\
+&\ = \cos\tfrac\theta2\,I - i\sin\tfrac\theta2\,(n_xX + n_yY + n_zZ) .
+\end{aligned}
 \]
 
 **Errors.** Whatever goes wrong with one qubit is a combination of \(I\), \(X\), \(Y\) and \(Z\). A code that can correct the three Pauli errors can therefore correct every error on that qubit. This turns a continuous range of possible faults into a list of three.

@@ -29,8 +29,8 @@ Starting from \(\ket0\), there are two routes to each final outcome, through \(\
 
 \[
 \begin{aligned}
-\text{amplitude to } \ket0 &= \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} + \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} = 1, \\
-\text{amplitude to } \ket1 &= \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} + \tfrac{1}{\sqrt2}\cdot\big({-\tfrac{1}{\sqrt2}}\big) = 0 .
+\text{to } \ket0: &\quad \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} + \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} = 1, \\
+\text{to } \ket1: &\quad \tfrac{1}{\sqrt2}\cdot\tfrac{1}{\sqrt2} + \tfrac{1}{\sqrt2}\cdot\big({-\tfrac{1}{\sqrt2}}\big) = 0 .
 \end{aligned}
 \]
 
@@ -39,8 +39,10 @@ The qubit returns to \(\ket0\) with certainty. Two fair coin flips in a row woul
 The same count scales. Apply a Hadamard to each of \(n\) qubits, twice. One layer takes \(\ket x\) to \(\ket y\) with amplitude \((-1)^{x\cdot y}/2^{n/2}\), where \(x\cdot y\) counts the positions in which both bit strings have a 1. From \(\ket{0\cdots0}\), every intermediate \(\ket x\) is a route, and the amplitude to reach \(\ket y\) is
 
 \[
-\sum_{x} \frac{1}{2^{n/2}}\cdot\frac{(-1)^{x\cdot y}}{2^{n/2}} = \frac{1}{2^n}\sum_{x}(-1)^{x\cdot y} =
-\begin{cases} 1 & y = 0\cdots0, \\ 0 & \text{otherwise}. \end{cases}
+\begin{aligned}
+\sum_{x} \frac{1}{2^{n/2}}\cdot\frac{(-1)^{x\cdot y}}{2^{n/2}} &= \frac{1}{2^n}\sum_{x}(-1)^{x\cdot y} \\
+&= \begin{cases} 1 & y = 0\cdots0, \\ 0 & \text{otherwise}. \end{cases}
+\end{aligned}
 \]
 
 For \(y \ne 0\cdots0\), half of the \(2^n\) routes carry \(+1\) and half \(-1\), and they cancel exactly. An algorithm such as [[deutschjozsa-algorithm|Deutsch–Jozsa]] places an oracle between the two layers, which flips the signs of some routes; whether the cancellation survives then reveals a global property of the oracle in a single query.

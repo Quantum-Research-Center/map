@@ -7,7 +7,10 @@ Suppose someone hands us a qubit prepared in a definite way and asks what we can
 A qubit's vector \(\alpha\ket0 + \beta\ket1\) has two complex numbers, four real ones. Normalisation, \(|\alpha|^2 + |\beta|^2 = 1\), removes one. An overall phase \(e^{i\gamma}\) multiplies every inner product by the same unit complex number and so changes no probability; removing it leaves two. Every pure qubit state can therefore be written
 
 \[
-\ket\psi = \cos\tfrac\theta2\,\ket0 + e^{i\varphi}\sin\tfrac\theta2\,\ket1, \qquad 0 \le \theta \le \pi,\ 0 \le \varphi < 2\pi ,
+\begin{gathered}
+\ket\psi = \cos\tfrac\theta2\,\ket0 + e^{i\varphi}\sin\tfrac\theta2\,\ket1, \\
+0 \le \theta \le \pi,\quad 0 \le \varphi < 2\pi ,
+\end{gathered}
 \]
 
 and \(\theta\) and \(\varphi\) are the latitude and longitude of a point on the [[bloch-sphere|Bloch sphere]]. The same count in \(d\) dimensions gives \(2d - 2\) real parameters, and for \(n\) qubits, with \(d = 2^n\), \(2^{n+1} - 2\). The record grows exponentially with the size of the system, which is why classical computers struggle to store it.

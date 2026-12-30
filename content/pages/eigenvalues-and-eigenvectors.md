@@ -13,7 +13,11 @@ Such a \(\ket v\) is an eigenvector of \(A\), and the number \(\lambda\) is its 
 Suppose \(A\) has a basis of eigenvectors \(\ket{v_1}, \dots, \ket{v_n}\) with eigenvalues \(\lambda_1, \dots, \lambda_n\). Write any state in that basis, \(\ket\psi = \sum_k c_k\ket{v_k}\). Then, by [[linear-operators|linearity]],
 
 \[
-A\ket\psi = \sum_k \lambda_k c_k\ket{v_k}, \qquad A^m\ket\psi = \sum_k \lambda_k^m c_k\ket{v_k}, \qquad f(A)\ket\psi = \sum_k f(\lambda_k)\, c_k\ket{v_k} .
+\begin{aligned}
+A\ket\psi &= \sum_k \lambda_k c_k\ket{v_k}, \\
+A^m\ket\psi &= \sum_k \lambda_k^m c_k\ket{v_k}, \\
+f(A)\ket\psi &= \sum_k f(\lambda_k)\, c_k\ket{v_k} .
+\end{aligned}
 \]
 
 Applying the operator, or any power or function of it, acts on each coefficient separately. In this basis the matrix of \(A\) is diagonal, with the eigenvalues down the diagonal; finding the eigenvectors is called diagonalising \(A\).
@@ -53,7 +57,10 @@ H = \begin{pmatrix} E_0 & -\Delta \\ -\Delta & E_0 \end{pmatrix} .
 The trace is \(2E_0\) and the determinant \(E_0^2 - \Delta^2\), so the characteristic equation \(\lambda^2 - 2E_0\lambda + E_0^2 - \Delta^2 = 0\) gives \(\lambda = E_0 \mp \Delta\). Putting each back in, the eigenvectors are
 
 \[
-\ket{+} = \tfrac{1}{\sqrt2}(\ket L + \ket R), \qquad \ket{-} = \tfrac{1}{\sqrt2}(\ket L - \ket R),
+\begin{aligned}
+\ket{+} &= \tfrac{1}{\sqrt2}(\ket L + \ket R), \\
+\ket{-} &= \tfrac{1}{\sqrt2}(\ket L - \ket R),
+\end{aligned}
 \]
 
 with energies \(E_0 - \Delta\) and \(E_0 + \Delta\).
@@ -63,7 +70,10 @@ The stationary states are spread over both wells, and tunnelling splits their en
 Now start the particle on the left. In the eigenbasis \(\ket L = (\ket+ + \ket-)/\sqrt2\), and each part turns its own phase:
 
 \[
-\ket{\psi(t)} = \tfrac{1}{\sqrt2}\Big(e^{-i(E_0 - \Delta)t/\hbar}\ket+ + e^{-i(E_0 + \Delta)t/\hbar}\ket-\Big).
+\begin{aligned}
+\ket{\psi(t)} = \tfrac{1}{\sqrt2}\Big(&e^{-i(E_0 - \Delta)t/\hbar}\ket+ \\
+&+ e^{-i(E_0 + \Delta)t/\hbar}\ket-\Big).
+\end{aligned}
 \]
 
 The amplitude to be found on the right is \(\braket{R}{\psi(t)} = \tfrac12 e^{-iE_0 t/\hbar}\big(e^{i\Delta t/\hbar} - e^{-i\Delta t/\hbar}\big)\), so

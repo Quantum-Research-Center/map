@@ -60,8 +60,10 @@ Let \(\ket\pm = (\ket0 \pm \ket1)/\sqrt2\) and \(\ket\psi = \tfrac35\ket0 + \tfr
 The numbers are
 
 \[
-\braket+\psi = \tfrac1{\sqrt2}\big(\tfrac35 + \tfrac45\big) = \tfrac7{5\sqrt2}, \qquad
-\braket-\psi = -\tfrac1{5\sqrt2} ,
+\begin{aligned}
+\braket+\psi &= \tfrac1{\sqrt2}\big(\tfrac35 + \tfrac45\big) = \tfrac7{5\sqrt2}, \\
+\braket-\psi &= -\tfrac1{5\sqrt2} ,
+\end{aligned}
 \]
 
 with squares \(\tfrac{49}{50}\) and \(\tfrac1{50}\), which add to 1.
@@ -69,7 +71,10 @@ with squares \(\tfrac{49}{50}\) and \(\tfrac1{50}\), which add to 1.
 Next, the operator \(H = \ketbra+0 + \ketbra-1\). It can be read without any matrix: it sends \(\ket0\) to \(\ket+\) and \(\ket1\) to \(\ket-\). It is unitary, because
 
 \[
-H^\dagger H = \big(\ketbra0+ + \ketbra1-\big)\big(\ketbra+0 + \ketbra-1\big) = \ketbra00 + \ketbra11 = I .
+\begin{aligned}
+H^\dagger H &= \big(\ketbra0+ + \ketbra1-\big)\big(\ketbra+0 + \ketbra-1\big) \\
+&= \ketbra00 + \ketbra11 = I .
+\end{aligned}
 \]
 
 Four products appear, and two vanish because \(\braket+- = 0\). Writing out \(\ket\pm\) gives the matrix of the Hadamard gate,

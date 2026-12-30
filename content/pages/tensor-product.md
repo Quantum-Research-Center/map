@@ -3,7 +3,10 @@
 We know how to describe one qubit: a vector in a two-dimensional space. Now take two qubits, A and B. What is the state space of the pair? The first guess is to list both states, a vector for A and a vector for B, which would need \(2 + 2\) complex numbers. Count instead what can be measured. Measuring both qubits gives one of four joint outcomes, 00, 01, 10 and 11, and these are perfectly distinguishable. A space with four perfectly distinguishable states has dimension four, and the superposition principle allows any combination of them:
 
 \[
-\ket\psi = c_{00}\ket{00} + c_{01}\ket{01} + c_{10}\ket{10} + c_{11}\ket{11} .
+\begin{aligned}
+\ket\psi = {}&c_{00}\ket{00} + c_{01}\ket{01} \\
+&+ c_{10}\ket{10} + c_{11}\ket{11} .
+\end{aligned}
 \]
 
 The joint space is built from pairs of outcomes, so its dimension is the product of the parts' dimensions, not their sum. That construction is the tensor product, written \(\mathcal H_A \otimes \mathcal H_B\).

@@ -27,7 +27,10 @@ Gleason (1957) proved a far stronger statement. Assign a probability to every pr
 The rule can also be tested for its form, not only for its numbers. Take a screen behind three slits, and at one point on it let \(a\), \(b\), \(c\) be the amplitudes contributed through each slit. With only slit A open, the probability is \(P_A = |a|^2\); with A and B open, \(P_{AB} = |a + b|^2\); and so on. Sorkin (1994) noticed that a square of a sum has only pairwise cross terms, so the alternating combination
 
 \[
-I_3 = P_{ABC} - P_{AB} - P_{AC} - P_{BC} + P_A + P_B + P_C
+\begin{aligned}
+I_3 = P_{ABC} &- P_{AB} - P_{AC} - P_{BC} \\
+&+ P_A + P_B + P_C
+\end{aligned}
 \]
 
 must vanish for any amplitudes. Take \(a = b = 1\) and \(c = -1\), in units where these are the amplitudes at that point:

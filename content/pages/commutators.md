@@ -71,9 +71,11 @@ An observable that commutes with \(H\) keeps its average, and in fact the probab
 Take a qubit and the three matrices
 
 \[
+\begin{gathered}
 X = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}, \quad
-Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \quad
+Y = \begin{pmatrix} 0 & -i \\ i & 0 \end{pmatrix}, \\
 Z = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} .
+\end{gathered}
 \]
 
 Multiplying out gives \(XY = iZ\) and \(YX = -iZ\), so \([X, Y] = 2iZ\). In the same way \([Y, Z] = 2iX\) and \([Z, X] = 2iY\). No two of them commute, and no two share an eigenvector.

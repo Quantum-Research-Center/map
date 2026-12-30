@@ -1048,3 +1048,7 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Five new uses of proof moves: Pauli exclusion principle, quantum Fourier transform, angular momentum, phase estimation, controlled unitaries.
 - No place added or moved.
 - Next: pages for the topics each path offers next (BB84, nonlocal games, logical qubits, BCS theory, Josephson effect).
+
+## 2026-12-30 — Equations that fit a phone
+- 57 displayed equations on the older written pages were wider than a phone screen and had to be scrolled sideways. Each now breaks at an equals sign or between statements; the mathematics is unchanged.
+- A new test sets every displayed equation of every written page in a 390 px page and fails if one is too wide.

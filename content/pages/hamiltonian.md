@@ -71,8 +71,10 @@ H = \varepsilon\begin{pmatrix} 3 & 4 \\ 4 & -3 \end{pmatrix} .
 The diagonal holds the average energies of \(\ket0\) and \(\ket1\); the off-diagonal 4 lets one turn into the other. The trace is 0 and the determinant is \(-25\varepsilon^2\), so the energies are \(\pm5\varepsilon\), with eigenvectors
 
 \[
-\ket{E_+} = \frac{2\ket0 + \ket1}{\sqrt5}, \qquad
-\ket{E_-} = \frac{\ket0 - 2\ket1}{\sqrt5} .
+\begin{aligned}
+\ket{E_+} &= \frac{2\ket0 + \ket1}{\sqrt5}, \\
+\ket{E_-} &= \frac{\ket0 - 2\ket1}{\sqrt5} .
+\end{aligned}
 \]
 
 Start in \(\ket0 = (2\ket{E_+} + \ket{E_-})/\sqrt5\). An energy measurement gives \(5\varepsilon\) with probability \(\tfrac45\) and \(-5\varepsilon\) with probability \(\tfrac15\). The average is \(3\varepsilon\), the first diagonal entry, although \(3\varepsilon\) itself is never the result.

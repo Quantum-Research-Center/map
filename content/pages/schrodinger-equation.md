@@ -29,7 +29,10 @@ The probabilities add to 1 at every time if they do at one. Without the \(i\) th
 If \(H\) does not depend on time, first find its eigenvectors, \(H\ket{E_n} = E_n\ket{E_n}\). For each of them the equation is one about a number, with the solution \(e^{-iE_nt/\hbar}\). Linearity then gives every other solution:
 
 \[
-\ket{\psi(t)} = \sum_n c_n\, e^{-iE_nt/\hbar}\ket{E_n}, \qquad c_n = \braket{E_n}{\psi(0)} .
+\begin{aligned}
+\ket{\psi(t)} &= \sum_n c_n\, e^{-iE_nt/\hbar}\ket{E_n}, \\
+c_n &= \braket{E_n}{\psi(0)} .
+\end{aligned}
 \]
 
 So there are three steps: expand the initial state in the energy basis, turn each phase, and add up again. The eigenvalue problem \(H\ket E = E\ket E\) is often called the time-independent Schrödinger equation. It holds only for the [[stationary-states|stationary states]], while the equation above holds for all.
@@ -53,8 +56,10 @@ This is the form Schrödinger published in 1926, with the hydrogen atom as its f
 A particle is confined between walls at \(x = 0\) and \(x = L\). Between them \(V = 0\), and \(\psi\) must vanish at the walls. The energy eigenfunctions are the waves that fit,
 
 \[
-\phi_n(x) = \sqrt{\tfrac2L}\,\sin\frac{n\pi x}{L}, \qquad
-E_n = n^2 E_1, \quad E_1 = \frac{\pi^2\hbar^2}{2mL^2} .
+\begin{aligned}
+\phi_n(x) &= \sqrt{\tfrac2L}\,\sin\frac{n\pi x}{L}, \\
+E_n &= n^2 E_1, \quad E_1 = \frac{\pi^2\hbar^2}{2mL^2} .
+\end{aligned}
 \]
 
 Start in the equal superposition of the lowest two, \(\psi(x, 0) = (\phi_1 + \phi_2)/\sqrt2\). Turning the phases gives

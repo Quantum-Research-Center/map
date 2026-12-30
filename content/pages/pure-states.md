@@ -33,7 +33,10 @@ The third says why the pure states are the building blocks. All states together 
 Adding vectors gives another pure state. Averaging projectors gives a mixed one. The two are easily confused, because in one basis they can look the same:
 
 \[
-\ket+ = \frac{\ket0 + \ket1}{\sqrt2} \quad\text{and}\quad \rho = \tfrac12\ketbra00 + \tfrac12\ketbra11
+\begin{gathered}
+\ket+ = \tfrac{1}{\sqrt2}(\ket0 + \ket1) \\
+\text{and}\quad \rho = \tfrac12\ketbra00 + \tfrac12\ketbra11
+\end{gathered}
 \]
 
 both give 0 and 1 with equal probability. The basis \(\ket\pm\) separates them. The first always gives \(+\), the second only half the time.
@@ -49,8 +52,10 @@ Two qubits are in the pure state
 What is the state of the first one? A measurement of the second in the basis \(\ket0, \ket1\) would leave the first in \(\ket0\) with probability \(\cos^2\theta\) and in \(\ket1\) with probability \(\sin^2\theta\). Nothing done to the second qubit can be noticed at the first, so this mixture already describes it:
 
 \[
-\rho_1 = \begin{pmatrix} \cos^2\theta & 0 \\ 0 & \sin^2\theta \end{pmatrix}, \qquad
-\operatorname{tr}\rho_1^2 = 1 - \tfrac12\sin^2 2\theta .
+\begin{aligned}
+\rho_1 &= \begin{pmatrix} \cos^2\theta & 0 \\ 0 & \sin^2\theta \end{pmatrix}, \\
+\operatorname{tr}\rho_1^2 &= 1 - \tfrac12\sin^2 2\theta .
+\end{aligned}
 \]
 
 - At \(\theta = 0\) the purity is 1. The state is \(\ket{00}\), a product, and each qubit has a pure state of its own.

@@ -55,8 +55,10 @@ It is the [[reduced-density-operator|reduced density operator]], obtained from \
 Return to the machine that makes \(\ket0\) or \(\ket+\) with probability \(\tfrac12\) each:
 
 \[
-\rho = \tfrac12\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + \tfrac12\begin{pmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & \tfrac12 \end{pmatrix}
-= \begin{pmatrix} \tfrac34 & \tfrac14 \\ \tfrac14 & \tfrac14 \end{pmatrix} .
+\begin{aligned}
+\rho &= \tfrac12\begin{pmatrix} 1 & 0 \\ 0 & 0 \end{pmatrix} + \tfrac12\begin{pmatrix} \tfrac12 & \tfrac12 \\ \tfrac12 & \tfrac12 \end{pmatrix} \\
+&= \begin{pmatrix} \tfrac34 & \tfrac14 \\ \tfrac14 & \tfrac14 \end{pmatrix} .
+\end{aligned}
 \]
 
 The trace is 1. Outcome 0 has probability \(\tfrac34\), which is right: half the time it is certain, and half the time it is a fair coin. Also \(\operatorname{tr}\rho^2 = \tfrac9{16} + \tfrac1{16} + \tfrac1{16} + \tfrac1{16} = \tfrac34\), so the state is mixed.

@@ -53,24 +53,35 @@ which is \(I\) to first order exactly when \(H = H^\dagger\). Behind every gradu
 Take
 
 \[
-U = \frac{1}{\sqrt2}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}, \qquad
-U^\dagger = \frac{1}{\sqrt2}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix} .
+\begin{aligned}
+U &= \frac{1}{\sqrt2}\begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}, \\
+U^\dagger &= \frac{1}{\sqrt2}\begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix} .
+\end{aligned}
 \]
 
 Its columns have length one, and their inner product is \(\tfrac12(1\cdot i + (-i)\cdot 1) = 0\), so it is unitary. Apply it to two orthogonal states:
 
 \[
-\tfrac15(3\ket0 + 4\ket1) \mapsto \tfrac{1}{5\sqrt2}\big((3+4i)\ket0 + (4+3i)\ket1\big),
+\begin{aligned}
+&\tfrac15(3\ket0 + 4\ket1) \\
+&\quad \mapsto \tfrac{1}{5\sqrt2}\big((3+4i)\ket0 + (4+3i)\ket1\big),
+\end{aligned}
 \]
 
 \[
-\tfrac15(4\ket0 - 3\ket1) \mapsto \tfrac{1}{5\sqrt2}\big((4-3i)\ket0 + (-3+4i)\ket1\big) .
+\begin{aligned}
+&\tfrac15(4\ket0 - 3\ket1) \\
+&\quad \mapsto \tfrac{1}{5\sqrt2}\big((4-3i)\ket0 + (-3+4i)\ket1\big) .
+\end{aligned}
 \]
 
 The probabilities of the first state were \(9/25\) and \(16/25\); they are now \(1/2\) and \(1/2\), and still add to one. The two images are still orthogonal, since their inner product is
 
 \[
-\tfrac1{50}\big((3-4i)(4-3i) + (4-3i)(-3+4i)\big) = \tfrac1{50}(-25i + 25i) = 0 .
+\begin{aligned}
+&\tfrac1{50}\big((3-4i)(4-3i) + (4-3i)(-3+4i)\big) \\
+&\quad = \tfrac1{50}(-25i + 25i) = 0 .
+\end{aligned}
 \]
 
 The eigenvectors of \(U\) are \((\ket0 \pm \ket1)/\sqrt2\), with eigenvalues \((1 \pm i)/\sqrt2 = e^{\pm i\pi/4}\), both of modulus one. So \(U = e^{i\pi X/4}\), where \(X\) swaps \(\ket0\) and \(\ket1\): a gradual change stopped halfway. Going on for as long again gives \(U^2 = iX\), the full swap up to a phase.

@@ -26,7 +26,10 @@ The basis is only a tool: any other orthonormal basis of the same subspace gives
 The converse holds too. If an operator satisfies both, it is the projector onto its range: \(P\ket\psi\) is unchanged by \(P\), and for every \(\ket\phi\)
 
 \[
-\braket{P\phi}{\psi - P\psi} = \bra\phi P(I - P) \ket\psi = \bra\phi (P - P^2) \ket\psi = 0,
+\begin{aligned}
+\braket{P\phi}{\psi - P\psi} &= \bra\phi P(I - P) \ket\psi \\
+&= \bra\phi (P - P^2) \ket\psi = 0,
+\end{aligned}
 \]
 
 so what is left over is orthogonal to the range.
@@ -62,8 +65,10 @@ Two different questions can be asked in either order with the same result only i
 Take a system with three levels \(\ket1, \ket2, \ket3\) in the state \(\ket\psi = \tfrac13(2\ket1 + 2\ket2 + \ket3)\), of length one because \(4 + 4 + 1 = 9\). Let \(P\) project onto the plane spanned by \(\ket1\) and \((\ket2 + \ket3)/\sqrt2\):
 
 \[
-P = \begin{pmatrix} 1 & 0 & 0 \\ 0 & \tfrac12 & \tfrac12 \\ 0 & \tfrac12 & \tfrac12 \end{pmatrix}, \qquad
-P\ket\psi = \tfrac13\big(2\ket1 + \tfrac32\ket2 + \tfrac32\ket3\big) .
+\begin{aligned}
+P &= \begin{pmatrix} 1 & 0 & 0 \\ 0 & \tfrac12 & \tfrac12 \\ 0 & \tfrac12 & \tfrac12 \end{pmatrix}, \\
+P\ket\psi &= \tfrac13\big(2\ket1 + \tfrac32\ket2 + \tfrac32\ket3\big) .
+\end{aligned}
 \]
 
 The probability of yes is \(\tfrac19\big(4 + \tfrac94 + \tfrac94\big) = \tfrac{17}{18}\), and the state after a yes is \((4\ket1 + 3\ket2 + 3\ket3)/\sqrt{34}\).

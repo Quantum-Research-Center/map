@@ -23,7 +23,10 @@ Why the bar over \(\phi_i\)? Without it, the vector \((1, i)\) would have \(1^2 
 Pick an orthonormal basis \(\ket1, \dots, \ket n\): vectors of length one, each orthogonal to the others. The components of a state in that basis are inner products, \(\psi_i = \braket{i}{\psi}\), so
 
 \[
-\ket\psi = \sum_i \braket{i}{\psi}\,\ket i, \qquad \sum_i |\braket{i}{\psi}|^2 = \braket{\psi}{\psi} = 1 .
+\begin{aligned}
+\ket\psi &= \sum_i \braket{i}{\psi}\,\ket i, \\
+\sum_i |\braket{i}{\psi}|^2 &= \braket{\psi}{\psi} = 1 .
+\end{aligned}
 \]
 
 The second identity, Pythagoras in \(n\) complex dimensions, is why the probabilities of a measurement's outcomes add up to one. The components \(\braket{i}{\psi}\) are the [[probability-amplitudes|probability amplitudes]] of the outcomes.
@@ -55,8 +58,10 @@ The same number shows up in the lab. Two photons meeting at a balanced beam spli
 Take \(\ket\psi = \tfrac15(3\ket0 + 4i\ket1)\), of length one because \(9/25 + 16/25 = 1\). Test it in the basis \(\ket{\pm i} = (\ket0 \pm i\ket1)/\sqrt2\). Conjugating the test vector turns its \(i\) into \(-i\):
 
 \[
-\braket{+i}{\psi} = \frac{1}{5\sqrt2}\big(3 + (-i)(4i)\big) = \frac{7}{5\sqrt2}, \qquad
-\braket{-i}{\psi} = \frac{1}{5\sqrt2}\big(3 + (i)(4i)\big) = -\frac{1}{5\sqrt2} .
+\begin{aligned}
+\braket{+i}{\psi} &= \frac{1}{5\sqrt2}\big(3 + (-i)(4i)\big) = \frac{7}{5\sqrt2}, \\
+\braket{-i}{\psi} &= \frac{1}{5\sqrt2}\big(3 + (i)(4i)\big) = -\frac{1}{5\sqrt2} .
+\end{aligned}
 \]
 
 The probabilities are \(49/50\) and \(1/50\), which add to one. Forget the conjugation and the two answers swap: the state would seem almost certain to be found in \(\ket{-i}\), the wrong way round.

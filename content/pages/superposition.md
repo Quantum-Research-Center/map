@@ -13,7 +13,10 @@ for orthogonal \(\ket a\) and \(\ket b\). A superposition is one state with its 
 Each path from preparation to outcome \(k\) contributes an amplitude, a complex number: \(A_a\) through arm \(a\), \(A_b\) through arm \(b\). For the superposition, the amplitude of outcome \(k\) is \(\alpha A_a + \beta A_b\), and its probability is
 
 \[
-|\alpha A_a + \beta A_b|^2 = |\alpha A_a|^2 + |\beta A_b|^2 + 2\,\mathrm{Re}\big(\overline{\alpha A_a}\,\beta A_b\big).
+\begin{aligned}
+|\alpha A_a + \beta A_b|^2 = {}&|\alpha A_a|^2 + |\beta A_b|^2 \\
+&+ 2\,\mathrm{Re}\big(\overline{\alpha A_a}\,\beta A_b\big).
+\end{aligned}
 \]
 
 The first two terms are what a photon taking one arm or the other would give. The third, the interference term, can be positive or negative, and it depends on the relative phase of the two contributions. When it is negative enough, as at the silent detector, a possibility that has two routes is less likely than either route alone. This is the rule that [[probability-amplitudes|probability amplitudes]] formalise: amplitudes of indistinguishable alternatives add before squaring.
@@ -23,7 +26,10 @@ The first two terms are what a photon taking one arm or the other would give. Th
 Suppose each arm leaves a trace, a slightly disturbed mirror or a photon scattered into the room, so that the state becomes \(\alpha\ket a\ket{m_a} + \beta\ket b\ket{m_b}\), where \(\ket{m_a}\) and \(\ket{m_b}\) are states of the environment. The probability of outcome \(k\) is now the squared length of \(\alpha A_a\ket{m_a} + \beta A_b\ket{m_b}\):
 
 \[
-|\alpha A_a|^2 + |\beta A_b|^2 + 2\,\mathrm{Re}\big(\overline{\alpha A_a}\,\beta A_b\,\braket{m_a}{m_b}\big).
+\begin{aligned}
+&|\alpha A_a|^2 + |\beta A_b|^2 \\
+&\quad + 2\,\mathrm{Re}\big(\overline{\alpha A_a}\,\beta A_b\,\braket{m_a}{m_b}\big).
+\end{aligned}
 \]
 
 The interference term is multiplied by the overlap of the two traces. Identical traces leave interference untouched. Orthogonal traces, from which the arm could in principle be read, remove it completely, whether or not anyone reads them. In between, interference is partial. This is [[complementarity|complementarity]] made quantitative, and when the traces are spread through an uncontrolled environment it is [[decoherence|decoherence]].
@@ -33,7 +39,10 @@ The interference term is multiplied by the overlap of the two traces. Identical 
 In the interferometer, let the first beam splitter send the photon into arm \(a\) with amplitude \(1/\sqrt2\) and arm \(b\) with amplitude \(i/\sqrt2\), and let arm \(b\) be longer by a phase \(\varphi\). With the beam splitter matrix from the [[linear-operators|linear operators]] page, the two routes to detector 0 have amplitudes \(\tfrac12\) and \(-\tfrac12 e^{i\varphi}\), and the two routes to detector 1 have \(\tfrac i2\) and \(\tfrac i2 e^{i\varphi}\). Including a trace overlap \(c = \braket{m_a}{m_b}\), taken real,
 
 \[
-P_0 = \tfrac12\big(1 - c\cos\varphi\big), \qquad P_1 = \tfrac12\big(1 + c\cos\varphi\big).
+\begin{aligned}
+P_0 &= \tfrac12\big(1 - c\cos\varphi\big), \\
+P_1 &= \tfrac12\big(1 + c\cos\varphi\big).
+\end{aligned}
 \]
 
 - With no trace (\(c = 1\)) and balanced arms (\(\varphi = 0\)), \(P_0 = 0\): the silent detector.

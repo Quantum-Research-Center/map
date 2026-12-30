@@ -58,8 +58,10 @@ H = -J Z_1 Z_2 - Jg\,(X_1 + X_2) .
 Use the four [[bell-states|Bell states]]. The term \(Z_1Z_2\) is \(+1\) on \(\ket{\Phi^\pm}\) and \(-1\) on \(\ket{\Psi^\pm}\). The term \(X_1 + X_2\) turns \(\ket{\Phi^+}\) into \(2\ket{\Psi^+}\) and back, and sends the other two to zero. So \(\ket{\Phi^-}\) and \(\ket{\Psi^-}\) have energies \(-J\) and \(+J\), and on the other two
 
 \[
-H = J\begin{pmatrix} -1 & -2g \\ -2g & 1 \end{pmatrix}, \qquad
-E_\pm = \pm J\sqrt{1 + 4g^2} .
+\begin{aligned}
+H &= J\begin{pmatrix} -1 & -2g \\ -2g & 1 \end{pmatrix}, \\
+E_\pm &= \pm J\sqrt{1 + 4g^2} .
+\end{aligned}
 \]
 
 The ground state energy is \(-J\sqrt{1 + 4g^2}\), and the next state is \(\ket{\Phi^-}\) at \(-J\). Their distance is

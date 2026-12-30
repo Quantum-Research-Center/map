@@ -45,15 +45,19 @@ If \(H\) changes very slowly and its levels stay apart, there is a simple answer
 Take a qubit and two Hamiltonians, \(\tfrac12\hbar\omega X\) and \(\tfrac12\hbar\omega Z\). Switch on the first for a time \(t = \pi/2\omega\) and then the second for the same time. Since \(X^2 = Z^2 = I\), each exponential is short:
 
 \[
-A = e^{-i\pi X/4} = \frac{I - iX}{\sqrt2}, \qquad
-B = e^{-i\pi Z/4} = \frac{I - iZ}{\sqrt2} .
+\begin{aligned}
+A &= e^{-i\pi X/4} = \frac{I - iX}{\sqrt2}, \\
+B &= e^{-i\pi Z/4} = \frac{I - iZ}{\sqrt2} .
+\end{aligned}
 \]
 
 Start in \(\ket0\). First \(X\), then \(Z\):
 
 \[
-A\ket0 = \frac{\ket0 - i\ket1}{\sqrt2}, \qquad
-BA\ket0 = \frac{e^{-i\pi/4}}{\sqrt2}\big(\ket0 + \ket1\big) .
+\begin{aligned}
+A\ket0 &= \frac{\ket0 - i\ket1}{\sqrt2}, \\
+BA\ket0 &= \frac{e^{-i\pi/4}}{\sqrt2}\big(\ket0 + \ket1\big) .
+\end{aligned}
 \]
 
 This is \(\ket+\), up to a phase. Now in the other order. \(B\) gives \(\ket0\) only a phase, so

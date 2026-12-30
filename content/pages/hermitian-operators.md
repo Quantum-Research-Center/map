@@ -7,7 +7,10 @@ A Stern–Gerlach magnet measures an atom's spin along its axis and gives one of
 Suppose the measurement's outcomes are perfectly distinguishable, so that the states giving outcome \(a_k\) span a subspace, and different outcomes give orthogonal subspaces. Let \(P_k\) be the [[projectors|projector]] onto the \(k\)th one. A state \(\ket\psi\) gives outcome \(a_k\) with probability \(p_k = \bra\psi P_k \ket\psi\), and the average outcome is
 
 \[
-\sum_k a_k\,p_k = \bra\psi \Big(\sum_k a_k P_k\Big) \ket\psi = \bra\psi A \ket\psi, \qquad A = \sum_k a_k P_k .
+\begin{aligned}
+\sum_k a_k\,p_k &= \bra\psi \Big(\sum_k a_k P_k\Big) \ket\psi \\
+&= \bra\psi A \ket\psi, \qquad A = \sum_k a_k P_k .
+\end{aligned}
 \]
 
 So the operator \(A\) carries the average directly, and it carries more: \(A^2 = \sum_k a_k^2 P_k\) gives the average of the squared outcome, hence the spread. Because each \(a_k\) is real and each \(P_k = P_k^\dagger\), the adjoint of \(A\) is \(\sum_k \overline{a_k} P_k^\dagger = A\). A measurement with real outcomes and orthogonal outcome states always produces a Hermitian operator.
@@ -32,7 +35,10 @@ Hermitian operators have a second role. For Hermitian \(H\), the operator \(U(t)
 Take the spin component halfway between the \(x\) and \(z\) axes, \(A = (X + Z)/\sqrt2\):
 
 \[
-A = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \qquad A^\dagger = A, \qquad A^2 = I .
+\begin{gathered}
+A = \frac{1}{\sqrt2}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}, \\
+A^\dagger = A, \qquad A^2 = I .
+\end{gathered}
 \]
 
 From \(A^2 = I\) the eigenvalues square to one, so they are \(\pm1\). The eigenvector for \(+1\) is \(\cos\tfrac\pi8\ket0 + \sin\tfrac\pi8\ket1\), a spin pointing along the axis at \(45^\circ\) between \(z\) and \(x\).

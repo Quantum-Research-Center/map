@@ -65,7 +65,10 @@ The code has a weakness. \(Z_1\) commutes with both checks and is not a product 
 To catch both kinds, more checks are needed. The smallest code that corrects any error on one qubit uses five qubits and the four checks
 
 \[
-XZZXI, \quad IXZZX, \quad XIXZZ, \quad ZXIXZ .
+\begin{aligned}
+&XZZXI, \quad IXZZX, \\
+&XIXZZ, \quad ZXIXZ .
+\end{aligned}
 \]
 
 One qubit can suffer \(X\), \(Y\) or \(Z\) in five places, 15 errors, and with "no error" that makes 16 cases. Four checks have \(2^4 = 16\) syndromes. Each case gets one of its own, with none left over.
