@@ -37,14 +37,14 @@ Z = 1 &- 3g + \tfrac{105}{2}g^2 \\
 
 For \(g = 0.01\) the exact value is 0.97405.
 
-- One term: 0.9700.
-- Two terms: 0.9753.
-- Three terms: 0.9735.
-- Six terms: 0.9743.
+- With one correction: 0.9700.
+- With two: 0.9753.
+- With three: 0.9735.
+- With six: 0.9743.
 
 Each way of joining the points in pairs is a [[feynman-diagrams|Feynman diagram]]. The rest of the method consists of this, with points in space and time instead of numbers.
 
-Going on does not help for ever. The terms shrink up to about the seventh and then grow. After twelve the sum is at 0.9757, worse than after three. The number of diagrams increases faster than the powers of \(g\) decrease. In real field theories this seems to be the same: the series is excellent at the beginning and does not converge. What it misses, such as [[instantons|instantons]], must be found in other ways.
+Going on does not help for ever. The corrections shrink up to about the seventh and then grow. After twelve the sum is at 0.9757, worse than after three. The number of diagrams increases faster than the powers of \(g\) decrease. In real field theories this seems to be the same: the series is excellent at the beginning and does not converge. What it misses, such as [[instantons|instantons]], must be found in other ways.
 
 ## Turning time into a fourth direction
 
