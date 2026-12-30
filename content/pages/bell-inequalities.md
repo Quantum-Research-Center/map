@@ -17,7 +17,10 @@ A(B + B') + A'(B - B') .
 If \(B\) and \(B'\) are equal, the second bracket is zero and the first is \(\pm2\). If they are opposite, it is the other way round. In every round the expression is \(+2\) or \(-2\), so its average lies between them. Writing \(E\) for the average of a product,
 
 \[
-|E(a,b) + E(a,b') + E(a',b) - E(a',b')| \le 2 .
+\begin{aligned}
+|E(a,b) &+ E(a,b') \\
+&+ E(a',b) - E(a',b')| \le 2 .
+\end{aligned}
 \]
 
 This form is due to Clauser, Horne, Shimony and Holt (1969). Nothing in it refers to quantum mechanics. Each of the four averages can be measured in rounds of its own, provided that the choices are made independently of what the particles carry.

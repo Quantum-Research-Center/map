@@ -29,7 +29,10 @@ The orbitals of [[hydrogen-atom|hydrogen]] are named in this way. The energy giv
 Take two qubits and the observables \(Z \otimes Z\) and \(X \otimes X\). The first asks whether two bits are equal, the second asks the same in the basis \(\ket\pm\). On each single qubit \(X\) and \(Z\) anticommute, \(XZ = -ZX\). For the pair the sign appears twice:
 
 \[
-(X \otimes X)(Z \otimes Z) = (-1)^2\,(Z \otimes Z)(X \otimes X) .
+\begin{aligned}
+&(X \otimes X)(Z \otimes Z) \\
+&\quad = (-1)^2\,(Z \otimes Z)(X \otimes X) .
+\end{aligned}
 \]
 
 So they are compatible, although their parts are not. Each has the values \(+1\) and \(-1\), each on a space of dimension two. Together they name four states:

@@ -1198,7 +1198,7 @@
     "parent": "foundations-and-interpretations",
     "minzoom": 4,
     "pos": [32382, 45193],
-    "summary": "Bounds that every theory with local hidden variables must satisfy for correlations between distant measurements; in the CHSH form, \\[|E(a,b)+E(a,b')+E(a',b)-E(a',b')|\\le2\\] (Bell 1964; Clauser, Horne, Shimony and Holt 1969). Entangled states violate them, up to Tsirelson's bound \\(2\\sqrt2\\), so quantum correlations have no local explanation. Experiments from Aspect's (1982) to the loophole-free tests of 2015 (Hensen et al.; Giustina et al.; Shalm et al.) confirm the violation, recognised by the 2022 Nobel prize; violations now certify randomness and keys without trusting the devices.",
+    "summary": "Bounds that every theory with local hidden variables must satisfy for correlations between distant measurements; in the CHSH form, \\[\\begin{aligned}|E(a,b)&+E(a,b')\\\\&+E(a',b)-E(a',b')|\\le2\\end{aligned}\\] (Bell 1964; Clauser, Horne, Shimony and Holt 1969). Entangled states violate them, up to Tsirelson's bound \\(2\\sqrt2\\), so quantum correlations have no local explanation. Experiments from Aspect's (1982) to the loophole-free tests of 2015 (Hensen et al.; Giustina et al.; Shalm et al.) confirm the violation, recognised by the 2022 Nobel prize; violations now certify randomness and keys without trusting the devices.",
     "prereqs": ["epr-paradox", "projective-measurement"],
     "related": ["contextuality"],
     "page": true,

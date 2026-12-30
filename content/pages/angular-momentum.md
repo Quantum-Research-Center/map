@@ -33,7 +33,10 @@ J^2 = \hbar^2\,j(j+1) .
 The same argument at the bottom gives \(m = -j\). From \(-j\) to \(j\) one climbs in whole steps, so \(2j\) must be a whole number:
 
 \[
-j = 0,\ \tfrac12,\ 1,\ \tfrac32,\ 2,\ \dots \qquad m = -j,\ -j+1,\ \dots,\ j .
+\begin{aligned}
+j &= 0,\ \tfrac12,\ 1,\ \tfrac32,\ 2,\ \dots \\
+m &= -j,\ -j+1,\ \dots,\ j .
+\end{aligned}
 \]
 
 There are \(2j + 1\) values of \(m\). No equation of motion was used and no particular system. This holds for atoms, nuclei and molecules alike.
@@ -57,7 +60,10 @@ J_x = \frac{\hbar}{\sqrt2}\begin{pmatrix} 0 & 1 & 0 \\ 1 & 0 & 1 \\ 0 & 1 & 0 \e
 in the order \(m = 1, 0, -1\). Its eigenvalues are \(\hbar, 0, -\hbar\), the same as for \(J_z\), as they must be, since no direction is special. The eigenvectors are
 
 \[
-\tfrac12(1, \sqrt2, 1), \quad \tfrac{1}{\sqrt2}(1, 0, -1), \quad \tfrac12(1, -\sqrt2, 1) .
+\begin{gathered}
+\tfrac12(1, \sqrt2, 1), \quad \tfrac{1}{\sqrt2}(1, 0, -1), \\
+\tfrac12(1, -\sqrt2, 1) .
+\end{gathered}
 \]
 
 The state \(m = 1\) is \((1, 0, 0)\). The squares of the first entries give the probabilities \(\tfrac14, \tfrac12, \tfrac14\). The average along \(x\) is zero, as for a top pointing along \(z\). But the single results are not zero, and half of them are as large as they can be.

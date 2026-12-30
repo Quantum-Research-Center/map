@@ -21,7 +21,10 @@ Let the two have opposite momenta, \(\mathbf k\) and \(-\mathbf k\), and opposit
 where \(\xi_{\mathbf k}\) is the energy of an electron above the Fermi energy, and \(E_b\) the energy gained by binding. Near the Fermi energy there are \(N_0\) states for each unit of energy and each spin direction. The sum becomes an integral over the shell:
 
 \[
-1 = N_0V\int_0^{\hbar\omega_D}\!\frac{d\xi}{2\xi + E_b} = \frac{N_0V}{2}\,\ln\frac{2\hbar\omega_D + E_b}{E_b} .
+\begin{aligned}
+1 &= N_0V\int_0^{\hbar\omega_D}\!\frac{d\xi}{2\xi + E_b} \\
+&= \frac{N_0V}{2}\,\ln\frac{2\hbar\omega_D + E_b}{E_b} .
+\end{aligned}
 \]
 
 For a weak attraction the solution is
@@ -39,7 +42,10 @@ So the filled sea, whose electrons take no part in the attraction, makes the pai
 Take \(N_0V = 0.3\), a typical value, and vibrations with \(\hbar\omega_D/k_B = 400\) K. Then
 
 \[
-e^{-2/0.3} \approx 0.0013, \qquad E_b/k_B \approx 800\ \mathrm K \times 0.0013 \approx 1\ \mathrm K .
+\begin{aligned}
+e^{-2/0.3} &\approx 0.0013, \\
+E_b/k_B &\approx 800\ \mathrm K \times 0.0013 \approx 1\ \mathrm K .
+\end{aligned}
 \]
 
 The vibrations have energies of hundreds of kelvin, the binding one of about 1 K. This explains why superconductivity in simple metals appears only at a few kelvin. The result is also very sensitive. With \(N_0V = 0.2\) the exponential is \(e^{-10}\), and the binding energy falls to 0.04 K.

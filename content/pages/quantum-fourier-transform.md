@@ -51,7 +51,10 @@ Take \(n = 3\), so \(N = 8\), and a state that repeats with period 4:
 Measuring it at once gives 1 or 5. That reveals little, because the starting point, here 1, is unknown and different in each run. Transform first. The amplitude of \(\ket k\) is
 
 \[
-\frac1{\sqrt{16}}\left(e^{2\pi i k/8} + e^{2\pi i\,5k/8}\right) = \frac{e^{2\pi i k/8}}{4}\left(1 + (-1)^k\right) ,
+\begin{aligned}
+&\frac1{\sqrt{16}}\left(e^{2\pi i k/8} + e^{2\pi i\,5k/8}\right) \\
+&\quad = \frac{e^{2\pi i k/8}}{4}\left(1 + (-1)^k\right) ,
+\end{aligned}
 \]
 
 since \(e^{2\pi i\,4k/8} = (-1)^k\). For odd \(k\) the two contributions cancel. For \(k = 0, 2, 4, 6\) they add up, and each has probability \(\left(\tfrac24\right)^2 = \tfrac14\).
