@@ -1,0 +1,15 @@
+{
+  "cadence": {"P": 3, "E": 5, "Q": 7, "R": 14, "L": 10, "F": 21, "C": 30, "T": 30, "D": 30},
+  "runs": [
+    {"date": "2026-12-11", "track": "T", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-12", "track": "D", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-25", "track": "L", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-29", "track": "C", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-30", "track": "E", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-30", "track": "F", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-30", "track": "R", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-30", "track": "P", "reviewed": [], "defects": [], "slips": []},
+    {"date": "2026-12-31", "track": "F", "reviewed": ["bohr-model", "supersymmetry", "clifford-group", "oblivious-transfer", "quantum-ldpc-codes", "quantum-monte-carlo", "topological-insulators", "quantum-masking"], "defects": [{"id": "supersymmetry", "kind": "fact", "what": "said string theory needs the symmetry; versions without it exist"}, {"id": "quantum-monte-carlo", "kind": "fact", "what": "called every Hamiltonian free of the sign problem stoquastic; the class is narrower"}, {"id": "topological-insulators", "kind": "fact", "what": "said only closing the gap removes the edge states; breaking time-reversal symmetry does too"}], "slips": ["the first cadence asked for more than one track a day; daily.py check now refuses that", "the source checker flagged six correct citations; it now goes by volume, page and year"], "measures": {"places": 1484, "pages": 89, "path_cover": 87.3, "near": 37, "open_subfields": 37, "loose_pages": 31, "crowded": 1, "defect_rate": 3.8}}
+  ],
+  "changes": []
+}

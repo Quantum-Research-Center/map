@@ -24,6 +24,8 @@ and `/map/#topic-id` links from the older topic map still open the same topic.
 | `build.py` | the builder: `place`, `check`, `report`, `find`, `suggest-links`, …, and with no command the whole map and `qrc.json` |
 | `map.js`, `map.css`, `template.html.in`, `place.css` | the map page and the place pages |
 | `frame.py`, `site_navigation.py`, `site_logo.py`, `asset_versions.py` | the site's frame round the place pages (see below) |
+| `scripts/daily.py`, `content/daily.json` | the daily brief, and the record of reviews, defects and changes to the procedure |
+| `scripts/check_sources.py` | looks up the works a place cites |
 | `tests/` | `python3 -m unittest discover -s tests` (the browser tests need Node and Chrome) |
 
 ## How this repository joins the site

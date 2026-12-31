@@ -1068,3 +1068,14 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Two new uses of proof moves: Heisenberg picture, creation and annihilation operators.
 - No place added or moved.
 - Next by the same count: Deutsch–Jozsa algorithm, measurement problem, Feynman diagrams, electronic structure, rotating-wave approximation, semiclassical gravity, entanglement entropy.
+
+## 2026-12-31 — Track F: a daily procedure that improves itself
+- `content/quantummap-daily.md` reworked. Each session now starts from a computed brief (`scripts/daily.py`), reads eight places drawn by the date, does one track, records what it found, and may change one rule of the procedure, on trial, judged by a measure named beforehand (§B12, §B13). §B0 is fixed: only the site owner changes it, and a test holds its fingerprint.
+- Why: the weekly quality review (track Q) had been in the procedure since the start and this log has no run of it. The review is now part of every session.
+- `content/daily.json` is the ledger. The dates of earlier runs were taken from this log. The learning paths it counts are the ones the map lights, which a test compares in the browser.
+- `scripts/check_sources.py` looks up a place's cited works in Crossref and arXiv.
+- Changed: a push now needs the owner's word (§B0). Before, the procedure ended with one.
+- Reviewed 8: 3 defects, all of kind fact, fixed: Supersymmetry, Quantum Monte Carlo, Topological insulators. Each was a sweeping word (needs, are called, cannot) with an exception. 20 of 21 citations matched; the other is a book.
+- Procedure: no change on trial. One session is too little evidence.
+- For the owner: 48 summaries mention a paper "this site reviewed" or "reported on this site". Should news like this stay in definitions, where it ages, or only in the list of papers?
+- Next: track Q. Read one full learning path, then look through the topic summaries for *only*, *needs*, *cannot*, *always* and *is called*, the fault found three times today. The path to Topological insulators never explains time-reversal symmetry, which has no place of its own: a candidate for track E.

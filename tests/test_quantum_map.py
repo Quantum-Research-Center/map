@@ -1313,6 +1313,66 @@ class OnionTests(unittest.TestCase):
             self.assertTrue(qmap.resurveyed(data, data))
 
 
+class DailyTests(unittest.TestCase):
+    """The daily ledger (scripts/daily.py) and the rules by which the procedure changes itself (§B13)."""
+    @classmethod
+    def setUpClass(cls):
+        spec = importlib.util.spec_from_file_location('daily', ROOT / 'scripts' / 'daily.py')
+        cls.daily = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(cls.daily)
+        cls.text = cls.daily.PROCEDURE.read_text()
+
+    def trial(self, **changes):
+        return {'id': 'x', 'opened': '2027-01-04', 'change': 'a', 'because': 'b', 'measure': 'path_cover', 'baseline': 1,
+                'expect': 'rise', 'due': '2027-01-18', 'verdict': None, **changes}
+
+    def problems(self, text=None, **changes):
+        ledger = {'cadence': dict.fromkeys(self.daily.TRACKS, 9), 'runs': [], 'changes': [], **changes}
+        return self.daily.errors(ledger, text or self.text, {'a', 'b'})
+
+    def test_the_committed_ledger_and_procedure_keep_the_rules(self):
+        self.assertEqual(self.daily.errors(self.daily.load(), self.text, qmap.load().places), [])
+
+    def test_the_fixed_part_and_the_length_are_guarded(self):
+        self.assertEqual(self.problems(), [])
+        self.assertIn('fixed part', self.problems(self.text.replace('Truth first', 'Speed first'))[0])
+        self.assertIn('fixed part', self.problems(self.text.replace('<!-- fixed -->', ''))[0])
+        self.assertIn('cut or merge', self.problems(self.text + 'x' * self.daily.PROCEDURE_MAX)[0])
+
+    def test_a_change_needs_a_measure_a_baseline_and_a_date(self):
+        self.assertEqual(self.problems(changes=[self.trial(), self.trial(opened='2027-01-05', measure='defects:fact')]), [])
+        for bad in ({'measure': 'beauty'}, {'expect': ''}, {'due': '2027-01-05'}, {'verdict': 'kept'}, {'verdict': 'fine', 'result': 'r'}):
+            with self.subTest(bad):
+                self.assertEqual(len(self.problems(changes=[self.trial(**bad)])), 1)
+        self.assertEqual(len(self.problems(changes=[self.trial(), self.trial()])), 1)   # two in one day
+        self.assertEqual(len(self.problems(changes=[self.trial(opened=f'2027-01-0{d}') for d in range(4, 8)])), 1)
+
+    def test_the_cadence_fits_in_the_days_and_defects_belong_to_places_read(self):
+        self.assertIn('more than one track a day', self.problems(cadence=dict.fromkeys(self.daily.TRACKS, 8))[0])
+        run = {'date': '2027-01-04', 'track': 'P', 'reviewed': ['a'], 'defects': [{'id': 'b', 'kind': 'taste', 'what': '-'}]}
+        self.assertEqual(len(self.problems(runs=[run])), 2)
+
+    def test_the_sample_is_drawn_by_the_date_and_the_unread_come_first(self):
+        m, day = qmap.load(), self.daily.day('2027-01-04')
+        first = self.daily.sample(m, {'runs': []}, day)
+        self.assertEqual(first, self.daily.sample(m, {'runs': []}, day))
+        self.assertEqual(len(set(first)), 8)
+        read = {'runs': [{'date': '2027-01-04', 'reviewed': first, 'defects': []}]}
+        self.assertFalse(set(first) & set(self.daily.sample(m, read, self.daily.day('2027-01-05'))))
+
+    @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')), 'needs node and Chrome')
+    def test_the_learning_paths_counted_are_the_ones_the_map_lights(self):
+        if not (ROOT / 'index.html').is_file():
+            self.skipTest('run python3 build.py first')
+        mine = self.daily.paths(qmap.load())
+        ids = sorted(mine)[::25]
+        run = Browser.run('--url', 'map/index.html', '--size', '1300x900', '--eval',
+                          f'const o = {{}}; for (const i of {json.dumps(ids)}) {{await quantumMap.select(i); o[i] = quantumMap.trail().steps}} return o')
+        self.assertIn('eval: ', run.stdout + run.stderr)
+        theirs = json.loads((run.stdout + run.stderr).split('eval: ', 1)[1].split('\n')[0])
+        self.assertEqual({i: list(mine[i]) for i in ids}, theirs)
+
+
 class CommittedDataTests(unittest.TestCase):
     def test_committed_map_data_is_valid(self):
         m = qmap.load()
