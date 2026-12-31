@@ -45,6 +45,8 @@ export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=remote.origin.pushurl GIT_CONFIG_VALU
 beside=$(cd "$HERE/../quantumresearchcenter" && pwd) || fail "no checkout of the site beside this one"
 for f in styles.css navigation.js diagrams.js figure-panels.js icons fonts assets; do ln -sfn "$beside/$f" "$SITE/$f"; done
 ln -sfn "$WORK" "$SITE/map"
+# The other parts, where scripts/manifests.py looks for them: their checkouts can be ahead of the live site.
+for part in education news research software; do [ -d "$HERE/../$part" ] && ln -sfn "$(realpath "$HERE/../$part")" "$HOME_DIR/$part"; done
 cd "$WORK" || fail "no checkout"
 [ "$(git branch --show-current)" = daily ] || fail "the daily checkout is not on its branch"
 if [ -n "$(git status --porcelain)" ]; then   # an interrupted session: keep what it left, out of the way
@@ -52,7 +54,12 @@ if [ -n "$(git status --porcelain)" ]; then   # an interrupted session: keep wha
 fi
 git fetch -q origin || say "GitHub not reached; working from what is here"
 for b in main origin/main; do
-    git merge -q --no-edit "$b" || { git merge --abort; fail "$b and the daily branch conflict; join them by hand"; }
+    git merge -q --no-edit "$b" && continue
+    # content/components holds copies that manifests.py writes afresh, so a conflict there takes the other side's copy.
+    copies=$(git diff --name-only --diff-filter=U -- content/components)
+    [ -n "$copies" ] && [ "$copies" = "$(git diff --name-only --diff-filter=U)" ] && git checkout -q --theirs -- $copies \
+        && git add -- $copies && git commit -q --no-edit && say "Took $b's copy of $copies" && continue
+    git merge --abort; fail "$b and the daily branch conflict; join them by hand"
 done
 start=$(git rev-parse HEAD)
 
@@ -65,7 +72,7 @@ fi
 say "Session starts at $(git rev-parse --short HEAD)"
 ask "$LIMIT" "Do today's session of the quantum map. Read content/quantummap-daily.md in full and follow it from §B1 to the end, then stop.
 This is the unattended daily run: nobody can answer questions, so where the owner's word is needed, write it in the log under 'For the owner' and go on with something else.
-You are in a checkout of its own, on the branch daily, already joined with main and origin/main: skip 'git pull' in §B1, stay on this branch, and change nothing outside this directory. Do not push.
+You are in a checkout of its own, on the branch daily, already joined with main and origin/main: skip 'git pull' in §B1, stay on this branch, and change nothing outside this directory (the other repositories beside it are linked for reading only). Do not push.
 Commit your work here, with the message ending in the line 'Co-Authored-By: Claude <noreply@anthropic.com>'. End with a summary of at most five lines for the owner." || fail "the session ended early; its commits, if any, are on the branch daily"
 
 # The runner's own gate, whatever the session reported.

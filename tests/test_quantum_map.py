@@ -638,8 +638,8 @@ class ArgumentTests(unittest.TestCase):
             (out / 'places').mkdir()
             qmap.build_place_pages(m, out)
             text = (out / 'places' / f'{pid}.html').read_text()
-        self.assertIn(f'href="../../news/papers/{paper}/index.html"', text)
-        # The paper's own page shows the move too: the news repository builds it from the published moves.json,
+        self.assertIn(f'href="../../{m.papers[paper]["page"]}"', text)
+        # The paper's own page shows the move too: the research repository builds it from the published moves.json,
         # which carries the method number each paper uses (tested there).
         published = next(x for x in qmap.move_index(m) if x['id'] == a['id'])
         self.assertIn([paper, m.papers[paper]['title'], conclusion, step, k], published['papers'])

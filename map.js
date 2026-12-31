@@ -1536,7 +1536,7 @@
           el('strong', {}, highlightButton('move', id, name)), el('p', {textContent: step}),
           el('p', {className: 'meta'}, 'Also in ', ...others.flatMap(([o], i) => i ? [', ', placeButton(o)] : [placeButton(o)])),
           ...(papers.length ? [el('p', {className: 'meta'}, 'In papers: ', ...papers.flatMap(([id, title], i) => {
-            const link = el('a', {href: at(`../news/papers/${id}/index.html`), textContent: title});
+            const link = el('a', {href: at(`../research/papers/${id}/index.html`), textContent: title});
             return i ? ['; ', link] : [link];
           }))] : [])))));
       nodes.push(proved);
