@@ -331,9 +331,9 @@ def load(data=DATA):
 
 
 def paper_index(root=ROOT):
-    """Approved papers by arXiv id, with the title and technique names that an argument's paper use cites, from the
-    news repository's manifest (scripts/components.py)."""
-    return {p['id']: {'title': p['title'], 'methods': p.get('methods', [])}
+    """Approved papers by arXiv id, with the title and technique names that an argument's paper use cites and the site
+    path of its page, from the manifest of the repository that publishes them, research (scripts/manifests.py)."""
+    return {p['id']: {'title': p['title'], 'methods': p.get('methods', []), 'page': f'{m["mount"]}/{p["href"]}'}
             for m in component_manifests(root) for p in m['pages'] if p['kind'] == 'paper' and p.get('id')}
 
 
@@ -2121,7 +2121,7 @@ def argument_errors(m):
             if paper in cited:
                 errors.append(f'{where} paper {paper} is cited twice')
             cited.add(paper)
-            parents |= {m.places[x].get('parent') for x in walk.get(f'news/papers/{paper}/index.html', [])
+            parents |= {m.places[x].get('parent') for x in walk.get(m.papers.get(paper, {}).get('page'), [])
                         if x in m.places}
             said(paper, conclusion, step)
         if len(seen) < 2:
@@ -2150,7 +2150,7 @@ def move_index(m):
     ([place id, conclusion, step]) then papers ([paper id, title, conclusion, step, method number])."""
     return [{'id': a['id'], 'name': a['name'], 'move': a['move'], 'instance': a['instance'], 'yields': a['yields'],
              'uses': [u for u in a.get('uses', []) if u[0] in m.places and 'pos' in m.places[u[0]]],
-             # [paper id, title, conclusion, step, method number]; the news pages place a move at the paper's method.
+             # [paper id, title, conclusion, step, method number]; the paper's page places a move at the paper's method.
              'papers': [[q, m.papers[q]['title'], c, st, k] for q, k, c, st in a.get('papers', []) if q in m.papers]}
             for a in m.arguments]
 
@@ -2703,7 +2703,7 @@ def build_place_pages(m, out, items=None):
                 '<ul class="place-list">' +
                 ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a> '
                         f'<span>{html.escape(c, quote=False)}</span></li>' for o, c in others) +
-                ''.join(f'<li><a href="{up}news/papers/{html.escape(q)}/index.html">{html.escape(title)}</a> '
+                ''.join(f'<li><a href="{up}{html.escape(m.papers[q]["page"])}">{html.escape(title)}</a> '
                         f'<span>Paper · {html.escape(c, quote=False)}</span></li>' for q, title, c in cites) + '</ul>'
                 for aid, name, _, step, others, cites in uses)
             return '<h2>Proved the same way</h2>' + blocks
