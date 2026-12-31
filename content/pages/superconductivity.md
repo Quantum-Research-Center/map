@@ -60,7 +60,7 @@ Superconductivity ends above \(T_c\), and also in a strong magnetic field or wit
 
 ## What is not understood
 
-In 1986 Bednorz and Müller found superconductivity in a copper oxide, at a temperature higher than in any material known before. Related compounds reach about 135 K at normal pressure, well above the boiling point of liquid nitrogen at 77 K. Their electrons are paired too, but vibrations alone do not seem to explain it, and there is no accepted theory. Compounds rich in hydrogen come closer to room temperature, about 250 K, but only at pressures of more than a million atmospheres, and in them the vibrations do seem to be the cause. Claims of superconductivity at room temperature and normal pressure have not been confirmed.
+In 1986 Bednorz and Müller found superconductivity in a copper oxide, at a temperature higher than in any material known before. Related compounds reach about 135 K at normal pressure, and [a 2026 preprint](https://arxiv.org/abs/2603.12437) reports 151 K in one that was squeezed and then released. Both are well above the boiling point of liquid nitrogen at 77 K. Their electrons are paired too, but vibrations alone do not seem to explain it, and there is no accepted theory. Compounds rich in hydrogen come closer to room temperature, about 250 K, but only at pressures of more than a million atmospheres, and in them the vibrations do seem to be the cause. Claims of superconductivity at room temperature and normal pressure have not been confirmed.
 
 ## Where it leads
 

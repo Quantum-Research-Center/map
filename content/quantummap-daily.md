@@ -125,7 +125,7 @@ Summaries follow the site's voice (AGENTS.md: clarity, precision, no filler):
 - No "X is a topic in Y", "this concept", "various", "etc.", or hype ("revolutionary", "powerful").
 - Use the same term for the same thing everywhere; check how neighbouring places phrase it.
 - Math goes in `\(...\)` and only when it is clearer than words. Names stay plain text.
-- **Be accurate before you are complete.** If you are unsure of a claim, check a source or leave it out. Before writing *only*, *needs*, *cannot*, *always* or *is called*, look for the exception: all three faults found in the first review (2026-12-31) were such a word with one.
+- **Be accurate before you are complete.** If you are unsure of a claim, check a source or leave it out. Before writing *only*, *needs*, *cannot*, *always* or *is called*, look for the exception; it is the fault found most often. Before committing, read what `python3 scripts/daily.py sweep` lists (such sentences in the places changed today) and reword each one you cannot defend.
 
 Example:
 - Weak: "Quantum teleportation is an important protocol in quantum information."

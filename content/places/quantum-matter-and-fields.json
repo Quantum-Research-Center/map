@@ -58,14 +58,14 @@
     "parent": "many-body-physics",
     "minzoom": 3,
     "pos": [45849, 38430],
-    "summary": "Operators \\(a^\\dagger\\) and \\(a\\) that add or remove one particle, or one quantum of an oscillator, from a mode: \\(a^\\dagger\\ket n=\\sqrt{n+1}\\ket{n+1}\\) and \\(a\\ket n=\\sqrt n\\ket{n-1}\\). For bosons they satisfy \\([a,a^\\dagger]=1\\), for fermions \\(\\{c,c^\\dagger\\}=1\\), which forbids two fermions in one mode. Dirac (1927) introduced them to quantise the electromagnetic field, and every Hamiltonian of second quantization, from the harmonic oscillator to the Hubbard model, is written with them.",
+    "summary": "Operators \\(a^\\dagger\\) and \\(a\\) that add or remove one particle, or one quantum of an oscillator, from a mode: \\(a^\\dagger\\ket n=\\sqrt{n+1}\\ket{n+1}\\) and \\(a\\ket n=\\sqrt n\\ket{n-1}\\). For bosons they satisfy \\([a,a^\\dagger]=1\\), for fermions \\(\\{c,c^\\dagger\\}=1\\) and \\((c^\\dagger)^2=0\\), so one mode never holds two fermions. Dirac (1927) introduced them to quantise the electromagnetic field, and every Hamiltonian of second quantization, from the harmonic oscillator to the Hubbard model, is written with them.",
     "prereqs": ["fock-space", "quantum-harmonic-oscillator"],
     "page": true,
     "sources": ["P. A. M. Dirac, The quantum theory of the emission and absorption of radiation, Proceedings of the Royal Society A 114, 243 (1927)", "A. L. Fetter and J. D. Walecka, Quantum Theory of Many-Particle Systems (McGraw-Hill, 1971; Dover, 2003)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-30"
+    "updated": "2026-12-31"
   },
   {
     "id": "boseeinstein-condensation",
@@ -114,14 +114,14 @@
     "parent": "many-body-physics",
     "minzoom": 4,
     "pos": [49340, 40146],
-    "summary": "The simplest model of interacting electrons on a lattice: electrons hop between neighbouring sites with amplitude \\(t\\) and pay energy \\(U\\) when two occupy the same site (Hubbard 1963). At half filling and large \\(U\\) it gives a Mott insulator with antiferromagnetic order, although band theory predicts a metal; whether its two-dimensional doped version superconducts like the copper oxides is still debated after decades of numerical work. It is exactly solvable only in one dimension (Lieb and Wu 1968), is simulated with ultracold atoms in optical lattices, and is a leading target for quantum computers.",
+    "summary": "The simplest model of interacting electrons on a lattice: electrons hop between neighbouring sites with amplitude \\(t\\) and pay energy \\(U\\) when two occupy the same site (Hubbard 1963). At half filling and large \\(U\\) it gives a Mott insulator with antiferromagnetic order, although band theory predicts a metal; whether its two-dimensional doped version superconducts like the copper oxides is still debated after decades of numerical work. It is solved exactly in one dimension (Lieb and Wu 1968), is simulated with ultracold atoms in optical lattices, and is a leading target for quantum computers.",
     "prereqs": ["second-quantization", "band-theory"],
     "related": ["quantum-monte-carlo", "dynamical-mean-field-theory"],
     "sources": ["J. Hubbard, Electron correlations in narrow energy bands, Proceedings of the Royal Society A 276, 238 (1963)", "E. H. Lieb and F. Y. Wu, Absence of Mott transition in an exact solution of the short-range, one-band model in one dimension, Physical Review Letters 20, 1445 (1968)", "D. P. Arovas, E. Berg, S. A. Kivelson and S. Raghu, The Hubbard model, Annual Review of Condensed Matter Physics 13, 239 (2022)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-19"
+    "updated": "2026-12-31"
   },
   {
     "id": "ising-model",
@@ -2038,12 +2038,12 @@
     "parent": "time-crystals",
     "minzoom": 8,
     "pos": [49484, 41222],
-    "summary": "No time-translation symmetry breaking occurs in the ground state or Gibbs state of a Hamiltonian with reasonably local interactions (Bruno 2013; Watanabe and Oshikawa 2015). Time crystals exist only out of equilibrium, as discrete time crystals in periodically driven systems (Else, Bauer and Nayak 2016; Khemani et al. 2016).",
+    "summary": "No time-translation symmetry breaking occurs in the ground state or Gibbs state of a Hamiltonian with reasonably local interactions (Bruno 2013; Watanabe and Oshikawa 2015). Time crystals are therefore sought out of equilibrium, such as the discrete time crystals of periodically driven systems (Else, Bauer and Nayak 2016; Khemani et al. 2016).",
     "standing": "proved",
     "sources": ["H. Watanabe and M. Oshikawa, Absence of quantum time crystals, Phys. Rev. Lett. 114, 251603 (2015)", "D. V. Else, B. Bauer and C. Nayak, Floquet time crystals, Phys. Rev. Lett. 117, 090402 (2016)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "sign-problem-np-hard",
@@ -2108,12 +2108,12 @@
     "parent": "band-theory",
     "minzoom": 8,
     "pos": [48395, 31155],
-    "summary": "An isolated band of a crystal has exponentially localized Wannier functions exactly when its Chern number vanishes (Kohn 1959; Brouder et al. 2007). Topological bands cannot be described by localized orbitals, the obstruction behind topological insulators.",
+    "summary": "An isolated band of a crystal has exponentially localized Wannier functions exactly when its Chern number vanishes (Kohn 1959; Brouder et al. 2007). A band with a nonzero Chern number therefore has no description by such localized orbitals. In topological insulators with time-reversal symmetry the total Chern number is zero, and localized orbitals exist but cannot respect the symmetry.",
     "standing": "proved",
     "sources": ["W. Kohn, Analytic properties of Bloch waves and Wannier functions, Phys. Rev. 115, 809 (1959)", "C. Brouder, G. Panati, M. Calandra, C. Mourougane and N. Marzari, Exponential localization of Wannier functions in insulators, Phys. Rev. Lett. 98, 046402 (2007)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "luttinger-theorem",
@@ -2458,12 +2458,12 @@
     "parent": "canonical-quantization",
     "minzoom": 8,
     "pos": [49827, 37855],
-    "summary": "In relativistic quantum field theory the interaction picture does not exist: an interacting field cannot be unitarily related to a free field on the same Hilbert space (Haag 1955; Hall and Wightman 1957). Perturbation theory works only after regularization, which is why renormalization is unavoidable.",
+    "summary": "In relativistic quantum field theory the interaction picture does not exist: an interacting field cannot be unitarily related to a free field on the same Hilbert space (Haag 1955; Hall and Wightman 1957). Perturbation theory avoids it by starting with a finite volume and a short-distance cutoff, where the theorem does not apply, and removing them only from the results.",
     "standing": "proved",
     "sources": ["R. Haag, On quantum field theories, Dan. Mat. Fys. Medd. 29, 12 (1955)", "D. Hall and A. S. Wightman, A theorem on invariant analytic functions with applications to relativistic quantum field theory, Mat. Fys. Medd. Dan. Vid. Selsk. 31, 5 (1957)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "reeh-schlieder-theorem",

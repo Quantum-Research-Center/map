@@ -86,6 +86,6 @@ To put electrons on a quantum computer, their operators have to be turned into o
 
 ## Where it leads
 
-Writing all of many-particle physics this way is [[second-quantization|second quantization]]. Giving every point of space its own pair of operators leads to [[quantum-fields|quantum fields]]. Averages of long products are reduced to pairs by [[wick-theorem|Wick's theorem]], the root of every Feynman diagram.
+Writing all of many-particle physics this way is [[second-quantization|second quantization]]. Giving every point of space its own pair of operators leads to [[quantum-fields|quantum fields]]. For particles that do not interact, averages of long products are reduced to pairs by [[wick-theorem|Wick's theorem]], the root of every Feynman diagram.
 
 The chapter [Indistinguishable Systems](/education/foundations/14-identical-particles.html) of Quantum Foundations explains where the two kinds of particle come from.

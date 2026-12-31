@@ -427,6 +427,16 @@
    "lastmod": "2026-11-27"
   },
   {
+   "href": "articles/rigetti-108-qubit-cdac-bengaluru/index.html",
+   "title": "Rigetti says India has accepted its 108-qubit quantum computer in Bengaluru",
+   "kind": "news",
+   "date": "2026-12-30",
+   "lastmod": "2026-12-30",
+   "places": [
+    "superconducting-qubits"
+   ]
+  },
+  {
    "href": "articles/riverlane-140-million-series-d/index.html",
    "title": "Riverlane raises $140 million for quantum error correction",
    "kind": "news",
@@ -6471,6 +6481,100 @@
    ],
    "date": "2026-12-24",
    "lastmod": "2026-12-27"
+  },
+  {
+   "href": "papers/2612.41465/index.html",
+   "title": "Quantum Perfect Matchings: From Planar Structure to Undecidability",
+   "kind": "paper",
+   "id": "2612.41465",
+   "methods": [
+    "Contracting a planar graph and counting ranks",
+    "Trace identities that force rigidity"
+   ],
+   "date": "2026-12-24",
+   "lastmod": "2026-12-30",
+   "places": [
+    "nonlocal-games",
+    "kochenspecker-theorem"
+   ]
+  },
+  {
+   "href": "papers/2612.42279/index.html",
+   "title": "Absolutely PPT states have Schmidt number at most two",
+   "kind": "paper",
+   "id": "2612.42279",
+   "methods": [
+    "Spectral inequalities from Young diagrams",
+    "Splitting the witness and testing with one vector"
+   ],
+   "date": "2026-12-25",
+   "lastmod": "2026-12-30",
+   "places": [
+    "entanglement-witnesses",
+    "entanglement-measures"
+   ]
+  },
+  {
+   "href": "papers/2612.42933/index.html",
+   "title": "Entropy minimization by spin alignment on three quantum systems",
+   "kind": "paper",
+   "id": "2612.42933",
+   "methods": [
+    "Few constraints force a rank-one solution",
+    "Entropy as an integral of determinants"
+   ],
+   "date": "2026-12-26",
+   "lastmod": "2026-12-30",
+   "places": [
+    "quantum-channel-capacity",
+    "renyi-entropies"
+   ]
+  },
+  {
+   "href": "papers/2612.43555/index.html",
+   "title": "Tight Quantum Query Bounds for Maximum Matching",
+   "kind": "paper",
+   "id": "2612.43555",
+   "methods": [
+    "Weights chosen before each query",
+    "Paying for deficits with surplus elsewhere"
+   ],
+   "date": "2026-12-27",
+   "lastmod": "2026-12-30",
+   "places": [
+    "quantum-query-complexity"
+   ]
+  },
+  {
+   "href": "papers/2612.45218/index.html",
+   "title": "Every pair of non-classical systems is entangleable: Barker's conjecture in infinite dimensions",
+   "kind": "paper",
+   "id": "2612.45218",
+   "methods": [
+    "A modulus that is additive only for classical systems",
+    "Steering after post-selection as a three-term witness"
+   ],
+   "date": "2026-12-28",
+   "lastmod": "2026-12-30",
+   "places": [
+    "reconstructions-of-quantum-theory",
+    "quantum-steering"
+   ]
+  },
+  {
+   "href": "papers/2612.45339/index.html",
+   "title": "Fast Learning Requires Good Memory, Even Quantum Memory: A Tight Time-Space Lower Bound for Parity Learning",
+   "kind": "paper",
+   "id": "2612.45339",
+   "methods": [
+    "Simulating the learner with a list that forgets",
+    "Counting the systems that a test can use"
+   ],
+   "date": "2026-12-28",
+   "lastmod": "2026-12-30",
+   "places": [
+    "quantum-complexity-theory"
+   ]
   },
   {
    "href": "papers/archive/2026-10/index.html",

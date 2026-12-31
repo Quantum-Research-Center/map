@@ -1098,13 +1098,13 @@
     "parent": "approximation-methods",
     "minzoom": 4,
     "pos": [38555, 48532],
-    "summary": "The description of a particle that arrives from far away, interacts with a target and leaves. What is measured is how likely each outgoing direction is, the differential cross-section \\(d\\sigma/d\\Omega=|f(\\theta,\\phi)|^2\\), set by the scattering amplitude \\(f\\). For a spherically symmetric potential, \\(f\\) splits into partial waves, each angular momentum \\(l\\) contributing a phase shift \\(\\delta_l\\); at low energy only the \\(l=0\\) wave matters, and a single number, the scattering length, summarises the interaction. Rutherford's discovery of the nucleus, the tunable interactions of cold-atom gases and the S-matrix of particle physics all use this framework.",
+    "summary": "The description of a particle that arrives from far away, interacts with a target and leaves. What is measured is how likely each outgoing direction is, the differential cross-section \\(d\\sigma/d\\Omega=|f(\\theta,\\phi)|^2\\), set by the scattering amplitude \\(f\\). For a spherically symmetric potential, \\(f\\) splits into partial waves, each angular momentum \\(l\\) contributing a phase shift \\(\\delta_l\\); at low energy, for a short-range potential, only the \\(l=0\\) wave matters, and a single number, the scattering length, summarises the interaction. Rutherford's discovery of the nucleus, the tunable interactions of cold-atom gases and the S-matrix of particle physics all use this framework.",
     "prereqs": ["potential-barriers", "angular-momentum"],
     "sources": ["J. J. Sakurai and J. Napolitano, Modern Quantum Mechanics, 2nd edition, Addison-Wesley (2011), chapter 6", "J. R. Taylor, Scattering Theory: The Quantum Theory of Nonrelativistic Collisions, Wiley (1972)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-29"
+    "updated": "2026-12-31"
   },
   {
     "id": "born-approximation",
@@ -2118,12 +2118,12 @@
     "parent": "hilbert-space",
     "minzoom": 8,
     "pos": [33115, 33500],
-    "summary": "Every continuous linear functional on a Hilbert space is the inner product with exactly one vector, \\(f(\\phi)=\\braket{\\psi}{\\phi}\\) (Riesz and Fréchet 1907). It is what makes bras and kets two faces of the same object, and Dirac notation consistent in infinite dimensions.",
+    "summary": "Every continuous linear functional on a Hilbert space is the inner product with exactly one vector, \\(f(\\phi)=\\braket{\\psi}{\\phi}\\) (Riesz and Fréchet 1907). It is what makes bras and kets two faces of the same object, in infinite dimensions too. The position bra \\(\\bra x\\) falls outside it: reading off a wavefunction at one point is not a continuous functional, so no state vector matches it.",
     "standing": "proved",
     "sources": ["F. Riesz, Sur une espèce de géométrie analytique des systèmes de fonctions sommables, C. R. Acad. Sci. Paris 144, 1409 (1907)", "M. Reed and B. Simon, Methods of Modern Mathematical Physics I: Functional Analysis (Academic Press, 1980), thm. II.4"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "stone-von-neumann-theorem",
@@ -2244,12 +2244,12 @@
     "parent": "unitary-operators",
     "minzoom": 8,
     "pos": [34981, 29246],
-    "summary": "Any map of rays that preserves all transition probabilities \\(|\\braket{\\phi}{\\psi}|^2\\) comes from a unitary or an antiunitary operator, unique up to a phase (Wigner 1931). Every symmetry of quantum mechanics therefore acts linearly or antilinearly, and only time reversal needs the antiunitary kind.",
+    "summary": "Any map of rays that preserves all transition probabilities \\(|\\braket{\\phi}{\\psi}|^2\\) comes from a unitary or an antiunitary operator, unique up to a phase (Wigner 1931). Every symmetry of quantum mechanics therefore acts linearly or antilinearly, and the antiunitary kind is needed for those that reverse time, alone or combined with others as in CPT.",
     "standing": "proved",
     "sources": ["E. P. Wigner, Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren (Vieweg, 1931), ch. 20", "V. Bargmann, Note on Wigner's theorem on symmetry operations, J. Math. Phys. 5, 862 (1964)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "stones-theorem",
@@ -2833,12 +2833,12 @@
     "parent": "spin-orbit-coupling",
     "minzoom": 8,
     "pos": [35601, 42346],
-    "summary": "In a time-reversal-invariant system with an odd number of electrons, every energy level is at least twofold degenerate, because time reversal squares to \\(-1\\) (Kramers 1930). Spin–orbit coupling cannot lift the degeneracy; only a magnetic field can, and it protects the edge states of topological insulators.",
+    "summary": "In a time-reversal-invariant system with an odd number of electrons, every energy level is at least twofold degenerate, because time reversal squares to \\(-1\\) (Kramers 1930). Spin–orbit coupling cannot lift the degeneracy; it takes something that breaks time-reversal symmetry, such as a magnetic field or magnetic order. The degeneracy protects the edge states of topological insulators.",
     "standing": "proved",
     "sources": ["H. A. Kramers, Théorie générale de la rotation paramagnétique dans les cristaux, Proc. Acad. Amst. 33, 959 (1930)", "E. P. Wigner, Über die Operation der Zeitumkehr in der Quantenmechanik, Nachr. Ges. Wiss. Göttingen, 546 (1932)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "hellmann-feynman-theorem",

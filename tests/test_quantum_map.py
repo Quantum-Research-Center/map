@@ -1360,6 +1360,20 @@ class DailyTests(unittest.TestCase):
         read = {'runs': [{'date': '2027-01-04', 'reviewed': first, 'defects': []}]}
         self.assertFalse(set(first) & set(self.daily.sample(m, read, self.daily.day('2027-01-05'))))
 
+    def test_the_sample_is_eight_when_all_the_changed_places_were_read(self):
+        m = qmap.load()
+        newest = max(p.get('updated', '') for p in m.places.values())
+        fresh = [x for x, p in m.places.items() if p.get('updated') == newest]
+        read = {'runs': [{'date': newest, 'reviewed': fresh, 'defects': []}]}
+        self.assertEqual(len(set(self.daily.sample(m, read, self.daily.day('2027-01-05')))), 8)
+
+    def test_sweeping_sentences_are_listed_for_the_places_changed_that_day(self):
+        m, day = qmap.load(), self.daily.day('2099-01-01')
+        x = next(i for i, p in m.places.items() if p.get('summary') and not p.get('page'))
+        m.places[x].update(updated=day.isoformat(), summary='It is a gate. Only this gate works; others are slow.')
+        self.assertEqual(self.daily.sweeping(m, day), [(x, 'summary', 'Only this gate works;')])
+        self.assertEqual(self.daily.sweeping(m, self.daily.day('2099-01-02')), [])
+
     @unittest.skipUnless(shutil.which('node') and shutil.which(os.environ.get('CHROME', 'google-chrome')), 'needs node and Chrome')
     def test_the_learning_paths_counted_are_the_ones_the_map_lights(self):
         if not (ROOT / 'index.html').is_file():

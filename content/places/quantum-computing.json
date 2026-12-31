@@ -1067,13 +1067,13 @@
     "parent": "programming-and-compilation",
     "minzoom": 4,
     "pos": [43999, 27795],
-    "summary": "Checking that a quantum program or compiler does what it should, by machine-checked proof, by circuit equivalence checking, or by testing on simulators; it is distinct from verifying a quantum computer's output, which uses interactive proofs. The verified optimiser VOQC proves in Coq that its rewrites preserve a circuit's meaning (Hietala et al. 2021), and similar frameworks have verified algorithms including Shor's. Google DeepMind and Google Quantum AI report AI agents that design circuits and prove them correct in Lean, with cost reductions that are resource estimates against partly author-adjusted baselines and a library not yet public.",
+    "summary": "Checking that a quantum program or compiler does what it should, by machine-checked proof, by circuit equivalence checking, or by testing on simulators; it is distinct from verifying a quantum computer's output, which uses interactive proofs. The verified optimiser VOQC proves in Coq that its rewrites preserve a circuit's meaning (Hietala et al. 2021), and similar frameworks have verified algorithms including Shor's. Google DeepMind and Google Quantum AI report AI agents that design circuits and prove them correct in Lean, with cost reductions that are resource estimates against partly author-adjusted baselines; the Lean library is public.",
     "prereqs": ["quantum-programming-languages"],
-    "sources": ["K. Hietala, R. Rand, S.-H. Hung, X. Wu and M. Hicks, A verified optimizer for quantum circuits, Proceedings of the ACM on Programming Languages 5 (POPL), 37 (2021)", "C. Chareton, S. Bardin, F. Bobot, V. Perrelle and B. Valiron, Formal methods for quantum programs: a survey, arXiv:2109.06493 (2021)", "Shirobokov, Jaderberg et al. (Google DeepMind and Google Quantum AI), Discovering formally verified quantum programs with AI, arXiv preprint, version 2 (9 November 2026)"],
+    "sources": ["K. Hietala, R. Rand, S.-H. Hung, X. Wu and M. Hicks, A verified optimizer for quantum circuits, Proceedings of the ACM on Programming Languages 5 (POPL), 37 (2021)", "C. Chareton, S. Bardin, F. Bobot, V. Perrelle and B. Valiron, Formal methods for quantum programs: a survey, arXiv:2109.06493 (2021)", "S. Shirobokov, B. Jaderberg et al. (Google DeepMind and Google Quantum AI), Discovering formally verified quantum programs with AI, arXiv:2611.09822 (2026)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-31"
   },
   {
     "id": "quantum-error-correction",
@@ -3399,12 +3399,12 @@
     "parent": "tensor-network-simulation",
     "minzoom": 8,
     "pos": [30771, 20164],
-    "summary": "Computing expectation values of projected entangled pair states in two dimensions is #P-complete in the worst case, because PEPS can encode postselected quantum computation (Schuch, Wolf, Verstraete and Cirac 2007). Approximate contraction works only because physical states are far from the worst case.",
+    "summary": "Computing expectation values of projected entangled pair states in two dimensions is #P-complete in the worst case, because PEPS can encode postselected quantum computation (Schuch, Wolf, Verstraete and Cirac 2007). Approximate contraction still works in practice for many ground states, which are far from the worst case.",
     "standing": "proved",
     "sources": ["N. Schuch, M. M. Wolf, F. Verstraete and J. I. Cirac, Computational complexity of projected entangled pair states, Phys. Rev. Lett. 98, 140506 (2007)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "two-qubit-kak",
@@ -4665,14 +4665,14 @@
     "parent": "fault-tolerance",
     "minzoom": 4,
     "pos": [47812, 25936],
-    "summary": "Error correction in which one round of noisy syndrome measurement suffices to keep residual errors bounded, so syndromes need not be repeated over many rounds in time (Bombín 2015). It needs codes whose syndromes are themselves redundant, such as three-dimensional gauge color codes and the four-dimensional toric code, and it shortens the time each logical step takes.",
+    "summary": "Error correction in which one round of noisy syndrome measurement suffices to keep residual errors bounded, so syndromes need not be repeated over many rounds in time (Bombín 2015). In three-dimensional gauge color codes and the four-dimensional toric code it works because the syndromes are themselves redundant, so that measurement errors show; quantum expander codes manage it without such redundancy (Fawzi, Grospellier and Leverrier 2018). It shortens the time each logical step takes.",
     "prereqs": ["syndrome-measurement"],
     "related": ["color-codes", "four-dimensional-toric-code"],
-    "sources": ["H. Bombín, Single-shot fault-tolerant quantum error correction, Physical Review X 5, 031043 (2015)"],
+    "sources": ["H. Bombín, Single-shot fault-tolerant quantum error correction, Physical Review X 5, 031043 (2015)", "O. Fawzi, A. Grospellier and A. Leverrier, Constant overhead quantum fault-tolerance with quantum expander codes, arXiv:1808.03821 (2018)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-25",
-    "updated": "2026-12-25"
+    "updated": "2026-12-31"
   },
   {
     "id": "code-deformation",

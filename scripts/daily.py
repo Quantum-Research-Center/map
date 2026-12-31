@@ -3,6 +3,7 @@
 
     python3 scripts/daily.py            today's brief: the measures, what to review, the track that is due
     python3 scripts/daily.py record --track P --reviewed a,b --defect 'a|number|0.3 should be 0.03' [--slip '...']
+    python3 scripts/daily.py sweep      the sweeping sentences (only, needs, cannot ...) in the places changed today
     python3 scripts/daily.py check      the ledger and the procedure keep their own rules (also run by the tests)
 
 The procedure is content/quantummap-daily.md; §B13 says how it changes itself. The ledger is content/daily.json:
@@ -14,6 +15,7 @@ import argparse
 import hashlib
 import json
 import random
+import re
 import sys
 from collections import Counter, defaultdict
 from datetime import date, timedelta
@@ -141,7 +143,8 @@ def due(m, ledger, now, today):
 
 def sample(m, ledger, today):
     """What to read today, drawn by the date so that nobody picks it: two places changed in the last session, two
-    written pages and four summaries, those never read or read longest ago first."""
+    written pages and four summaries, those never read or read longest ago first. Where fewer were changed, or all of
+    those were read the same day, more summaries make up the eight."""
     seen = {}
     for r in ledger['runs']:
         for x in r['reviewed']:
@@ -153,8 +156,24 @@ def sample(m, ledger, today):
     newest = max((p.get('updated', '') for p in m.places.values()), default='')
     fresh = [x for x in order if m.places[x].get('updated') == newest and seen.get(x, '') < newest][:2]
     paged = [x for x in order if m.places[x].get('page') and x not in fresh][:2]
-    plain = [x for x in order if not m.places[x].get('page') and x not in fresh][:4]
+    plain = [x for x in order if not m.places[x].get('page') and x not in fresh][:8 - len(fresh + paged)]
     return fresh + paged + plain
+
+
+SWEEPING = re.compile(r'\b(only|needs?|cannot|always|never|must|(?:is|are) called|every|impossible)\b', re.I)
+
+
+def sweeping(m, today, root=ROOT):
+    """The sentences with a sweeping word in the summaries and pages of the places updated today: the fault found most
+    often is such a word with an exception."""
+    out = []
+    for x, p in sorted(m.places.items()):
+        if p.get('updated') != today.isoformat():
+            continue
+        page = root / 'content' / 'pages' / f'{x}.md'
+        for where, text in (('summary', p.get('summary') or ''), ('page', page.read_text() if p.get('page') else '')):
+            out += [(x, where, ' '.join(s.split())) for s in re.split(r'(?<=[.;:?!])\s+|\n\n', text) if SWEEPING.search(s)]
+    return out
 
 
 def recurring(ledger, today, days=28):
@@ -251,6 +270,7 @@ def main(argv=None):
     sub = ap.add_subparsers(dest='command')
     sub.add_parser('brief')
     sub.add_parser('check')
+    sub.add_parser('sweep')
     r = sub.add_parser('record')
     r.add_argument('--track', required=True, choices=list(TRACKS))
     r.add_argument('--reviewed', default='', help='ids read, separated by commas')
@@ -265,6 +285,9 @@ def main(argv=None):
             sys.exit("a defect is 'id|kind|what was wrong'")
         ledger['runs'].append(run)
         run['measures'] = measures(m, ledger, args.date)
+    if args.command == 'sweep':
+        print('\n'.join(f'{x} ({where}): {s}' for x, where, s in sweeping(m, args.date)) or 'No sweeping sentences.')
+        return
     problems = errors(ledger, PROCEDURE.read_text(), m.places)
     if problems:
         sys.exit('\n'.join(problems) + ('\nNothing recorded.' if args.command == 'record' else ''))

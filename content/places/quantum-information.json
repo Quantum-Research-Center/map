@@ -515,13 +515,13 @@
     "parent": "quantum-channels",
     "minzoom": 4,
     "pos": [18345, 36813],
-    "summary": "Every quantum channel is an isometry into the system plus an environment, followed by discarding the environment: \\(\\Phi(\\rho)=\\tr_E V\\rho V^\\dagger\\) (Stinespring 1955). Noise is therefore never fundamental: it is unitary dynamics with a part we do not keep, and the dilation is unique up to an isometry on the environment. Keeping the environment instead of the system gives the complementary channel, which describes what leaks to an eavesdropper and enters the private and quantum capacities.",
+    "summary": "Every quantum channel is an isometry into the system plus an environment, followed by discarding the environment: \\(\\Phi(\\rho)=\\tr_E V\\rho V^\\dagger\\) (Stinespring 1955). Any noise can therefore be described as unitary dynamics with a part we do not keep, and the dilation is unique up to an isometry on the environment. Keeping the environment instead of the system gives the complementary channel, which describes what leaks to an eavesdropper and enters the private and quantum capacities.",
     "prereqs": ["kraus-operators", "unitary-operators"],
     "sources": ["W. F. Stinespring, Positive functions on C*-algebras, Proceedings of the American Mathematical Society 6, 211 (1955)", "J. Watrous, The Theory of Quantum Information (Cambridge University Press, 2018)", "M. M. Wilde, Quantum Information Theory, 2nd edition (Cambridge University Press, 2017)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-31"
   },
   {
     "id": "choijamiolkowski-isomorphism",
@@ -1857,12 +1857,12 @@
     "parent": "entanglement-measures",
     "minzoom": 8,
     "pos": [22411, 41517],
-    "summary": "The entanglement of formation of any two-qubit state is a known function of its concurrence \\(C=\\max(0,\\lambda_1-\\lambda_2-\\lambda_3-\\lambda_4)\\), computed from the eigenvalues of \\(\\rho\\tilde\\rho\\) (Wootters 1998). It is the only general mixed-state entanglement measure with a closed formula.",
+    "summary": "The entanglement of formation of any two-qubit state is a known function of its concurrence \\(C=\\max(0,\\lambda_1-\\lambda_2-\\lambda_3-\\lambda_4)\\), computed from the eigenvalues of \\(\\rho\\tilde\\rho\\) (Wootters 1998). For mixed states of larger systems no such formula is known in general, and the entanglement of formation has to be found by minimising over all ways of mixing the state from pure ones.",
     "standing": "proved",
     "sources": ["W. K. Wootters, Entanglement of formation of an arbitrary state of two qubits, Phys. Rev. Lett. 80, 2245 (1998)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2026-12-31"
   },
   {
     "id": "vidal-monotones",

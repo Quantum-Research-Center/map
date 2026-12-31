@@ -1,6 +1,6 @@
 ## When can an operator be taken apart into numbers and directions?
 
-The pages on [[hermitian-operators|Hermitian operators]] and [[eigenvalues-and-eigenvectors|eigenvalues]] used one fact repeatedly without proving it: that a Hermitian operator has enough orthogonal eigenvectors to form a basis, so that
+A [[hermitian-operators|Hermitian operator]] is one equal to its own adjoint, \(A = A^\dagger\). The page on [[eigenvalues-and-eigenvectors|eigenvalues]] said, without proving it, that such an operator has enough orthogonal eigenvectors to form a basis, so that
 
 \[
 A = \sum_i \lambda_i P_i ,
@@ -13,7 +13,7 @@ with real numbers \(\lambda_i\) and projectors \(P_i\) onto orthogonal subspaces
 The proof builds the basis one vector at a time.
 
 1. **There is at least one eigenvector.** The eigenvalues are the roots of \(\det(A - \lambda I) = 0\), a polynomial of degree \(n\). Over the complex numbers every such polynomial has a root, so \(A\) has an eigenvalue \(\lambda_1\) and an eigenvector \(\ket{v_1}\), which we normalise. Over the real numbers this step can fail: a rotation of the plane by \(90^\circ\) leaves no direction unchanged. This is one more place where quantum mechanics needs complex numbers.
-2. **The rest of the space is left alone.** Let \(W\) be the vectors orthogonal to \(\ket{v_1}\). For \(\ket w\) in \(W\), Hermiticity gives \(\braket{v_1}{Aw} = \braket{Av_1}{w} = \lambda_1\braket{v_1}{w} = 0\), using that \(\lambda_1\) is real. So \(A\) maps \(W\) into itself, and on \(W\) it is again a Hermitian operator, on a space one dimension smaller.
+2. **The rest of the space is left alone.** Let \(W\) be the vectors orthogonal to \(\ket{v_1}\). For \(\ket w\) in \(W\), Hermiticity gives \(\braket{v_1}{Aw} = \braket{Av_1}{w} = \lambda_1\braket{v_1}{w} = 0\), using that \(\lambda_1\) is real: \(\braket{v_1}{Av_1} = \braket{Av_1}{v_1}\) says that it equals its own conjugate. So \(A\) maps \(W\) into itself, and on \(W\) it is again a Hermitian operator, on a space one dimension smaller.
 3. **Repeat.** Step 1 applied inside \(W\) gives an eigenvector \(\ket{v_2}\) orthogonal to \(\ket{v_1}\), and so on, until after \(n\) steps the eigenvectors form an orthonormal basis.
 
 Grouping the basis vectors by eigenvalue and letting \(P_i\) project onto each group gives \(A = \sum_i \lambda_i P_i\). When an eigenvalue is degenerate, its eigenvectors can be chosen in many ways, but its projector \(P_i\) cannot: it is the projector onto the whole eigenspace. The decomposition into \(\lambda_i\) and \(P_i\) is unique even when the eigenbasis is not.
@@ -47,7 +47,7 @@ A &= \frac{X + Z}{\sqrt2} ,
 \end{aligned}
 \]
 
-where \(A\) is the spin component of the Hermitian operators page, with eigenvalues \(\pm1\) and projectors \(P_\pm\). Since \(I = P_+ + P_-\) and \(A = P_+ - P_-\),
+where \(X\) is the bit flip and \(Z\) the phase flip. Multiplying out gives \(A^2 = I\), so the eigenvalues of \(A\) are \(\pm1\); call their projectors \(P_\pm\). Since \(I = P_+ + P_-\) and \(A = P_+ - P_-\),
 
 \[
 \begin{aligned}

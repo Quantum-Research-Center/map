@@ -22,7 +22,7 @@
     "parent": "quantum-cryptography",
     "minzoom": 4,
     "pos": [26899, 28883],
-    "summary": "A way for two parties to agree on a shared secret key whose secrecy rests on quantum mechanics rather than on an unproven computational assumption. Measuring the transmitted states disturbs them, so the parties compare a sample to bound what an eavesdropper can know, then correct errors and shorten the key by privacy amplification; Renner's composable security makes the final key usable in any later protocol. It still needs an authenticated classical channel, and without repeaters its rate over a channel of transmissivity \\(\\eta\\) cannot exceed \\(-\\log_2(1-\\eta)\\) bits per use (Pirandola, Laurenza, Ottaviani and Banchi 2017). Deployed networks so far relay keys through trusted nodes and often combine QKD with post-quantum cryptography, as in the 8,000 km demonstration reported on this site.",
+    "summary": "A way for two parties to agree on a shared secret key whose secrecy rests on quantum mechanics rather than on an unproven computational assumption. Measuring the transmitted states disturbs them, so the parties compare a sample to bound what an eavesdropper can know, then correct errors and shorten the key by privacy amplification; Renner's composable security makes the final key usable in any later protocol. It still needs an authenticated classical channel, and between two parties joined directly by a channel of transmissivity \\(\\eta\\) its rate cannot exceed \\(-\\log_2(1-\\eta)\\) bits per use (Pirandola, Laurenza, Ottaviani and Banchi 2017). Deployed networks so far relay keys through trusted nodes and often combine QKD with post-quantum cryptography, as in the 8,000 km demonstration reported on this site.",
     "prereqs": ["no-cloning-theorem", "projective-measurement"],
     "related": ["post-quantum-cryptography"],
     "page": true,
@@ -30,7 +30,7 @@
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-29"
+    "updated": "2026-12-31"
   },
   {
     "id": "bb84-protocol",
@@ -254,13 +254,13 @@
     "parent": "quantum-networks",
     "minzoom": 4,
     "pos": [23036, 27890],
-    "summary": "Devices that extend entanglement over long distances despite loss. Photons in fibre are lost exponentially with distance, and no-cloning forbids amplifying them, so the line is cut into short segments, entanglement is created and stored in memories on each, and entanglement swapping and distillation join and purify the links, making the cost grow only polynomially with distance (Briegel, Dür, Cirac and Zoller 1998). Repeaters are the only way to beat the repeaterless bound on key rate; experiments have beaten direct transmission with a memory (Bhaskar et al. 2020), and a trapped-ion node across 17 km of city fibre is reported on this site (arXiv:2610.27854).",
+    "summary": "Devices that extend entanglement over long distances despite loss. Photons in fibre are lost exponentially with distance, and no-cloning forbids amplifying them, so the line is cut into short segments, entanglement is created and stored in memories on each, and entanglement swapping and distillation join and purify the links, making the cost grow only polynomially with distance (Briegel, Dür, Cirac and Zoller 1998). Twin-field key distribution beats the repeaterless bound on key rate with only an untrusted station midway, but its rate still falls exponentially with distance, which repeaters avoid. Experiments have beaten direct transmission with a memory (Bhaskar et al. 2020), and a trapped-ion node across 17 km of city fibre is reported on this site (arXiv:2610.27854).",
     "prereqs": ["entanglement-distillation", "entanglement-distribution", "entanglement-swapping", "quantum-memories"],
     "sources": ["H.-J. Briegel, W. Dür, J. I. Cirac and P. Zoller, Quantum repeaters: the role of imperfect local operations in quantum communication, Physical Review Letters 81, 5932 (1998)", "L.-M. Duan, M. D. Lukin, J. I. Cirac and P. Zoller, Long-distance quantum communication with atomic ensembles and linear optics, Nature 414, 413 (2001)", "N. Sangouard, C. Simon, H. de Riedmatten and N. Gisin, Quantum repeaters based on atomic ensembles and linear optics, Reviews of Modern Physics 83, 33 (2011)", "K. Azuma, S. E. Economou, D. Elkouss, P. Hilaire, L. Jiang, H.-K. Lo and I. Tzitrin, Quantum repeaters: from quantum networks to the quantum internet, Reviews of Modern Physics 95, 045006 (2023)", "M. K. Bhaskar et al., Experimental demonstration of memory-enhanced quantum communication, Nature 580, 60 (2020)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-31"
   },
   {
     "id": "entanglement-distribution",
@@ -429,13 +429,13 @@
     "parent": "communication-platforms",
     "minzoom": 4,
     "pos": [21155, 25211],
-    "summary": "Using satellites to carry quantum signals between distant ground stations, since loss through the near-vacuum of space and a few kilometres of atmosphere is far lower than through long fibre. China's Micius satellite, launched in 2016, distributed entangled photons to stations 1,203 km apart, carried out satellite-to-ground QKD and ground-to-satellite teleportation (2017), and relayed keys between China and Austria acting as a trusted node. Satellites see each station only for minutes a night, so rates per pass are small.",
+    "summary": "Using satellites to carry quantum signals between distant ground stations, since loss through the near-vacuum of space and a few kilometres of atmosphere is far lower than through long fibre. China's Micius satellite, launched in 2016, distributed entangled photons to stations 1,203 km apart, carried out satellite-to-ground QKD and ground-to-satellite teleportation (2017), and relayed keys between China and Austria acting as a trusted node. A satellite in low orbit sees each station only for minutes a night, so rates per pass are small.",
     "prereqs": ["entanglement-distribution", "free-space-quantum-links"],
     "sources": ["C.-Y. Lu, Y. Cao, C.-Z. Peng and J.-W. Pan, Micius quantum experiments in space, Reviews of Modern Physics 94, 035001 (2022)", "S.-K. Liao et al., Satellite-to-ground quantum key distribution, Nature 549, 43 (2017)", "S.-K. Liao et al., Satellite-relayed intercontinental quantum network, Physical Review Letters 120, 030501 (2018)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-12"
+    "updated": "2026-12-31"
   },
   {
     "id": "single-photon-sources",

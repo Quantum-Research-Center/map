@@ -24,7 +24,7 @@ Perhaps the incompatibility is only a disturbance, and every observable really h
 
 ### A worked example
 
-Arrange nine two-qubit observables, each with values \(\pm1\), in a square, writing \(XZ\) for \(X\) on the first qubit and \(Z\) on the second:
+Arrange nine two-qubit observables, each with values \(\pm1\), in a square, writing \(XZ\) for \(X\) on the first qubit and \(Z\) on the second, with \(Y = iX\cdot Z\) the third of the [[pauli-gates|Pauli matrices]]:
 
 \[
 \begin{array}{ccc}
