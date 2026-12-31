@@ -55,7 +55,7 @@ LISTS = ['aliases', 'also_in', 'prereqs', 'related', 'resources', 'sources', 'fo
 ID = re.compile(r'^[a-z0-9]+(-[a-z0-9]+)*$')
 PLACEHOLDER = re.compile(r'is included under|is a topic in|\bthis (topic|concept)\b|\bvarious\b|\betc\.', re.I)
 RELOCATED = re.compile(r'Relocated `([a-z0-9-]+)`')
-PAGE_SKIP = {'.git', '_site', '_video', 'content', 'node_modules', 'quantum-map', 'website-map', 'templates',
+PAGE_SKIP = {'.git', '_site', '_video', 'content', 'node_modules', 'quantum-map', 'templates',
              'tests', 'vendor', 'source', '.github'}
 
 
@@ -1123,7 +1123,7 @@ def learning_neighbours(m):
 # Checks ---------------------------------------------------------------------------------------------------------
 
 # The site's own pages and files, which no manifest lists: its landing page, directories and shared files.
-SITE_OWN = {'index.html', 'companies', 'conferences', 'frontiers', 'website-map', 'assets', 'icons', 'fonts', 'styles.css',
+SITE_OWN = {'index.html', 'companies', 'conferences', 'assets', 'icons', 'fonts', 'styles.css',
             'navigation.js', 'figure-panels.js', 'diagrams.js', 'sitemap.xml'}
 
 
