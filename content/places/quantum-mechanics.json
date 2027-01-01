@@ -183,14 +183,14 @@
     "parent": "mathematical-foundations",
     "minzoom": 4,
     "pos": [34840, 29247],
-    "summary": "Operators that preserve inner products, \\(U^\\dagger U=I\\), and so map orthonormal bases to orthonormal bases and keep total probability at one. Closed-system time evolution is unitary, \\(U(t)=e^{-iHt/\\hbar}\\) for a time-independent Hamiltonian, and so is every quantum gate. Wigner's theorem says that every symmetry that preserves transition probabilities is unitary or antiunitary (Wigner 1931).",
+    "summary": "Operators that preserve inner products and can be undone, \\(U^\\dagger U=UU^\\dagger=I\\), and so map orthonormal bases to orthonormal bases and keep total probability at one. Closed-system time evolution is unitary, \\(U(t)=e^{-iHt/\\hbar}\\) for a time-independent Hamiltonian, and so is every quantum gate. Wigner's theorem says that every symmetry that preserves transition probabilities is unitary or antiunitary (Wigner 1931).",
     "prereqs": ["linear-operators", "inner-product"],
     "page": true,
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "E. P. Wigner, Gruppentheorie und ihre Anwendung auf die Quantenmechanik der Atomspektren, Vieweg (1931)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-08",
-    "updated": "2026-12-29"
+    "updated": "2027-01-01"
   },
   {
     "id": "hermitian-operators",
@@ -3725,11 +3725,11 @@
     "parent": "quantum-logic",
     "minzoom": 6,
     "pos": [33900, 42543],
-    "summary": "Lattices with an orthocomplement \\(p\\mapsto p^\\perp\\) that satisfy the orthomodular law: if \\(p\\le q\\) then \\(q=p\\vee(q\\wedge p^\\perp)\\). The closed subspaces of every Hilbert space form one, including in infinite dimensions, where the stronger modular law that Birkhoff and von Neumann first proposed fails. Boolean algebras, the logic of classical propositions, are exactly the distributive orthomodular lattices.",
+    "summary": "A lattice can be read as a set of propositions ordered by implication, \\(p\\le q\\), in which any two have a weakest proposition implying both, \\(p\\wedge q\\), and a strongest one implied by both, \\(p\\vee q\\). It is orthomodular if each \\(p\\) also has a negation \\(p^\\perp\\) and \\(p\\le q\\) gives \\(q=p\\vee(q\\wedge p^\\perp)\\). The closed subspaces of every Hilbert space form one, including in infinite dimensions, where the stronger modular law that Birkhoff and von Neumann first proposed fails. Boolean algebras, the logic of classical propositions, are exactly the distributive orthomodular lattices.",
     "sources": ["G. Birkhoff and J. von Neumann, The logic of quantum mechanics, Annals of Mathematics 37, 823 (1936)", "M. L. Dalla Chiara, R. Giuntini and R. Greechie, Sharp quantum logics, in Reasoning in Quantum Theory, Trends in Logic 22 (Springer, 2004)"],
     "status": "described",
     "added": "2026-12-25",
-    "updated": "2026-12-25"
+    "updated": "2027-01-01"
   },
   {
     "id": "effect-algebras",
@@ -4634,12 +4634,12 @@
     "parent": "spontaneous-emission",
     "minzoom": 8,
     "pos": [27671, 53429],
-    "summary": "If the coupling to the field varies little over the width of the line, the probability of finding the atom still excited falls as \\(e^{-\\Gamma t}\\), and the emitted light has a Lorentzian spectrum of width \\(\\Gamma\\) (Weisskopf and Wigner 1930).",
+    "summary": "If the coupling to the field varies little over the width of the line, the probability of finding the atom still excited falls very nearly as \\(e^{-\\Gamma t}\\), and light emitted in a decay to a stable state has a Lorentzian spectrum of full width \\(\\Gamma\\) at half maximum (Weisskopf and Wigner 1930). The exponential law is an approximation: theory predicts departures at very short and very long times, and short-time ones have been seen for atoms tunnelling out of a trap (Wilkinson et al. 1997).",
     "standing": "proved",
-    "sources": ["V. Weisskopf and E. Wigner, Berechnung der natürlichen Linienbreite auf Grund der Diracschen Lichttheorie, Zeitschrift für Physik 63, 54 (1930)"],
+    "sources": ["V. Weisskopf and E. Wigner, Berechnung der natürlichen Linienbreite auf Grund der Diracschen Lichttheorie, Zeitschrift für Physik 63, 54 (1930)", "S. R. Wilkinson et al., Experimental evidence for non-exponential decay in quantum tunnelling, Nature 387, 575 (1997)"],
     "status": "described",
     "added": "2026-12-29",
-    "updated": "2026-12-29"
+    "updated": "2027-01-01"
   },
   {
     "id": "quantum-regression-theorem",

@@ -12,7 +12,7 @@ Between two mirrors light can vibrate only in certain patterns, called modes, ea
 E_n = \hbar\omega\big(n + \tfrac12\big), \qquad n = 0, 1, 2, \dots
 \]
 
-The number \(n\) is the number of photons in the mode. Every photon of a mode brings the same energy \(\hbar\omega\). It also carries the momentum \(\hbar\omega/c\), though it has no mass. With \(n = 0\) the mode is empty but keeps half a step of energy.
+The number \(n\) is the number of photons in the mode. Every photon of a mode brings the same energy \(\hbar\omega\). In a beam, which travels in one direction, it also carries the momentum \(\hbar\omega/c\), though it has no mass; between the mirrors the wave runs both ways and the momentum averages to zero. With \(n = 0\) the mode is empty but keeps half a step of energy.
 
 The wave tells where a photon may be found, and the photon number tells how many clicks there can be. When a single photon meets a [[beam-splitters|beam splitter]], the wave goes both ways, but only one of two detectors clicks.
 
@@ -39,7 +39,7 @@ So about one in twenty of the pulses that are not empty holds more than one phot
 
 ## Hot and cold modes
 
-Everything warm gives off light, so a mode is rarely empty by itself. At the temperature \(T\) it holds on average
+Everything warm gives off light, so a mode left to itself need not be empty. At the temperature \(T\) it holds on average
 
 \[
 \bar n = \frac{1}{e^{\hbar\omega/k_BT} - 1}

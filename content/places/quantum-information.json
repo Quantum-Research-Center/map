@@ -1857,12 +1857,12 @@
     "parent": "entanglement-measures",
     "minzoom": 8,
     "pos": [22411, 41517],
-    "summary": "The entanglement of formation of any two-qubit state is a known function of its concurrence \\(C=\\max(0,\\lambda_1-\\lambda_2-\\lambda_3-\\lambda_4)\\), computed from the eigenvalues of \\(\\rho\\tilde\\rho\\) (Wootters 1998). For mixed states of larger systems no such formula is known in general, and the entanglement of formation has to be found by minimising over all ways of mixing the state from pure ones.",
+    "summary": "The entanglement of formation of any two-qubit state \\(\\rho\\) is a known function of its concurrence \\(C=\\max(0,\\lambda_1-\\lambda_2-\\lambda_3-\\lambda_4)\\). The \\(\\lambda_i\\) are, from the largest down, the square roots of the eigenvalues of \\(\\rho\\tilde\\rho\\), where \\(\\tilde\\rho=(Y\\otimes Y)\\rho^*(Y\\otimes Y)\\) is the state with both spins flipped (Wootters 1998). For mixed states of larger systems no such formula is known in general, and the entanglement of formation has to be found by minimising over all ways of mixing the state from pure ones.",
     "standing": "proved",
     "sources": ["W. K. Wootters, Entanglement of formation of an arbitrary state of two qubits, Phys. Rev. Lett. 80, 2245 (1998)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-31"
+    "updated": "2027-01-01"
   },
   {
     "id": "vidal-monotones",

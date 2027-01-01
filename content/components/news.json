@@ -338,7 +338,7 @@
    "title": "OpenAI claims the full Birch and Swinnerton-Dyer formula, beyond the prize problem",
    "kind": "news",
    "date": "2026-12-27",
-   "lastmod": "2026-12-27"
+   "lastmod": "2026-12-31"
   },
   {
    "href": "articles/openai-exponential-time-hypothesis/index.html",
@@ -493,6 +493,16 @@
    "lastmod": "2026-11-26",
    "places": [
     "circuit-synthesis"
+   ]
+  },
+  {
+   "href": "articles/us-agencies-name-algorithms-pqc-migration/index.html",
+   "title": "US agencies name the cryptography to replace first, and NIST sets the end of 2027 as the limit for P-256 and Ed25519",
+   "kind": "news",
+   "date": "2026-12-31",
+   "lastmod": "2026-12-31",
+   "places": [
+    "post-quantum-cryptography"
    ]
   },
   {

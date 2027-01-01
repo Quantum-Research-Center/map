@@ -2528,12 +2528,12 @@
     "parent": "simons-algorithm",
     "minzoom": 8,
     "pos": [33398, 13391],
-    "summary": "A function with \\(f(x)=f(x\\oplus s)\\) reveals \\(s\\) after \\(O(n)\\) quantum queries, while any randomized classical algorithm needs \\(\\Omega(2^{n/2})\\) (Simon 1997). It was the first exponential oracle separation and inspired Shor's algorithm.",
+    "summary": "Given a function that takes the same value on \\(x\\) and \\(y\\) exactly when \\(y=x\\) or \\(y=x\\oplus s\\), a quantum computer finds the hidden string \\(s\\) after \\(O(n)\\) queries, while every randomized classical algorithm needs \\(\\Omega(2^{n/2})\\), even if it may sometimes err. It was the first exponential gap in queries over classical algorithms that may err, and it inspired Shor's algorithm (Simon 1997).",
     "standing": "proved",
     "sources": ["D. R. Simon, On the power of quantum computation, SIAM J. Comput. 26, 1474 (1997)"],
     "status": "described",
     "added": "2026-12-13",
-    "updated": "2026-12-13"
+    "updated": "2027-01-01"
   },
   {
     "id": "abelian-hsp-theorem",

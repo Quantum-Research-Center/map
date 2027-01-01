@@ -27,7 +27,7 @@ In finite dimension \(U^\dagger U = I\) already implies \(UU^\dagger = I\), so t
 ## Three ways to recognise one
 
 - **By its columns.** The columns of the matrix of \(U\) are the images of the basis vectors. \(U^\dagger U = I\) says that they have length one and are orthogonal to each other. A unitary turns one orthonormal basis into another, and any two orthonormal bases are related by one.
-- **By its eigenvalues.** If \(U\ket v = \lambda\ket v\), keeping lengths forces \(|\lambda| = 1\), so every eigenvalue is a phase \(e^{i\theta}\). A unitary also has an orthonormal basis of eigenvectors, and an operator with both properties is unitary.
+- **By its eigenvalues.** If \(U\ket v = \lambda\ket v\), keeping lengths forces \(|\lambda| = 1\), so every eigenvalue is a phase \(e^{i\theta}\). In finite dimension a unitary also has an orthonormal basis of eigenvectors, and an operator with both properties is unitary. In infinite dimension there may be no eigenvectors at all: shifting every wavefunction along a line is unitary and leaves no state of the line as it was, up to a phase.
 - **By its products.** If \(U\) and \(V\) are unitary, so is \(UV\), since \((UV)^\dagger UV = V^\dagger U^\dagger U V = I\). A long sequence of steps is one unitary, undone by running the inverses in reverse order.
 
 Being reversible is not enough. The operator \(\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}\) has an inverse, but it sends \(\ket1\) to \(\ket0 + \ket1\), of squared length 2, so no physical process carries it out with certainty.

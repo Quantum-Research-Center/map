@@ -786,11 +786,12 @@
     "summary": "Nuclear spins in a magnetic field precess at a frequency proportional to the field; a radio-frequency pulse at that frequency tips them, and their precession induces a measurable signal (Bloch 1946; Purcell, Torrey and Pound 1946). Small shifts in the frequency reveal each nucleus's chemical surroundings, which made NMR chemistry's main tool for structure, and field gradients that encode position turned it into MRI (Lauterbur 1973). Hahn's spin echo (1950) is the ancestor of dynamical decoupling, and liquid-state NMR ran the first quantum algorithms, factoring 15 with seven qubits (Vandersypen et al. 2001), though its signal shrinks exponentially as qubits are added.",
     "prereqs": ["spin", "relaxation"],
     "related": ["quantum-magnetometry", "dynamical-decoupling"],
-    "sources": ["F. Bloch, Nuclear induction, Phys. Rev. 70, 460 (1946)", "E. M. Purcell, H. C. Torrey and R. V. Pound, Resonance absorption by nuclear magnetic moments in a solid, Phys. Rev. 69, 37 (1946)", "E. L. Hahn, Spin echoes, Phys. Rev. 80, 580 (1950)", "L. M. K. Vandersypen et al., Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance, Nature 414, 883 (2001)"],
+    "sources": ["F. Bloch, Nuclear induction, Phys. Rev. 70, 460 (1946)", "E. M. Purcell, H. C. Torrey and R. V. Pound, Resonance absorption by nuclear magnetic moments in a solid, Phys. Rev. 69, 37 (1946)", "E. L. Hahn, Spin echoes, Phys. Rev. 80, 580 (1950)", "L. M. K. Vandersypen et al., Experimental realization of Shor's quantum factoring algorithm using nuclear magnetic resonance, Nature 414, 883 (2001)",
+ "P. C. Lauterbur, Image formation by induced local interactions: examples employing nuclear magnetic resonance, Nature 242, 190 (1973)"],
     "children_complete": false,
     "status": "described",
     "added": "2026-12-10",
-    "updated": "2026-12-10"
+    "updated": "2027-01-01"
   },
   {
     "id": "floquet-engineering",
