@@ -1015,6 +1015,7 @@
     if (t.gaps.length) nodes.push(el('h3', {textContent: 'Not yet on the map'}),
       el('ul', {}, ...t.gaps.map(([name, why]) => stationItem(el('strong', {textContent: name}), why))));
     card.replaceChildren(...nodes);
+    typeset(nodes);
     card.hidden = false;
     if (focus) title.focus({preventScroll: true});
     if (fly) {
@@ -1053,6 +1054,7 @@
     for (const [c, ids] of [...byField].sort((a, b) => a[0] - b[0]))
       nodes.push(el('p', {className: 'qmap-field-head', textContent: continents[c].name}), el('ul', {}, ...ids.map(pid => el('li', {}, placeButton(pid)))));
     card.replaceChildren(...nodes);
+    typeset(nodes);
     card.hidden = false;
     if (focus) title.focus({preventScroll: true});
     if (fly) {
@@ -1138,6 +1140,8 @@
   function stepList(steps, says) {
     return el('dl', {className: 'qmap-steps'}, ...steps.flatMap((step, i) => [el('dt', {textContent: step}), el('dd', {textContent: says[i]})]));
   }
+  // A place's name on a card or in a list: with its formulas as TeX where it has any. The map itself draws plain names.
+  const nameOf = p => (meta.tex || {})[p.id] || p.name;
   function typeset(nodes) {
     const list = nodes.filter(n => /\\\(|\\\[/.test(n.textContent));
     if (list.length) loadMathJax().then(() => MathJax.typesetPromise(list)).catch(() => {});
@@ -1406,8 +1410,10 @@
   }
   function placeButton(id) {
     const p = index.byId.get(id);
-    return p ? el('button', {type: 'button', className: 'qmap-link', textContent: p.name, onclick: () => select(id, {fly: true, focus: true})})
-      : document.createTextNode(id);
+    if (!p) return document.createTextNode(id);
+    const b = el('button', {type: 'button', className: 'qmap-link', textContent: nameOf(p), onclick: () => select(id, {fly: true, focus: true})});
+    typeset([b]);
+    return b;
   }
   function section(title, ids, collapsed = false) {
     if (!ids || !ids.length) return [];
@@ -1491,7 +1497,7 @@
   }
   function renderCard(e, data, focus) {
     const crumbs = chain(e);
-    const title = el('h2', {id: 'qmap-card-title', textContent: e.name, tabindex: '-1'});
+    const title = el('h2', {id: 'qmap-card-title', textContent: nameOf(e), tabindex: '-1'});
     const nodes = [el('button', {type: 'button', className: 'qmap-close', textContent: '×', ariaLabel: 'Close', onclick: () => { deselect(); canvas.focus(); }})];
     if (crumbs.length) {
       const nav = el('nav', {className: 'qmap-crumbs', ariaLabel: 'Where this is'});
@@ -1593,9 +1599,9 @@
         ...list('Research projects', data.prj), ...list('Papers and news', data.pap)];  // paper titles may hold TeX
       nodes.push(...pages);
       if (data.src) nodes.push(el('details', {}, el('summary', {textContent: 'Sources'}), el('ul', {}, ...data.src.map(t => el('li', {textContent: t})))));
-      typeset([summary, proved, strategies, ...pages].filter(Boolean));
     }
     card.replaceChildren(...nodes);
+    typeset(nodes);
     card.hidden = false;
     if (focus) title.focus({preventScroll: true});
   }

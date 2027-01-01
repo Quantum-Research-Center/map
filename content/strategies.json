@@ -505,7 +505,7 @@
     "id": "eliminate-the-far-level",
     "name": "Eliminate the far level",
     "question": "How do two things that never exchange energy still act on each other?",
-    "idea": "Two systems are coupled only through a third state that lies too far away in energy to be occupied. Second-order perturbation theory removes that state and leaves a direct coupling in its place, of size (coupling)² divided by the energy distance. The intermediate state is never populated, so its own defects hardly matter.",
+    "idea": "Two systems are coupled only through a third state that lies too far away in energy to be occupied. Second-order perturbation theory removes that state and leaves a direct coupling in its place, of size \\((\\text{coupling})^2\\) divided by the energy distance. The intermediate state is never populated, so its own defects hardly matter.",
     "engine": "schrieffer-wolff-transformation",
     "steps": [
       "Find the state that is coupled but too far away to be occupied",

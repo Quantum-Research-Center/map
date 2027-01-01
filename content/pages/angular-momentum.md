@@ -43,7 +43,7 @@ There are \(2j + 1\) values of \(m\). No equation of motion was used and no part
 
 ## Whole and half
 
-For a particle moving through space the wavefunction depends on its angle \(\varphi\) as \(e^{im\varphi}\). After a full turn it must return to itself, so \(m\) is whole, and \(j\), then written \(l\), is whole too. These are the [[spherical-harmonics|orbitals]] with \(l = 0, 1, 2, \dots\), called s, p, d.
+For a particle moving through space the wavefunction depends on its angle \(\varphi\) as \(e^{im\varphi}\). After a full turn it must return to itself, so \(m\) is whole, and \(j\), then written \(l\), is whole too. These are the [[spherical-harmonics|orbitals]] with \(l = 0, 1, 2, \dots\), called \(s\), \(p\), \(d\).
 
 The half-whole values are allowed by the algebra but cannot come from motion through space. Nature uses them all the same. They belong to [[spin|spin]].
 

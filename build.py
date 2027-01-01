@@ -30,8 +30,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent  # this repository; the site serves it at /map/
 DATA = ROOT / 'content'
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / 'scripts')]
 import frame  # noqa: E402  (the site's frame: bar, styles, fields; frame.py)
+from tex import bare, plain, tex_traps  # noqa: E402
 WORLD = 65536
 MAX_ZOOM = 14
 SEA_CHANNEL = 1500  # least distance between a coastline and the world's edge
@@ -48,7 +49,7 @@ STANDINGS = {
     'refuted': 'claimed, then disproved or withdrawn',
 }
 TOPIC_TYPES = ['area', 'method', 'object', 'principle']   # what a topic is (§A2); drawn as the marker's colour and shape
-KEYS = ['id', 'name', 'aliases', 'kind', 'type', 'area', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
+KEYS = ['id', 'name', 'tex', 'aliases', 'kind', 'type', 'area', 'parent', 'also_in', 'minzoom', 'pos', 'colour', 'coastline', 'summary',
         'standing', 'assumes', 'prereqs', 'related', 'effort', 'resources', 'page', 'sources', 'notes', 'children_complete', 'status',
         'former_ids', 'added', 'updated']
 LISTS = ['aliases', 'also_in', 'prereqs', 'related', 'resources', 'sources', 'former_ids']
@@ -333,7 +334,7 @@ def load(data=DATA):
 def paper_index(root=ROOT):
     """Approved papers by arXiv id, with the title and technique names that an argument's paper use cites and the site
     path of its page, from the manifest of the repository that publishes them, research (scripts/manifests.py)."""
-    return {p['id']: {'title': p['title'], 'methods': p.get('methods', []), 'page': f'{m["mount"]}/{p["href"]}'}
+    return {p['id']: {'title': p.get('tex') or p['title'], 'methods': p.get('methods', []), 'page': f'{m["mount"]}/{p["href"]}'}
             for m in component_manifests(root) for p in m['pages'] if p['kind'] == 'paper' and p.get('id')}
 
 
@@ -1185,6 +1186,8 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
                     errors.append(f'{where} is inside its own area')
         if not place.get('name'):
             errors.append(f'{where} missing name')
+        elif 'tex' in place and plain(str(place['tex'])) != place['name']:
+            errors.append(f'{where} tex is the name as a page sets it; its plain text must be the name')
         elif re.search(r'[\\$]', place['name']):
             errors.append(f'{where} names are plain text; put notation in the summary')
         if kind == 'continent':
@@ -1228,6 +1231,8 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
         summary = place.get('summary', '')
         if summary and PLACEHOLDER.search(summary):
             errors.append(f'{where} summary is placeholder text')
+        errors += [f'{where} maths outside \\( \\) (content/quantummap.md §A5): {x}' for x in
+                   bare({k: place.get(k) for k in ('summary', 'assumes', 'sources')}) + tex_traps([summary, place.get('sources', [])])]
         level = STATUSES.index(status) if status in STATUSES else 0
         if level >= 1 and not (summary and place.get('sources')):
             errors.append(f'{where} status {status} needs a summary and sources')
@@ -1252,6 +1257,9 @@ def check(m, baseline=None, relocated=(), root=None, require_pos=True):
                     errors.append(f'{where} resource {res["href"]} is not a page')
     if errors:
         return errors
+    errors += [f'{kind} {x}: maths outside \\( \\) (content/quantummap.md §A5)' for kind, entries in
+               (('thread', m.threads), ('move', m.arguments), ('strategy', m.strategies))
+               for x in bare({str(e.get('id')): {k: v for k, v in e.items() if k not in ('id', 'colour', 'papers')} for e in entries})]
     errors += graph_errors(m)
     errors += thread_errors(m)
     errors += argument_errors(m)
@@ -1544,7 +1552,7 @@ class PlaceHref:
         return f'{self.prefix}{pid}.html' if 'pos' in self.m.places[pid] else f'{self.prefix}../index.html#place={pid}'
 
     def name(self, pid):
-        return html.escape(self.m.places[pid]['name']) if pid in self.m.places else pid
+        return name_html(self.m.places[pid]) if pid in self.m.places else pid
 
 
 def page_site_href(root):
@@ -1568,7 +1576,9 @@ def page_errors(m, root=None):
         if not place.get('page') or not path.is_file():
             continue
         problems = []
-        markdown(path.read_text(), PlaceHref(m), page_site_href(root), problems)
+        text = path.read_text()
+        markdown(text, PlaceHref(m), page_site_href(root), problems)
+        problems += [f'maths outside \\( \\) at {x}' for x in bare(text.split('\n\n')) + tex_traps(text)]
         if not (place.get('summary') and place.get('sources')):
             problems.append('a place with a page needs a summary (the page\'s standfirst) and sources')
         errors += [f'{pid}: page: {p}' for p in problems]
@@ -1596,8 +1606,9 @@ def catalogue(root=ROOT):
         if p['kind'] == 'list' or (p['kind'] == 'page' and not p.get('places')):
             continue  # a course's other pages (slides, glossary) only when they are attached to a place
         course = next((title for folder, title in titles.items() if key.startswith(folder)), None)
-        label = (p['title'] + ' (course)' if p['kind'] == 'course' else
-                 f'{p["title"]} ({course})' if p['kind'] in ('chapter', 'page') and course else p['title'])
+        title = p.get('tex') or p['title']  # the manifest's plain title, or the title as a page sets it
+        label = (title + ' (course)' if p['kind'] == 'course' else
+                 f'{title} ({course})' if p['kind'] in ('chapter', 'page') and course else title)
         # A research question, category or theorem is a page of the site on a place's card, as it always was.
         items[key] = {'label': label, 'kind': p['kind'] if p['kind'] in LAYER_OF else 'page', **({'date': p['date']} if p.get('date') else {})}
     return items
@@ -1664,7 +1675,7 @@ def suggest_links(m, pages, walk):
                          re.I)
     found = []
     for key, info in sorted(pages.items()):
-        label = info['label']
+        label = plain(info['label'])
         if key.startswith('education/'):              # a chapter's label ends with its course's name in brackets
             label = re.sub(r'\s*\([^()]*\)\s*$', '', label)
         for hit in dict.fromkeys(pattern.findall(label)):
@@ -2290,7 +2301,7 @@ def projects_on_map(m, root=ROOT):
         for p in manifest.get('projects', []):
             ids = [pid for pid in p.get('places', []) if pid in m.places and 'pos' in m.places[pid]]
             if ids:
-                out[p['id']] = {'id': p['id'], 't': p['title'], 'h': p['site'], 'g': p['repository'],
+                out[p['id']] = {'id': p['id'], 't': p.get('tex') or p['title'], 'h': p['site'], 'g': p['repository'],
                                 'q': p.get('question') or '', 'd': p.get('description') or '', 's': ids}
     return out
 
@@ -2441,6 +2452,22 @@ def svg_text(text):
     return html.escape(text, quote=False)
 
 
+def math_scripts(up):
+    return (f'<script defer src="{up}assets/mathjax-config.js"></script>'
+            f'<script defer src="{up}assets/vendor/mathjax/tex-svg.js"></script>')
+
+
+def name_html(place):
+    """A place's name on a page: with its formulas as TeX where it has any (`tex`), for MathJax to set."""
+    return html.escape(place.get('tex') or place['name'])
+
+
+def name_label(place, short, room, attributes):
+    """A place's name as a label of a figure: cut to `short`, or, with formulas, whole and fitted to `room`."""
+    tex = f' data-math="{html.escape(place["tex"])}" data-max-width="{room:.0f}"' if place.get('tex') else ''
+    return f'<text {attributes}{tex}>{svg_text(short)}</text>'
+
+
 def field_colour(m, pid):
     return f"var({m.places[m.continent(pid)].get('colour', '--ink')})"
 
@@ -2478,12 +2505,12 @@ def roads_figure(m, pid, before, after, ref):
         short = name if len(name) <= fit else name[:fit - 1].rstrip() + '…'
         if kind == 'here':
             marks.append(f'<circle class="here" cx="{X}" cy="{y(i)}" r="8" style="fill:{field_colour(m, x)}"/>'
-                         f'<text class="here" x="{T}" y="{y(i) + 5}">{svg_text(short)}</text>')
+                         + name_label(m.places[x], short, W - T - 8, f'class="here" x="{T}" y="{y(i) + 5}"'))
         else:
             marks.append(f'<a href="{ref(x)}"><title>{svg_text(name)}</title>'
                          f'<circle cx="{X}" cy="{y(i)}" r="5" style="fill:{field_colour(m, x)}"/>'
-                         f'<text x="{T}" y="{y(i) + 5}">{svg_text(short)}</text></a>')
-    name = html.escape(m.places[pid]['name'])
+                         + name_label(m.places[x], short, W - T - 8, f'x="{T}" y="{y(i) + 5}"') + '</a>')
+    name = name_html(m.places[pid])
     parts = []
     if before:
         parts.append(f'above it, the {len(before)} place{"s" if len(before) != 1 else ""} it needs first')
@@ -2542,12 +2569,12 @@ def locator_figure(m, pid, ref):
             if any(not (box[2] < c[0] or box[0] > c[2] or box[3] < c[1] or box[1] > c[3]) for c in boxes if c != (a - 5, b - 5, a + 5, b + 5)):
                 continue
             labels.append(box)
-            return f'<text{' class="here"' if here else ''} x="{tx:.0f}" y="{ty + size * .35:.0f}" text-anchor="{anchor}">{svg_text(short)}</text>'
+            return name_label(m.places[x], short, w, ('class="here" ' if here else '') + f'x="{tx:.0f}" y="{ty + size * .35:.0f}" text-anchor="{anchor}"')
         if here:                               # the place is always named, on a backing that keeps it legible
             x0 = a + 12 if a < W / 2 else a - 12 - w
             x0 = max(4, min(x0, W - 4 - w))   # kept inside the frame
             labels.append((x0, b - size * .8, x0 + w, b + size * .35))
-            return f'<text class="here halo" x="{x0:.0f}" y="{b + size * .35:.0f}" text-anchor="start">{svg_text(short)}</text>'
+            return name_label(m.places[x], short, w, f'class="here halo" x="{x0:.0f}" y="{b + size * .35:.0f}" text-anchor="start"')
         return ''
     ax, ay = at(pid)
     near = sorted((x for x in group if x != pid), key=lambda x: (at(x)[0] - ax) ** 2 + (at(x)[1] - ay) ** 2)
@@ -2563,9 +2590,8 @@ def locator_figure(m, pid, ref):
                      f'<circle cx="{a:.0f}" cy="{b:.0f}" r="4" style="fill:{field_colour(m, x)}"/>{texts.get(x, "")}</a>')
     marks.append(f'<circle class="ring" cx="{ax:.0f}" cy="{ay:.0f}" r="11"/>'
                  f'<circle class="here" cx="{ax:.0f}" cy="{ay:.0f}" r="7" style="fill:{field_colour(m, pid)}"/>{texts[pid]}')
-    name = m.places[pid]['name']
     region = html.escape(m.places[parent]['name'])
-    caption = (f'{html.escape(name)} among the {len(group) - 1} other places of {region}, at their positions on the map.'
+    caption = (f'{name_html(m.places[pid])} among the {len(group) - 1} other places of {region}, at their positions on the map.'
                ' Each dot is a link to its place.')
     return (f'<figure class="place-figure"><svg viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="group" aria-labelledby="fig-{pid}">'
             f'<rect class="ground" x="1" y="1" width="{W - 2}" height="{H - 2}" rx="6"/>{"".join(marks)}</svg>'
@@ -2672,7 +2698,7 @@ def build_place_pages(m, out, items=None):
         problems = []
         written = p.get('page') and (DATA / 'pages' / f'{pid}.md').is_file()
         body = markdown((DATA / 'pages' / f'{pid}.md').read_text(), ref, page_site_href(None), problems) if written else ''
-        crumbs = site_crumbs(f'map/places/{pid}.html', p['name'],  # Map › field › subfield › … › the place
+        crumbs = site_crumbs(f'map/places/{pid}.html', p.get('tex') or p['name'],  # Map › field › subfield › … › the place
                              [(f'map/places/{a}.html' if 'pos' in m.places[a] else f'index.html#place={a}', m.places[a]['name'])
                               for a in reversed(m.ancestors(pid))])
         before, after = by_name(p.get('prereqs', [])), by_name(leads[pid])
@@ -2685,7 +2711,7 @@ def build_place_pages(m, out, items=None):
             if not xs:
                 return ''
             return (f'<h2>{title}</h2><ul class="place-list">' +
-                    ''.join(f'<li><a href="{ref(x)}">{html.escape(m.places[x]["name"])}</a></li>' for x in xs) + '</ul>')
+                    ''.join(f'<li><a href="{ref(x)}">{name_html(m.places[x])}</a></li>' for x in xs) + '</ul>')
 
         def pages(title, xs):
             if not xs:
@@ -2701,7 +2727,7 @@ def build_place_pages(m, out, items=None):
             blocks = ''.join(
                 f'<h3><a href="../index.html#place={pid}&amp;move={aid}">{html.escape(name)}</a></h3><p>{html.escape(step, quote=False)}</p>'
                 '<ul class="place-list">' +
-                ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a> '
+                ''.join(f'<li><a href="{ref(o)}">{name_html(m.places[o])}</a> '
                         f'<span>{html.escape(c, quote=False)}</span></li>' for o, c in others) +
                 ''.join(f'<li><a href="{up}{html.escape(m.papers[q]["page"])}">{html.escape(title)}</a> '
                         f'<span>Paper · {html.escape(c, quote=False)}</span></li>' for q, title, c in cites) + '</ul>'
@@ -2713,11 +2739,11 @@ def build_place_pages(m, out, items=None):
                 return ''
             return '<h2>Proof strategies</h2>' + ''.join(
                 f'<h3><a href="../index.html#place={pid}&amp;strategy={sid}">{html.escape(name)}</a></h3>' +
-                ''.join((f'<p>{html.escape(m.places[thm]["name"])}</p>' if thm != pid else '') + '<dl class="place-steps">' +
+                ''.join((f'<p>{name_html(m.places[thm])}</p>' if thm != pid else '') + '<dl class="place-steps">' +
                         ''.join(f'<dt>{html.escape(t)}</dt><dd>{html.escape(v, quote=False)}</dd>' for t, v in zip(steps, vals)) +
                         '</dl>' for thm, *vals in rows) +
                 '<ul class="place-list">' +
-                ''.join(f'<li><a href="{ref(o)}">{html.escape(m.places[o]["name"])}</a>'
+                ''.join(f'<li><a href="{ref(o)}">{name_html(m.places[o])}</a>'
                         '</li>' for o in others) + '</ul>'
                 for sid, name, steps, rows, others in uses)
 
@@ -2739,14 +2765,12 @@ def build_place_pages(m, out, items=None):
         summary = html.escape(p['summary'], quote=False)
         if p.get('assumes'):   # what a conditional result rests on, said where its claim is
             summary += f'</p><p class="place-assumes">Assumes {html.escape(p["assumes"], quote=False)}.'
-        text = body + summary + extra
-        mathjax = (f'<script defer src="{up}assets/mathjax-config.js"></script>'
-                   f'<script defer src="{up}assets/vendor/mathjax/tex-svg.js"></script>'
-                   if '\\(' in text or '\\[' in text else '')
+        text = body + summary + extra + name_html(p) + figure
+        mathjax = math_scripts(up) if '\\(' in text or '\\[' in text else ''
         title = html.escape(p['name'])
-        description = html.escape(re.sub(r'\\[()\[\]]', '', p['summary']))
+        description = html.escape(plain(p['summary']))
         ld = {'@context': 'https://schema.org', '@type': 'DefinedTerm', '@id': f'{base}map/places/{pid}.html',
-              'identifier': pid, 'name': p['name'], 'description': re.sub(r'\\[()\[\]]', '', p['summary']),
+              'identifier': pid, 'name': p['name'], 'description': plain(p['summary']),
               'url': f'{base}map/places/{pid}.html',
               'inDefinedTermSet': {'@type': 'DefinedTermSet', 'name': 'Quantum map', 'url': f'{base}map/data/'}}
         if p.get('aliases'):
@@ -2756,7 +2780,7 @@ def build_place_pages(m, out, items=None):
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{title} | Quantum map | Quantum Research Center</title><meta name="description" content="{description}"><link rel="canonical" href="{base}map/places/{pid}.html"><link rel="icon" href="{up}icons/icon.svg"><script src="{up}assets/theme.js"></script><script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}assets/editorial.css"><link rel="stylesheet" href="../place.css">{mathjax}{structured}</head>
 <body class="editorial"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo('editorial-brand', up + 'index.html')}{site_navigation(f'map/places/{pid}.html', 'editorial-nav')}</header><main id="main" tabindex="-1" class="editorial-main"><article class="general-article place-page">
 {crumbs}
-<header><p class="story-label">{kind}</p><h1>{title}</h1><p class="article-deck">{summary}</p>
+<header><p class="story-label">{kind}</p><h1>{name_html(p)}</h1><p class="article-deck">{summary}</p>
 <p class="place-actions"><a href="../index.html#place={pid}">See it on the map</a><a href="../index.html#dir=..{pid}">Directions to here</a></p></header>
 {figure}
 <div class="article-prose">
@@ -2779,15 +2803,16 @@ def build_place_index(m, target, base, site):
     def tree(pid):
         kids = sorted((x for x in m.children.get(pid, []) if 'pos' in m.places[x]), key=lambda x: m.places[x]['name'].lower())
         inner = '<ul>' + ''.join(tree(x) for x in kids) + '</ul>' if kids else ''
-        return f'<li><a href="{pid}.html">{html.escape(m.places[pid]["name"])}</a>{inner}</li>'
+        return f'<li><a href="{pid}.html">{name_html(m.places[pid])}</a>{inner}</li>'
     fields = [c['id'] for c in m.world if 'pos' in m.places.get(c['id'], {})]
     count = sum(1 for p in m.places.values() if 'pos' in p)
     body = ''.join(f'<section class="place-tree-field" style="--field:var({m.places[f].get("colour", "--ink")})"><h2><a href="{f}.html">'
                    f'{html.escape(m.places[f]["name"])}</a></h2><ul class="place-tree">' +
                    ''.join(tree(x) for x in sorted(m.children.get(f, []), key=lambda x: m.places[x]['name'].lower()) if 'pos' in m.places[x]) +
                    '</ul></section>' for f in fields)
+    mathjax = math_scripts(up) if '\\(' in body else ''
     page = f"""<!doctype html><!-- Generated by build.py in the map repository from the map data. -->
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Every place on the quantum map | Quantum Research Center</title><meta name="description" content="The {count} places of the quantum map, by field and subfield, each with its own page."><link rel="canonical" href="{base}map/places/"><link rel="icon" href="{up}icons/icon.svg"><script src="{up}assets/theme.js"></script><script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}assets/editorial.css"><link rel="stylesheet" href="../place.css"></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Every place on the quantum map | Quantum Research Center</title><meta name="description" content="The {count} places of the quantum map, by field and subfield, each with its own page."><link rel="canonical" href="{base}map/places/"><link rel="icon" href="{up}icons/icon.svg"><script src="{up}assets/theme.js"></script><script src="{up}navigation.js"></script><link rel="stylesheet" href="{up}styles.css"><link rel="stylesheet" href="{up}assets/editorial.css"><link rel="stylesheet" href="../place.css">{mathjax}</head>
 <body class="editorial"><a class="skip-link" href="#main">Skip to content</a><header class="site-bar toolbar editorial-header">{site_logo('editorial-brand', up + 'index.html')}{site_navigation('map/places/index.html', 'editorial-nav')}</header><main id="main" tabindex="-1" class="editorial-main"><article class="general-article place-page">
 {site_crumbs('map/places/index.html', 'Every place')}
 <header><p class="story-label">Quantum map</p><h1>Every place on the map</h1><p class="article-deck">The map's {count} places as a list, by field and subfield. Each name leads to its page; the map shows where it lies. The same places and their relations are published <a href="../data/index.html">as data</a>.</p></header>
@@ -2920,6 +2945,7 @@ def build_page(m, out, index, top, version, nav=True):
     meta = {'version': version, 'world': WORLD, 'dataZoom': top, 'maxZoom': MAX_ZOOM, 'kinds': KIND_ORDER, 'types': TOPIC_TYPES,
             'tiles': index, 'continents': [{'id': c['id'], 'name': c['name'], 'colour': c.get('colour', '--ink'),
                                             'pos': c['pos'], 'coast': c['coastline']} for c in m.world],
+            'tex': {pid: p['tex'] for pid, p in m.places.items() if p.get('tex')},   # names with formulas, as a card sets them
             'search': {f.stem: hashlib.sha256(f.read_bytes()).hexdigest()[:8] for f in sorted((out / 'search').glob('*.json'))}}
     data = json.dumps(meta, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
     from site_logo import site_logo

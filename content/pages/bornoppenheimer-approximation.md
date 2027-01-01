@@ -30,7 +30,7 @@ The first is for electrons, the second for vibrations and the third for rotation
 
 ## A worked example
 
-In the hydrogen molecule H₂ two protons swing against each other, so the mass that counts is half a proton mass, 918 electron masses. The formula predicts steps of about \(\sqrt{918} \approx 30\). Measured are:
+In the hydrogen molecule \(\mathrm{H_2}\) two protons swing against each other, so the mass that counts is half a proton mass, 918 electron masses. The formula predicts steps of about \(\sqrt{918} \approx 30\). Measured are:
 
 - Electrons: about 11 eV.
 - Vibration: 0.516 eV, smaller by a factor of 22.
@@ -44,7 +44,7 @@ Now replace the protons by deuterons, which are twice as heavy. The electrons do
 
 The measured value is 0.371 eV. The small difference arises because the valley is not exactly a parabola.
 
-The approximation also predicts that D₂ is harder to break. Even at rest a molecule keeps half a step of vibration, 0.270 eV for H₂ and 0.192 eV for D₂. Both start from the same valley, so D₂ lies lower by 0.078 eV. That is the difference measured between the energies needed to break them, 4.478 and 4.556 eV. Reactions in which a hydrogen atom is moved can run several times more slowly with deuterium, and chemists use this to find out which step of a reaction is the slow one.
+The approximation also predicts that \(\mathrm{D_2}\) is harder to break. Even at rest a molecule keeps half a step of vibration, 0.270 eV for \(\mathrm{H_2}\) and 0.192 eV for \(\mathrm{D_2}\). Both start from the same valley, so \(\mathrm{D_2}\) lies lower by 0.078 eV. That is the difference measured between the energies needed to break them, 4.478 and 4.556 eV. Reactions in which a hydrogen atom is moved can run several times more slowly with deuterium, and chemists use this to find out which step of a reaction is the slow one.
 
 ## Where it fails
 

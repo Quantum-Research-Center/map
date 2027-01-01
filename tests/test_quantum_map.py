@@ -197,6 +197,22 @@ class ValidationTests(unittest.TestCase):
         self.assertTrue(any('placeholder' in e for e in errors))
         self.assertTrue(any('plain text' in e for e in errors))
 
+    def test_mathematics_outside_tex_is_rejected(self):
+        m = placed()
+        m.places['alpha-0']['summary'] = 'Holds with probability at most 1/3 for spin-1/2.'
+        m.places['alpha-1']['sources'] = [r'A. Author, The \(\lambda\)-point and H₂, Journal 1, 1 (1938)']
+        errors = [e for e in qmap.check(m) if 'maths outside' in e]
+        self.assertEqual([e.split(':')[0] for e in errors], ['alpha-0', 'alpha-1'])
+
+    def test_a_name_with_a_formula_reads_the_same_in_both_forms(self):
+        m = placed()
+        m.places['alpha-1'].update(name='1/f noise', tex=r'\(1/f\) noise')
+        self.assertFalse([e for e in qmap.check(m) if 'tex is the name' in e])
+        self.assertIn(r'\(1/f\) noise', qmap.name_html(m.places['alpha-1']))
+        self.assertIn(r'data-math="\(1/f\) noise"', qmap.name_label(m.places['alpha-1'], '1/f noise', 300, 'x="1"'))
+        m.places['alpha-1']['tex'] = r'\(1/g\) noise'
+        self.assertTrue([e for e in qmap.check(m) if 'tex is the name' in e])
+
     def test_status_requires_its_fields(self):
         m = placed()
         m.places['alpha-0']['status'] = 'described'

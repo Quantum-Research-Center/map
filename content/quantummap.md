@@ -148,7 +148,7 @@ Only `id`, `name`, `kind`, `parent`, `minzoom` and `status` are required, and `t
 Field rules:
 
 - **`id`** — kebab-case, globally unique and **permanent**. To rename a place, change `name` and keep `id`. If the id itself must change, keep the old one in `former_ids` so old links still resolve.
-- **`name`** — the name used in textbooks and reviews. Map labels are drawn on a canvas and cannot hold MathJax, so names are **plain text, never notation**: "Bell states", not `\(\ket{\Phi^+}\)`.
+- **`name`** — the name used in textbooks and reviews. Map labels are drawn on a canvas and cannot hold MathJax, so names are **plain text, never notation**: "Bell states", not `\(\ket{\Phi^+}\)`. A name that cannot do without a formula ("1/f noise") also has **`tex`**, the same name with the formula in TeX, which its page and the lists set; its plain text must equal the name.
 - **`kind`** — one of `continent, subfield, topic, concept, result, algorithm, protocol, code, experiment, platform, detail`. The kind sets the marker icon and the default `minzoom`:
   - subfield 2
   - topic 4
@@ -345,7 +345,8 @@ A new place goes inside its parent's territory:
 - `minzoom` is at least the kind's default and greater than the parent's `minzoom`
 - status requirements (§A4) are met; no summary matches the placeholder patterns ("is included under", "is a topic in", "this topic", "various", "etc.")
 - every `resources` href and `crosswalk.json` target is an existing page
-- `name` contains no TeX delimiters
+- `name` contains no TeX delimiters, and `tex`, where given, reads the same as `name`
+- mathematics in summaries, sources, threads, moves, strategies and pages is TeX (`scripts/tex.py`, shared with the research and news repositories)
 - positions match the last committed version for every place that existed before. The check compares against `git show HEAD:…`, which enforces "never moves". A moved place passes only if `LOG.md` contains the line ``Relocated `ID` from [x, y]: reason``. A place that disappears passes only if its id is kept in some place's `former_ids`. While a re-survey is uncommitted (`layout.json`'s `surveyed` date differs from the committed one and `LOG.md` contains `Re-surveyed the map on DATE`), every place may have moved.
 - neighbouring coastlines do not overlap.
 - every thread has a unique id and colour, a name, an idea and at least three stations; each station is a placed place (not a field), appears once and says how the idea appears there; no gap names a place the map now has.

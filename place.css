@@ -17,7 +17,7 @@
    (what it needs above, what needs it below), with no roads among the places of its region, or for a field its
    coastline, places and named subfields. */
 .place-figure { margin: 28px 0 8px; }
-.place-figure svg { display: block; width: 100%; max-width: 360px; height: auto; overflow: visible; font: 14px/1 var(--sans); }
+.place-figure > svg { display: block; width: 100%; max-width: 360px; height: auto; overflow: visible; font: 14px/1 var(--sans); }
 .place-figure text { fill: var(--ink); }
 .place-figure a text { fill: var(--blue-strong); font-size: 12px; }
 .place-figure a text.here, .place-figure text.here { font-size: 14px; }
@@ -38,7 +38,7 @@
 .place-tree { padding-left: 14px; }
 .place-tree > li > a { font-weight: 600; }
 .place-figure .ring { fill: none; stroke: var(--heading); stroke-width: 1.5; }
-.place-figure.field-figure svg { max-width: 520px; }
+.place-figure.field-figure > svg { max-width: 520px; }
 .place-figure .shore { fill-opacity: .08; stroke-opacity: .55; stroke-width: 1.5; }
 .place-figure .spot { fill-opacity: .55; }
 .place-figure circle.sub { stroke: var(--paper); stroke-width: 2; }

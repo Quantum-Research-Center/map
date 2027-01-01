@@ -124,7 +124,7 @@ Summaries follow the site's voice (AGENTS.md: clarity, precision, no filler):
 - **Second sentence (optional): why it matters,** meaning what it makes possible, what it is used for or what it is famous for.
 - No "X is a topic in Y", "this concept", "various", "etc.", or hype ("revolutionary", "powerful").
 - Use the same term for the same thing everywhere; check how neighbouring places phrase it.
-- Math goes in `\(...\)` and only when it is clearer than words. Names stay plain text.
+- Mathematics, down to a single symbol, variable or fraction, is TeX in `\(...\)`, in summaries, sources, threads, moves, strategies and pages alike, and only when it is clearer than words. `build.py check` stops at mathematics outside TeX. Names stay plain text; the rare name with a formula also has `tex` (quantummap.md §A4).
 - **Be accurate before you are complete.** If you are unsure of a claim, check a source or leave it out. Before writing *only*, *needs*, *cannot*, *always* or *is called*, look for the exception; it is the fault found most often. Before committing, read what `python3 scripts/daily.py sweep` lists (such sentences in the places changed today) and reword each one you cannot defend.
 
 Example:
