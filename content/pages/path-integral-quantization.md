@@ -66,7 +66,7 @@ In electromagnetism, and in the theories of the other forces, many different fie
 
 ## What is not settled
 
-The sum over all histories is a definite mathematical object for one particle in imaginary time and for some fields in fewer dimensions. For the theories of nature in four dimensions no complete definition exists. A proof that one exists for Yang–Mills theory, the theory of the strong force without quarks, with a gap above the vacuum, is one of the Millennium Prize Problems.
+The sum over all histories is a definite mathematical object for one particle in imaginary time and for some fields in fewer dimensions. For the theories of nature in four dimensions no complete definition exists. A proof that one exists for the strong force without quarks (Yang–Mills theory), with a gap above the vacuum, is one of the Millennium Prize Problems.
 
 ## Where it leads
 

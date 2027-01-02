@@ -201,7 +201,7 @@
     "parent": "mathematical-foundations",
     "minzoom": 3,
     "pos": [36925, 32366],
-    "summary": "Operators equal to their own adjoint, \\(A=A^\\dagger\\), so that \\(\\bra{\\psi}A\\ket{\\psi}\\) is real for every state. Their eigenvalues are real and their eigenvectors for different eigenvalues are orthogonal, which is why observables are Hermitian: real values, perfectly distinguishable outcomes. Each Hermitian operator \\(H\\) generates a family of unitaries \\(e^{-iHt}\\) and every continuous one-parameter unitary group arises this way (Stone 1932), which ties observables to symmetries and the Hamiltonian to time evolution.",
+    "summary": "Operators equal to their own adjoint, \\(A=A^\\dagger\\), so that \\(\\bra{\\psi}A\\ket{\\psi}\\) is real for every state. Their eigenvalues are real and their eigenvectors for different eigenvalues are orthogonal, which is why observables are Hermitian: real values, perfectly distinguishable outcomes. Each Hermitian operator \\(H\\) generates a family of unitaries \\(e^{-iHt}\\) and every continuous family with \\(U(s)U(t)=U(s+t)\\) arises this way (Stone 1932), which ties observables to symmetries and the Hamiltonian to time evolution.",
     "prereqs": ["linear-operators", "inner-product"],
     "page": true,
     "sources": ["M. A. Nielsen and I. L. Chuang, Quantum Computation and Quantum Information, Cambridge University Press (2000), chapter 2", "M. H. Stone, On one-parameter unitary groups in Hilbert space, Annals of Mathematics 33, 643 (1932)", "J. von Neumann, Mathematische Grundlagen der Quantenmechanik, Springer (1932); English translation, Mathematical Foundations of Quantum Mechanics, Princeton University Press (1955)"],

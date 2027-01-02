@@ -1109,3 +1109,4 @@ One entry per session, newest last (content/quantummap-daily.md §B9).
 - Unchecked: the arXiv preprint cited on Syndrome measurement could not be opened.
 - Relocations: none. No place added or moved.
 - Next: the 14 summaries corrected from general knowledge on 31 December still lack a looked-up source; then the ~90 summaries that name a work their sources do not list.
+- Same day, after the owner set five design principles (minimality, generality, conceptual clarity, simplicity, visual first): the 21 edits were reread against them. Five were reworded to read more simply, facts unchanged: Ising model, Path-integral quantization, Pauli gates, Bell states, Hermitian operators. Candidates for a figure rather than more words: the balanced beam splitter on Photonic qubits, and the finite-dimension condition, now stated on three pages.

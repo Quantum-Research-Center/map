@@ -1,6 +1,6 @@
 ## What are the simplest things to do to a qubit?
 
-A classical bit allows one change: flip it. A [[qubits|qubit]] has a second property that can be flipped, the sign between its two parts. Flipping one, flipping the other and flipping both are the three Pauli gates. They are the simplest operations on a qubit, and at the same time a basis in which all others can be written.
+A classical bit allows one change: flip it. A [[qubits|qubit]] has a second property that can be flipped, the sign between its two parts. Flipping one, flipping the other and flipping both are the three Pauli gates. They are the simplest operations on a qubit, and with doing nothing they are enough to write every other operation on a qubit as a weighted sum.
 
 ## The three gates
 
