@@ -79,6 +79,6 @@ Because the description is short, circuits made of [[clifford-group|Clifford gat
 
 ## Where it leads
 
-[[css-codes|CSS codes]] keep the checks made of \(X\) apart from those made of \(Z\), and so reduce the design to classical codes. The [[surface-code|surface code]] has checks on four neighbouring qubits only and is the best known of the codes being built. How the checks are measured with faulty gates is the subject of [[syndrome-measurement|syndrome measurement]], and [[quantum-ldpc-codes|quantum LDPC codes]] look for more logical qubits with checks that stay small.
+[[css-codes|CSS codes]] keep the checks made of \(X\) apart from those made of \(Z\), and so reduce the design to classical codes. The [[surface-code|surface code]] has checks on at most four neighbouring qubits and is the best known of the codes being built. How the checks are measured with faulty gates is the subject of [[syndrome-measurement|syndrome measurement]], and [[quantum-ldpc-codes|quantum LDPC codes]] look for more logical qubits with checks that stay small.
 
 The chapter [Stabilizer Codes](/education/error-correction/03-stabilizer-codes.html) of Quantum Error Correction develops the method with more examples.

@@ -46,7 +46,7 @@ The probability of one photon in each output is \((T - R)^2\).
 
 If the photons differ, say in colour or time of arrival, the two ways could be told apart in principle, and the probabilities add instead: \(T^2 + R^2\). That gives \(\tfrac12\) in the first case and \(\tfrac59\) in the second.
 
-So a count of coincidences measures how much alike two photons are, which is the standard test of a single-photon source. No force acts between the photons. The effect comes only from adding amplitudes.
+So a count of coincidences measures how much alike two photons are, which is one of the standard tests of a single-photon source. No force acts between the photons. The effect comes only from adding amplitudes.
 
 ## The empty input
 

@@ -44,7 +44,7 @@ The powers add up to \(2^t - 1\) uses of \(U\). Each further digit doubles the w
 
 It is still a price that grows exponentially with the number of digits. Phase estimation is fast in one of two cases. Either a few digits are enough, as for energies in chemistry. Or \(U^{2^j}\) can be computed directly without repeating \(U\), as in Shor's algorithm.
 
-The number of qubits can be reduced. Kitaev's version uses a single control qubit again and again, starting with the last digit and correcting the phase for the digits already known.
+The number of qubits can be reduced. An iterative version uses a single control qubit again and again, starting with the last digit and correcting the phase for the digits already known.
 
 ## When the state is not an eigenstate
 

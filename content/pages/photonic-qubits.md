@@ -32,7 +32,7 @@ Copying them on the way is forbidden by the [[no-cloning-theorem|no-cloning theo
 
 A gate such as the controlled-NOT requires that one qubit changes what happens to the other. In glass or in empty space photons pass through each other. Materials in which one photon noticeably changes the path of another are rare and lose light.
 
-But when two equal photons meet at a beam splitter, they always leave together. This [[hongoumandel-effect|Hong–Ou–Mandel effect]] is not a force, only interference. In 2001 Knill, Laflamme and Milburn showed that together with extra photons and detectors it is enough. The measurement of the extra photons does what the missing force cannot. The gate succeeds only sometimes, but the detectors say when.
+But when two equal photons meet at a balanced beam splitter, they always leave together. This [[hongoumandel-effect|Hong–Ou–Mandel effect]] is not a force, only interference. In 2001 Knill, Laflamme and Milburn showed that together with extra photons and detectors it is enough. The measurement of the extra photons does what the missing force cannot. The gate succeeds only sometimes, but the detectors say when.
 
 ## A worked example
 

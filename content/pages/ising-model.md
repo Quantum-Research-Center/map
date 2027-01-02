@@ -76,7 +76,7 @@ In an open chain of \(N\) spins it takes \(N\) flips, and the distance becomes t
 
 ## More than magnets
 
-The two values of a spin can stand for any choice between two options, and the couplings for the cost of combining them. If each pair has a coupling \(J_{ij}\) of its own, finding the lowest energy is as hard as the hardest problems in the class NP. Many problems of scheduling, routing and partition can be written in this form, which is why [[quantum-annealing|quantum annealers]] are built to look for ground states of Ising models.
+The two values of a spin can stand for any choice between two options, and the couplings for the cost of combining them. If any pair of spins may be coupled, each with a coupling \(J_{ij}\) of its own, finding the lowest energy is as hard as the hardest problems in the class NP. Many problems of scheduling, routing and partition can be written in this form, which is why [[quantum-annealing|quantum annealers]] are built to look for ground states of Ising models.
 
 Near its transition the model also describes systems that seem to have nothing in common with it, such as a liquid and its vapour at the critical point. Close to the transition only the dimension and the symmetry matter. This is called universality.
 

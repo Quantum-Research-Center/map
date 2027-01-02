@@ -16,7 +16,7 @@ Two statements are meant by universality.
 \{\,H,\; S,\; T,\; \text{CNOT}\,\} .
 \]
 
-The first two and the last generate the [[clifford-group|Clifford group]], a finite set of operations that a classical computer can follow. The [[t-gate|T gate]], a rotation by \(45^\circ\) about the \(z\) axis, makes the difference. Error-corrected computers work in this way, because a code can protect only finitely many gates.
+The first two and the last generate the [[clifford-group|Clifford group]], a finite set of operations that a classical computer can follow. The [[t-gate|T gate]], a rotation by \(45^\circ\) about the \(z\) axis, makes the difference. Error-corrected computers work in this way, because a code can apply only finitely many gates directly to its encoded qubits.
 
 ## How a finite set fills a continuum
 
@@ -38,7 +38,7 @@ A second slanted axis, from the same gates in another order, then gives all rota
 
 ## A worked example
 
-This method is far too slow. Ten times the accuracy needs about ten times as many gates. The [[solovay-kitaev-theorem|Solovay–Kitaev theorem]] says that cleverly chosen sequences do much better: the length grows only as a power of the logarithm of the accuracy. For rotations about \(z\), the best known method typically needs about
+This method is far too slow. Ten times the accuracy needs about ten times as many gates. The [[solovay-kitaev-theorem|Solovay–Kitaev theorem]] says that cleverly chosen sequences do much better: the length grows only as a power of the logarithm of the accuracy. For rotations about \(z\), the best known method without extra qubits or measurements typically needs about
 
 \[
 3\log_2\frac1\varepsilon

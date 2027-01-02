@@ -49,7 +49,7 @@ i\hbar\,\frac{\partial\psi}{\partial t} = -\frac{\hbar^2}{2m}\frac{\partial^2\ps
 
 Without a potential, the wave \(e^{i(kx - \omega t)}\) is a solution if \(\hbar\omega = \hbar^2k^2/2m\). With \(E = \hbar\omega\) and \(p = \hbar k\) this is the classical relation \(E = p^2/2m\). Waves of different \(k\) move at different speeds, so a localised packet spreads out.
 
-This is the form Schrödinger published in 1926, with the hydrogen atom as its first test. No derivation from older physics leads to it by necessity. It is accepted because its consequences are found in experiments.
+Schrödinger published it in 1926, after first testing its time-independent form on the hydrogen atom. No derivation from older physics leads to it by necessity. It is accepted because its consequences are found in experiments.
 
 ## A worked example
 

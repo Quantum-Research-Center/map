@@ -45,7 +45,7 @@ Take vibrations with \(\hbar\omega_D/k_B = 400\) K. For \(N_0V = 0.2\) the expon
 The strength of the attraction is not easy to measure. But it drops out if the two results are divided:
 
 \[
-\frac{2\Delta}{k_BT_c} = \frac{4}{1.13} \approx 3.53 .
+\frac{2\Delta}{k_BT_c} = \frac{4}{1.134} \approx 3.53 .
 \]
 
 This number should be the same for every weak superconductor, and for tin, aluminium and many others the measured values are close to it. In lead and mercury the attraction is strong, and the ratio is above 4. A refined theory explains this as well.

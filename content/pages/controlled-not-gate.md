@@ -27,7 +27,7 @@ On basis states this is a classical gate. What it does to superpositions then fo
 \big(\alpha\ket0 + \beta\ket1\big)\ket0 \mapsto \alpha\ket{00} + \beta\ket{11} .
 \]
 
-A product has become an entangled state. For \(\alpha = \beta\) it is a [[bell-states|Bell state]]. The control has not been copied, which the [[no-cloning-theorem|no-cloning theorem]] would forbid. It has been correlated with the target.
+If \(\alpha\) and \(\beta\) are both nonzero, a product has become an entangled state. For \(\alpha = \beta\) it is a [[bell-states|Bell state]]. The control has not been copied, which the [[no-cloning-theorem|no-cloning theorem]] would forbid. It has been correlated with the target.
 
 ## The influence goes both ways
 

@@ -79,7 +79,7 @@ Ask in the other order. \(Q\) gives yes with probability \(\tfrac49\) and leaves
 
 ## Where it leads
 
-A set of projectors that covers every outcome is a [[projective-measurement|projective measurement]], and attaching a number to each outcome gives an observable; the [[spectral-theorem|spectral theorem]] says that every Hermitian operator arises this way. A pure state is itself a projector, \(\ketbra{\psi}{\psi}\), and averaging such projectors over an uncertain preparation gives the [[density-operator|density operator]].
+A set of projectors that covers every outcome is a [[projective-measurement|projective measurement]], and attaching a number to each outcome gives an observable; the [[spectral-theorem|spectral theorem]] says that in finite dimension every Hermitian operator arises this way. A pure state is itself a projector, \(\ketbra{\psi}{\psi}\), and averaging such projectors over an uncertain preparation gives the [[density-operator|density operator]].
 
 Reading projectors as propositions leads to [[quantum-logic|quantum logic]], where "and" and "or" stop obeying the classical rules as soon as the questions do not commute. The [[kochenspecker-theorem|Kochen–Specker theorem]] shows how far this goes: there are finite sets of projectors to which no one can assign answers in advance, one yes for each complete measurement, whatever the state.
 
